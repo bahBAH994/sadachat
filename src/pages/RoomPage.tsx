@@ -954,7 +954,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
     sendChat,
     setShowEmojiPicker,
   }) => {
-    const [chatText, setChatText] = useState('');
+    const [chatText, setChatText] = useState(''); const [showInlineEmojis, setShowInlineEmojis] = useState(false);
     const [isKeyboardOpen, setIsKeyboardOpen] = useState(false); const [nativeKbHeight, setNativeKbHeight] = useState(0);
 
     useEffect(() => {
@@ -1026,7 +1026,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
     };
 
     return (
-      <form
+      <><form
         onSubmit={handleSubmit}
         style={isKeyboardOpen ? { bottom: `${Math.max(nativeKbHeight, 260) + 6}px` } : undefined} className={isKeyboardOpen ? "fixed inset-x-3 z-[90] flex items-center gap-1.5 rounded-full bg-slate-950/95 border border-amber-300/45 px-3 py-1.5 shadow-2xl backdrop-blur-xl" : "flex-1 min-w-0 flex items-center gap-1 rounded-full bg-black/15 border border-white/20 px-3 py-1"}
       >
@@ -1039,12 +1039,12 @@ const RoomChatInput = memo<RoomChatInputProps>(
           placeholder="أهلاً..."
           className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none py-1"
         />
-        {isKeyboardOpen && (
+        {(isKeyboardOpen || showInlineEmojis) && (
           <button
             type="button"
             onClick={() => {
               inputRef.current?.blur();
-              setShowEmojiPicker((current) => !current);
+              setIsKeyboardOpen(false); setShowInlineEmojis((v) => !v);
             }}
             className="w-8 h-8 rounded-full flex items-center justify-center text-[#FCE9A6] cursor-pointer shrink-0"
             aria-label="سمايلات"
@@ -1060,7 +1060,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
         >
           <Send className="w-3.5 h-3.5" />
         </button>
-      </form>
+      </form>{showInlineEmojis && (<div className="fixed inset-x-0 bottom-0 z-[95] bg-[#101522] border-t border-amber-300/30 p-3 pb-6 shadow-2xl"><div className="grid grid-cols-8 gap-2 text-2xl text-center">{["\uD83D\uDE00","\uD83D\uDE02","\uD83E\uDD23","\uD83D\uDE0D","\uD83E\uDD70","\uD83D\uDE18","\uD83D\uDE0E","\uD83E\uDD73","\uD83E\uDD29","\uD83D\uDE2D","\uD83D\uDE31","\uD83D\uDE21","\uD83E\uDD7A","\uD83E\uDD17","\uD83E\uDD14","\uD83D\uDE34","\uD83D\uDD25","\u2764\uFE0F","\uD83D\uDC96","\uD83D\uDCAF","\uD83D\uDC4F","\uD83D\uDE4C","\uD83D\uDC4D","\uD83C\uDF39","\uD83D\uDC51","\uD83D\uDC8E","\uD83C\uDF89","\uD83C\uDFB6","\u2728","\uD83E\uDD8B","\u2615","\uD83C\uDF53"].map((em) => (<button key={em} type="button" onClick={() => setChatText((c) => c + em)} className="py-1 rounded-xl hover:bg-white/10 active:scale-90 transition">{em}</button>))}</div></div>)}</>
     );
   }
 );

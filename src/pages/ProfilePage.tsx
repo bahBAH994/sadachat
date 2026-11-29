@@ -126,7 +126,7 @@ export const ProfilePage: React.FC = () => {
   const [savingPendingAvatar, setSavingPendingAvatar] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
-  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false); const [showGiftHistoryModal, setShowGiftHistoryModal] = useState(false);
   const showEditModalRef = useRef(false);
   showEditModalRef.current = showEditModal;
   const [copiedId, setCopiedId] = useState(false);
@@ -784,9 +784,9 @@ export const ProfilePage: React.FC = () => {
             <div className="w-10 h-10 rounded-2xl bg-amber-400/10 border border-amber-300/25 flex items-center justify-center text-[#FCE9A6]"><svg viewBox="0 0 24 24" className="w-5 h-5" fill="none"><defs><linearGradient id="bagGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#FEF08A"/><stop offset="50%" stopColor="#F59E0B"/><stop offset="100%" stopColor="#B45309"/></linearGradient></defs><path d="M8 7V6a4 4 0 0 1 8 0v1" stroke="#FEF08A" strokeWidth="2" strokeLinecap="round"/><rect x="3" y="7" width="18" height="14" rx="4" fill="url(#bagGold)"/><path d="M3 12h18" stroke="#78350F" strokeWidth="1.5" strokeOpacity="0.45"/><rect x="10" y="10.5" width="4" height="3" rx="1" fill="#FFFBEB"/></svg></div>
             <span className="text-[11px] font-extrabold text-slate-200">الحقيبة</span>
           </button>
-          <button type="button" onClick={() => navigate('/diamond-wallet')} className="flex flex-col items-center gap-1 cursor-pointer">
-            <div className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-200"><DiamondIcon className="w-5 h-5" /></div>
-            <span className="text-[11px] font-extrabold text-slate-200">محفظة الألماس</span>
+          <button type="button" onClick={() => setShowGiftHistoryModal(true)} className="flex flex-col items-center gap-1 cursor-pointer">
+            <div className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-200"><GiftIcon className="w-5 h-5 text-[#FCE9A6]" /></div>
+            <span className="text-[11px] font-extrabold text-slate-200">سجل الهدايا</span>
           </button>
         </section>
         <section className="relative grid grid-cols-2 rounded-3xl border border-amber-300/20 bg-gradient-to-br from-[#171522] to-[#101522] p-3 shadow-lg">
@@ -961,7 +961,7 @@ export const ProfilePage: React.FC = () => {
 
         </section>
 
-        {/* Bottom Utility Row */}
+        {showGiftHistoryModal && (<div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setShowGiftHistoryModal(false)}><div className="w-full max-w-md rounded-3xl bg-[#101522] border border-[#D4AF37]/40 p-4 space-y-3 text-right" onClick={(e) => e.stopPropagation()}><div className="flex items-center justify-between border-b border-white/10 pb-2"><h3 className="text-sm font-extrabold text-[#FCE9A6]">سجل الهدايا المستلمة</h3><button type="button" onClick={() => setShowGiftHistoryModal(false)} className="text-xs text-slate-400 px-2 py-1">إغلاق</button></div><div className="rounded-2xl bg-[#070913]/85 border border-sky-400/25 p-3 flex items-center justify-between text-xs"><span className="text-slate-300">إجمالي رصيد الألماس المكتسب من الهدايا:</span><span className="font-extrabold text-sky-300 font-mono-num">{(user?.diamonds || 0).toLocaleString("en-US")}</span></div><p className="text-[11px] text-slate-400 text-center py-4">تظهر هنا جميع الهدايا التي يرسلها لك الداعمون داخل الغرف والوكالات والمحادثات الخاصة.</p></div></div>)}{/* Bottom Utility Row */}
         <section className="rounded-3xl bg-gradient-to-br from-[#171522] to-[#101522] border border-amber-300/20 p-4 grid grid-cols-3 divide-x divide-x-reverse divide-amber-300/20 text-center">
           <button
             type="button"
