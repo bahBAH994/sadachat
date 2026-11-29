@@ -954,7 +954,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
     sendChat,
     setShowEmojiPicker,
   }) => {
-    const [chatText, setChatText] = useState(''); const [showInlineEmojis, setShowInlineEmojis] = useState(false);
+    const [chatText, setChatText] = useState(''); const [showInlineEmojis, setShowInlineEmojis] = useState(false); const [showInlineEmojis, setShowInlineEmojis] = useState(false);
     const [isKeyboardOpen, setIsKeyboardOpen] = useState(false); const [nativeKbHeight, setNativeKbHeight] = useState(0);
 
     useEffect(() => {
@@ -1018,7 +1018,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
       const text = chatText.trim();
       try {
         await sendChat(text);
-        setChatText('');
+        setChatText(''); setShowInlineEmojis(false); setIsKeyboardOpen(false);
         setShowEmojiPicker(false);
       } catch {
         setChatText(text);
@@ -1026,16 +1026,16 @@ const RoomChatInput = memo<RoomChatInputProps>(
     };
 
     return (
-      <><form
+      <><><form
         onSubmit={handleSubmit}
-        style={isKeyboardOpen ? { bottom: `${Math.max(nativeKbHeight, 260) + 6}px` } : undefined} className={isKeyboardOpen ? "fixed inset-x-3 z-[90] flex items-center gap-1.5 rounded-full bg-slate-950/95 border border-amber-300/45 px-3 py-1.5 shadow-2xl backdrop-blur-xl" : "flex-1 min-w-0 flex items-center gap-1 rounded-full bg-black/15 border border-white/20 px-3 py-1"}
+        style={(isKeyboardOpen || showInlineEmojis) ? { bottom: `${showInlineEmojis ? 236 : Math.max(nativeKbHeight, 260) + 6}px` } : undefined} className={(isKeyboardOpen || showInlineEmojis) ? "fixed inset-x-3 z-[90] flex items-center gap-1.5 rounded-full bg-slate-950/95 border border-amber-300/45 px-3 py-1.5 shadow-2xl backdrop-blur-xl" : "flex-1 min-w-0 flex items-center gap-1 rounded-full bg-black/15 border border-white/20 px-3 py-1"}
       >
         <input
           ref={inputRef}
           type="text"
           value={chatText}
           onChange={(e) => setChatText(e.target.value)}
-          onFocus={onInputFocus}
+          onFocus={() => { setShowInlineEmojis(false); setIsKeyboardOpen(true); onInputFocus(); }}
           placeholder="أهلاً..."
           className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none py-1"
         />
@@ -1060,7 +1060,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
         >
           <Send className="w-3.5 h-3.5" />
         </button>
-      </form>{showInlineEmojis && (<div className='fixed inset-x-0 bottom-0 z-50 bg-[#101522] border-t border-amber-300/30 p-3 pb-6 shadow-2xl'><div className='grid grid-cols-8 gap-2 text-2xl text-center'>{['\uD83D\uDE00','\uD83D\uDE02','\uD83E\uDD23','\uD83D\uDE0D','\uD83E\uDD70','\uD83D\uDE18','\uD83D\uDE0E','\uD83E\uDD73','\uD83E\uDD29','\uD83D\uDE2D','\uD83D\uDE31','\uD83D\uDE21','\uD83E\uDD7A','\uD83E\uDD17','\uD83E\uDD14','\uD83D\uDE34','\uD83D\uDD25','\u2764\uFE0F','\uD83D\uDC96','\uD83D\uDCAF','\uD83D\uDC4F','\uD83D\uDE4C','\uD83D\uDC4D','\uD83C\uDF39','\uD83D\uDC51','\uD83D\uDC8E','\uD83C\uDF89','\uD83C\uDFB6','\u2728','\uD83E\uDD8B','\u2615','\uD83C\uDF53'].map((em) => (<button key={em} type='button' onClick={() => setChatText((c) => c + em)} className='py-1 rounded-xl hover:bg-white/10 active:scale-90 transition'>{em}</button>))}</div></div>)}</>
+      </form>{showInlineEmojis && (<div className='fixed inset-x-0 bottom-0 z-50 h-[230px] bg-[#101522] border-t border-amber-300/30 p-2.5 shadow-2xl flex flex-col'><div className='flex items-center justify-between pb-1.5 px-1'><span className='text-[11px] font-bold text-[#FCE9A6]'>Emojis</span><button type='button' onClick={() => setShowInlineEmojis(false)} className='px-2.5 py-0.5 rounded-lg bg-white/10 text-xs font-bold text-slate-200'>X</button></div><div className='flex-1 overflow-y-auto'><div className='grid grid-cols-8 gap-2 text-2xl text-center'>{['\uD83D\uDE00','\uD83D\uDE02','\uD83E\uDD23','\uD83D\uDE0D','\uD83E\uDD70','\uD83D\uDE18','\uD83D\uDE0E','\uD83E\uDD73','\uD83E\uDD29','\uD83D\uDE2D','\uD83D\uDE31','\uD83D\uDE21','\uD83E\uDD7A','\uD83E\uDD17','\uD83E\uDD14','\uD83D\uDE34','\uD83D\uDD25','\u2764\uFE0F','\uD83D\uDC96','\uD83D\uDCAF','\uD83D\uDC4F','\uD83D\uDE4C','\uD83D\uDC4D','\uD83C\uDF39','\uD83D\uDC51','\uD83D\uDC8E','\uD83C\uDF89','\uD83C\uDFB6','\u2728','\uD83E\uDD8B','\u2615','\uD83C\uDF53'].map((em) => (<button key={em} type='button' onClick={() => setChatText((c) => c + em)} className='py-1 rounded-xl hover:bg-white/10 active:scale-90 transition'>{em}</button>))}</div></div></div>)}</>{showInlineEmojis && (<div className='fixed inset-x-0 bottom-0 z-50 bg-[#101522] border-t border-amber-300/30 p-3 pb-6 shadow-2xl'><div className='grid grid-cols-8 gap-2 text-2xl text-center'>{['\uD83D\uDE00','\uD83D\uDE02','\uD83E\uDD23','\uD83D\uDE0D','\uD83E\uDD70','\uD83D\uDE18','\uD83D\uDE0E','\uD83E\uDD73','\uD83E\uDD29','\uD83D\uDE2D','\uD83D\uDE31','\uD83D\uDE21','\uD83E\uDD7A','\uD83E\uDD17','\uD83E\uDD14','\uD83D\uDE34','\uD83D\uDD25','\u2764\uFE0F','\uD83D\uDC96','\uD83D\uDCAF','\uD83D\uDC4F','\uD83D\uDE4C','\uD83D\uDC4D','\uD83C\uDF39','\uD83D\uDC51','\uD83D\uDC8E','\uD83C\uDF89','\uD83C\uDFB6','\u2728','\uD83E\uDD8B','\u2615','\uD83C\uDF53'].map((em) => (<button key={em} type='button' onClick={() => setChatText((c) => c + em)} className='py-1 rounded-xl hover:bg-white/10 active:scale-90 transition'>{em}</button>))}</div></div>)}</>
     );
   }
 );
@@ -2985,51 +2985,7 @@ export const RoomPage: React.FC = () => {
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <div className="space-y-2">
-                <div>
-                  <p className="text-[9px] font-bold text-slate-300 mb-1">سمايلات الدردشة الثابتة</p>
-                  <div className="grid grid-cols-6 gap-1.5">
-                    {FIXED_CHAT_EMOJIS.map((emoji) => (
-                      <button
-                        key={emoji}
-                        type="button"
-                        onClick={() => insertChatEmojiRef.current(emoji)}
-                        className="h-8 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xl flex items-center justify-center cursor-pointer"
-                        aria-label={`إضافة ${emoji}`}
-                      >
-                        {emoji}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <p className="text-[9px] font-bold text-[#FCE9A6] mb-1">
-                    سمايلات تفاعلية متحركة فوق المايك
-                  </p>
-                  <div className="grid grid-cols-5 sm:grid-cols-9 gap-1.5">
-                    {ROOM_REACTION_EMOJIS.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => handlePickSeatEmoji(item)}
-                        className="rounded-xl bg-white/5 hover:bg-[#D4AF37]/20 border border-white/10 hover:border-[#F3D37A]/60 py-1.5 px-1 flex flex-col items-center gap-1 transition cursor-pointer active:scale-95"
-                      >
-                        <Fluent3DAsset
-                          glyph={item.emoji}
-                          alt={item.label}
-                          priority
-                          sizeClass="w-7 h-7"
-                          fallbackTextClass="text-xl"
-                        />
-                        <span className="text-[9px] font-bold text-slate-200 truncate max-w-full">
-                          {item.label}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+              <div className="py-6 text-center text-[11px] font-bold text-slate-400">تم حذف السمايلات البدائية — هذه القائمة مخصصة لسمايلات GIF / WebP المتحركة من لوحة الإدارة.</div></motion.div>
           )}
         </AnimatePresence>
 
