@@ -728,7 +728,7 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       try {
         const details = await getRoomDetailsFromSupabase(roomId);
         if (activeRoomIdRef.current !== roomId) return;
-        setRoom(details.room);
+        setRoom({ ...details.room, messages: [] });
         setExtras(details.extras);
         setGifts(details.gifts);
         setWheelSegments(details.wheelSegments || []);
@@ -1038,7 +1038,7 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         const joinRes = await joinRoomInSupabase(roomId, userRef.current || currentUser);
         if (activeRoomIdRef.current !== roomId) return;
         safeSetItem(ACTIVE_ROOM_STORAGE_KEY, roomId);
-        setRoom(joinRes.room);
+        setRoom({ ...joinRes.room, messages: [] });
         setExtras(joinRes.extras);
         if (joinRes.entryEvent) {
           showTimedEntryBanner(joinRes.entryEvent);

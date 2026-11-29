@@ -1028,7 +1028,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
     return (
       <><><form
         onSubmit={handleSubmit}
-        style={(isKeyboardOpen || showInlineEmojis) ? { bottom: `${showInlineEmojis ? 236 : Math.max(nativeKbHeight, 260) + 6}px` } : undefined} className={(isKeyboardOpen || showInlineEmojis) ? "fixed inset-x-3 z-[90] flex items-center gap-1.5 rounded-full bg-slate-950/95 border border-amber-300/45 px-3 py-1.5 shadow-2xl backdrop-blur-xl" : "flex-1 min-w-0 flex items-center gap-1 rounded-full bg-black/15 border border-white/20 px-3 py-1"}
+        style={(isKeyboardOpen || showInlineEmojis) ? { bottom: `${showInlineEmojis ? 276 : Math.max(nativeKbHeight, 260) + 6}px` } : undefined} className={(isKeyboardOpen || showInlineEmojis) ? "fixed inset-x-3 z-[90] flex items-center gap-1.5 rounded-full bg-slate-950/95 border border-amber-300/45 px-3 py-1.5 shadow-2xl backdrop-blur-xl" : "flex-1 min-w-0 flex items-center gap-1 rounded-full bg-black/15 border border-white/20 px-3 py-1"}
       >
         <input
           ref={inputRef}
@@ -1060,7 +1060,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
         >
           <Send className="w-3.5 h-3.5" />
         </button>
-      </form>{showInlineEmojis && (<div className='fixed inset-x-0 bottom-0 z-50 h-[230px] bg-[#101522] border-t border-amber-300/30 p-2.5 shadow-2xl flex flex-col'><div className='flex items-center justify-between pb-1.5 px-1'><span className='text-[11px] font-bold text-[#FCE9A6]'>Emojis</span><button type='button' onClick={() => setShowInlineEmojis(false)} className='px-2.5 py-0.5 rounded-lg bg-white/10 text-xs font-bold text-slate-200'>X</button></div><div className='flex-1 overflow-y-auto'><div className='grid grid-cols-8 gap-2 text-2xl text-center'>{['\uD83D\uDE00','\uD83D\uDE02','\uD83E\uDD23','\uD83D\uDE0D','\uD83E\uDD70','\uD83D\uDE18','\uD83D\uDE0E','\uD83E\uDD73','\uD83E\uDD29','\uD83D\uDE2D','\uD83D\uDE31','\uD83D\uDE21','\uD83E\uDD7A','\uD83E\uDD17','\uD83E\uDD14','\uD83D\uDE34','\uD83D\uDD25','\u2764\uFE0F','\uD83D\uDC96','\uD83D\uDCAF','\uD83D\uDC4F','\uD83D\uDE4C','\uD83D\uDC4D','\uD83C\uDF39','\uD83D\uDC51','\uD83D\uDC8E','\uD83C\uDF89','\uD83C\uDFB6','\u2728','\uD83E\uDD8B','\u2615','\uD83C\uDF53'].map((em) => (<button key={em} type='button' onClick={() => setChatText((c) => c + em)} className='py-1 rounded-xl hover:bg-white/10 active:scale-90 transition'>{em}</button>))}</div></div></div>)}</>{showInlineEmojis && (<div className='fixed inset-x-0 bottom-0 z-50 bg-[#101522] border-t border-amber-300/30 p-3 pb-6 shadow-2xl'><div className='grid grid-cols-8 gap-2 text-2xl text-center'>{['\uD83D\uDE00','\uD83D\uDE02','\uD83E\uDD23','\uD83D\uDE0D','\uD83E\uDD70','\uD83D\uDE18','\uD83D\uDE0E','\uD83E\uDD73','\uD83E\uDD29','\uD83D\uDE2D','\uD83D\uDE31','\uD83D\uDE21','\uD83E\uDD7A','\uD83E\uDD17','\uD83E\uDD14','\uD83D\uDE34','\uD83D\uDD25','\u2764\uFE0F','\uD83D\uDC96','\uD83D\uDCAF','\uD83D\uDC4F','\uD83D\uDE4C','\uD83D\uDC4D','\uD83C\uDF39','\uD83D\uDC51','\uD83D\uDC8E','\uD83C\uDF89','\uD83C\uDFB6','\u2728','\uD83E\uDD8B','\u2615','\uD83C\uDF53'].map((em) => (<button key={em} type='button' onClick={() => setChatText((c) => c + em)} className='py-1 rounded-xl hover:bg-white/10 active:scale-90 transition'>{em}</button>))}</div></div>)}</>
+      </form>{showInlineEmojis && (<div className='fixed inset-x-0 bottom-0 z-50 h-[270px] z-50[99] bg-[#101522] border-t border-amber-300/30 p-2.5 shadow-2xl flex flex-col'><div className='flex items-center justify-between pb-1.5 px-1'><span className='text-[11px] font-bold text-[#FCE9A6]'>Emojis</span><button type='button' onClick={() => setShowInlineEmojis(false)} className='px-2.5 py-0.5 rounded-lg bg-white/10 text-xs font-bold text-slate-200'>X</button></div><div className='flex-1 overflow-y-auto'><div className='grid grid-cols-8 gap-2 text-2xl text-center'>{['\uD83D\uDE00','\uD83D\uDE02','\uD83E\uDD23','\uD83D\uDE0D','\uD83E\uDD70','\uD83D\uDE18','\uD83D\uDE0E','\uD83E\uDD73','\uD83E\uDD29','\uD83D\uDE2D','\uD83D\uDE31','\uD83D\uDE21','\uD83E\uDD7A','\uD83E\uDD17','\uD83E\uDD14','\uD83D\uDE34','\uD83D\uDD25','\u2764\uFE0F','\uD83D\uDC96','\uD83D\uDCAF','\uD83D\uDC4F','\uD83D\uDE4C','\uD83D\uDC4D','\uD83C\uDF39','\uD83D\uDC51','\uD83D\uDC8E','\uD83C\uDF89','\uD83C\uDFB6','\u2728','\uD83E\uDD8B','\u2615','\uD83C\uDF53'].map((em) => (<button key={em} type='button' onClick={() => setChatText((c) => c + em)} className='py-1 rounded-xl hover:bg-white/10 active:scale-90 transition'>{em}</button>))}</div></div></div>)}</>{showInlineEmojis && (<div className='fixed inset-x-0 bottom-0 z-50 bg-[#101522] border-t border-amber-300/30 p-3 pb-6 shadow-2xl'><div className='grid grid-cols-8 gap-2 text-2xl text-center'>{['\uD83D\uDE00','\uD83D\uDE02','\uD83E\uDD23','\uD83D\uDE0D','\uD83E\uDD70','\uD83D\uDE18','\uD83D\uDE0E','\uD83E\uDD73','\uD83E\uDD29','\uD83D\uDE2D','\uD83D\uDE31','\uD83D\uDE21','\uD83E\uDD7A','\uD83E\uDD17','\uD83E\uDD14','\uD83D\uDE34','\uD83D\uDD25','\u2764\uFE0F','\uD83D\uDC96','\uD83D\uDCAF','\uD83D\uDC4F','\uD83D\uDE4C','\uD83D\uDC4D','\uD83C\uDF39','\uD83D\uDC51','\uD83D\uDC8E','\uD83C\uDF89','\uD83C\uDFB6','\u2728','\uD83E\uDD8B','\u2615','\uD83C\uDF53'].map((em) => (<button key={em} type='button' onClick={() => setChatText((c) => c + em)} className='py-1 rounded-xl hover:bg-white/10 active:scale-90 transition'>{em}</button>))}</div></div>)}</>
     );
   }
 );
@@ -1107,29 +1107,7 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
         onClick={() => onSeatClick(seat)}
         className="flex flex-col items-center text-center cursor-pointer group focus:outline-none"
       >
-        {/* Charisma / Support Points Badge ABOVE circle */}
-        <div className="h-[15px] flex items-center justify-center gap-0.5 mb-0.5">
-          {seat.userId ? (
-            <span
-              className={`inline-flex items-center gap-0.5 px-1.5 rounded-full text-[9px] font-mono-num font-extrabold leading-tight ${
-                isTop1
-                  ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-[#070913]'
-                  : 'bg-black/45 border border-white/20 px-2 py-0.5 text-white'
-              }`}
-            >
-              <span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span>
-              <DiamondIcon className="w-2 h-2" />
-            </span>
-          ) : (
-            <span
-              className="rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-mono-num text-white"
-            >
-              {seat.seatIndex + 1}
-            </span>
-          )}
-        </div>
-
-        {/* Enlarged Circular Seat Container */}
+        {/* Seat Number ABOVE circle */}<div className="h-[15px] flex items-center justify-center gap-0.5 mb-0.5"><span className="rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-mono-num text-white">{seat.seatIndex + 1}</span></div>{/* Enlarged Circular Seat Container */}
         <div
           ref={(el) => registerSeatRef(seat.seatIndex, el)}
           className={`relative flex items-center justify-center rounded-full border ${
@@ -1324,7 +1302,7 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
             </span>
           )}
         </div>
-      </button>
+      {seat.userId && (<div className="mt-0.5 flex items-center justify-center"><span className="inline-flex items-center gap-0.5 rounded-full bg-black/55 border border-sky-400/30 px-1.5 py-[1px] text-[8.5px] font-mono-num font-extrabold text-sky-200"><span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span><DiamondIcon className="w-2 h-2" /></span></div>)}</button>
     );
   }
 );
