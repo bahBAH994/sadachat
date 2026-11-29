@@ -954,7 +954,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
     sendChat,
     setShowEmojiPicker,
   }) => {
-    const [chatText, setChatText] = useState(''); const [showInlineEmojis, setShowInlineEmojis] = useState(false); const [showInlineEmojis, setShowInlineEmojis] = useState(false);
+    const [chatText, setChatText] = useState(''); const [showInlineEmojis, setShowInlineEmojis] = useState(false);
     const [isKeyboardOpen, setIsKeyboardOpen] = useState(false); const [nativeKbHeight, setNativeKbHeight] = useState(0);
 
     useEffect(() => {
