@@ -1035,7 +1035,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
           type="text"
           value={chatText}
           onChange={(e) => setChatText(e.target.value)}
-          onFocus={() => { setShowInlineEmojis(false); setIsKeyboardOpen(true); onInputFocus(); }}
+          onFocus={() => { setShowInlineEmojis(false); setIsKeyboardOpen(true); window.scrollTo(0, 0); onInputFocus(); }}
           placeholder="أهلاً..."
           className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none py-1"
         />
