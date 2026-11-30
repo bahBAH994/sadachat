@@ -826,7 +826,7 @@ export const ProfilePage: React.FC = () => {
         </div>
         <div className="flex items-center gap-2 overflow-x-auto pb-0.5 text-center">{[["VIP 1","100,000"],["VIP 2","200,000"],["VIP 3","300,000"],["SVIP","500,000"],["SVIP 1","600,000"],["SVIP 2","800,000"],["SVIP 3","1,000,000"]].map(([l,a])=>(<div key={l} className="shrink-0 min-w-[78px] rounded-xl border border-[#D4AF37]/25 bg-black/25 px-2.5 py-1"><span className="block text-[10px] font-black text-[#FCE9A6]">{l}</span><span className="block text-[9px] font-mono-num text-slate-300">{a}</span></div>))}</div></section>
 
-      <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y">
+      <div className="h-[40dvh] shrink-0 overflow-y-auto overscroll-y-contain touch-pan-y">
       <div className="max-w-3xl mx-auto px-4 pt-2 pb-4 space-y-2.5">
         {feedback && (
           <div
@@ -961,7 +961,7 @@ export const ProfilePage: React.FC = () => {
 
         </section>
 
-        {showGiftHistoryModal && (<div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setShowGiftHistoryModal(false)}><div className="w-full max-w-md rounded-3xl bg-[#101522] border border-[#D4AF37]/40 p-4 space-y-3 text-right" onClick={(e) => e.stopPropagation()}><div className="flex items-center justify-between border-b border-white/10 pb-2"><h3 className="text-sm font-extrabold text-[#FCE9A6]">سجل الهدايا المستلمة</h3><button type="button" onClick={() => setShowGiftHistoryModal(false)} className="text-xs text-slate-400 px-2 py-1">إغلاق</button></div><div className="rounded-2xl bg-[#070913]/85 border border-sky-400/25 p-3 flex items-center justify-between text-xs"><span className="text-slate-300">إجمالي رصيد الألماس المكتسب من الهدايا:</span><span className="font-extrabold text-sky-300 font-mono-num">{(user?.diamonds || 0).toLocaleString("en-US")}</span></div><p className="text-[11px] text-slate-400 text-center py-4">تظهر هنا جميع الهدايا التي يرسلها لك الداعمون داخل الغرف والوكالات والمحادثات الخاصة.</p></div></div>)}{/* Bottom Utility Row */}
+        {showGiftHistoryModal && (<div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setShowGiftHistoryModal(false)}><div className="w-full max-w-md rounded-3xl bg-[#101522] border border-[#D4AF37]/40 p-4 space-y-3 text-right" onClick={(e) => e.stopPropagation()}><div className="flex items-center justify-between border-b border-white/10 pb-2"><h3 className="text-sm font-extrabold text-[#FCE9A6]">سجل الهدايا المستلمة</h3><button type="button" onClick={() => setShowGiftHistoryModal(false)} className="text-xs text-slate-400 px-2 py-1">إغلاق</button></div><div className="rounded-2xl bg-[#070913]/85 border border-sky-400/25 p-3 flex items-center justify-between text-xs"><span className="text-slate-300">إجمالي رصيد الألماس المكتسب من الهدايا:</span><span className="font-extrabold text-sky-300 font-mono-num">{(user?.diamonds || 0).toLocaleString("en-US")}</span></div><p className="text-[11px] text-slate-400 text-center py-2">تظهر هنا جميع الهدايا التي يرسلها لك الداعمون داخل الغرف والوكالات والمحادثات الخاصة.</p></div></div>)}{/* Bottom Utility Row */}
         <section className="rounded-3xl bg-gradient-to-br from-[#171522] to-[#101522] border border-amber-300/20 p-4 grid grid-cols-3 divide-x divide-x-reverse divide-amber-300/20 text-center">
           <button
             type="button"
@@ -1041,7 +1041,7 @@ export const ProfilePage: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md max-h-[80vh] flex flex-col rounded-3xl bg-white border border-slate-200 shadow-2xl overflow-hidden text-slate-900"
           >
-            <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <div className="px-5 py-2 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Users className="w-5 h-5 text-emerald-600" />
                 <h2 className="text-sm sm:text-base font-extrabold">
