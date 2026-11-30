@@ -1026,7 +1026,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
     };
 
     return (
-      <><><form
+      <><form
         onSubmit={handleSubmit}
         className="flex-1 min-w-0 flex items-center gap-1 rounded-full bg-black/35 border border-white/20 px-3 py-1">
         <input
