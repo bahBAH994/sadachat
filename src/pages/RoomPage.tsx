@@ -2848,7 +2848,7 @@ export const RoomPage: React.FC = () => {
         </div>
 
         {/* 2. TAKA MIC GRID */}
-        <section className="shrink-0 relative z-20 h-[272px] shrink-0 flex flex-col justify-start pt-0">
+        <section className="shrink-0 relative z-20 shrink-0 flex flex-col justify-start pt-0">
           <div className={`grid w-full content-center justify-items-center px-1.5 ${micGridClass}`}>
             {micSeats.map(renderMicSeat)}
           </div>
@@ -2882,7 +2882,7 @@ export const RoomPage: React.FC = () => {
               <InboxIcon className="w-3 h-3" />
               <span>الدردشة فقط</span>
             </button>
-          </div>
+          <button type="button" onClick={() => setShowMusicModal(true)} className="mr-auto inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border bg-purple-950/75 border-purple-400/50 text-purple-100 hover:bg-purple-900/80 cursor-pointer"><Music className="w-3 h-3 text-pink-300" /><span>الموسيقى</span></button></div>
 
           <div ref={chatFeedRef} className="flex-1 min-h-0 overflow-y-auto mt-1 no-scrollbar space-y-1.5 px-1 py-0.5">
             {inlineSystemNotices.map((notice) => (
