@@ -429,7 +429,7 @@ export const WalletPage: React.FC = () => {
           </p><button type="button" onClick={() => setShowAgentsModal(true)} className="mt-2.5 w-full rounded-2xl border border-[#D4AF37]/55 bg-gradient-to-r from-[#231B0B] via-[#3A2B10] to-[#231B0B] px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-extrabold text-[#FCE9A6] shadow-lg cursor-pointer"><span>وكلاء الشحن المعتمدون / طلب وكالة شحن (500$)</span><span className="rounded-lg bg-[#D4AF37]/20 px-2 py-0.5 text-[11px]">فتح</span></button>
         </div>
 
-        <div className="w-full sm:w-[420px] grid grid-cols-2 gap-2.5 p-1 rounded-2xl bg-[#070913]/85 border border-[#D4AF37]/25">
+        <div className="w-full sm:w-[420px] grid grid-cols-1 gap-2.5 p-1 rounded-2xl bg-[#070913]/85 border border-[#D4AF37]/25">
           {[
             { id: 'usdt_deposit', label: 'إيداع USDT' },
             { id: 'usdt_withdraw', label: 'سحب USDT' },
@@ -813,7 +813,7 @@ export const WalletPage: React.FC = () => {
                   <label className="block text-xs font-semibold text-slate-300 mb-2">
                     الرصيد المراد تحويله وسحبه
                   </label>
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-1 gap-2.5">
                     <button
                       type="button"
                       onClick={() => {
@@ -831,23 +831,7 @@ export const WalletPage: React.FC = () => {
                       <DiamondIcon className="w-4 h-4 text-sky-400" />
                       <span>الألماس ({user.diamonds.toLocaleString('en-US')})</span>
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setWithdrawCurrency('coins');
-                        setWithdrawAmount(
-                          String(eligibility.minUsdt * eligibility.coinsPerUsdt)
-                        );
-                      }}
-                      className={`min-h-[46px] rounded-xl text-xs font-bold border transition cursor-pointer flex items-center justify-center gap-2 ${
-                        withdrawCurrency === 'coins'
-                          ? 'bg-[#D4AF37]/20 border-[#D4AF37] text-[#FCE9A6]'
-                          : 'bg-[#070913]/80 border-white/10 text-slate-300'
-                      }`}
-                    >
-                      <CoinIcon className="w-4 h-4 text-[#D4AF37]" />
-                      <span>الكوينز ({user.coins.toLocaleString('en-US')})</span>
-                    </button>
+                    
                   </div>
                 </div>
 
@@ -1083,6 +1067,6 @@ export const WalletPage: React.FC = () => {
       )}
         </div>
       </div>
-    {showAgentsModal && (<div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setShowAgentsModal(false)}><div className="w-full max-w-md rounded-3xl bg-[#101522] border border-[#D4AF37]/40 p-4 space-y-3 text-right" onClick={(e) => e.stopPropagation()}><div className="flex items-center justify-between border-b border-white/10 pb-2"><h3 className="text-sm font-extrabold text-[#FCE9A6]">وكلاء الشحن المعتمدون</h3><button type="button" onClick={() => setShowAgentsModal(false)} className="text-xs text-slate-400 px-2 py-1">إغلاق</button></div><div className="grid grid-cols-2 gap-2"><button type="button" onClick={() => setAgentSubTab("list")} className={agentSubTab === "list" ? "py-2 rounded-xl text-xs font-extrabold gold-btn text-[#070913]" : "py-2 rounded-xl text-xs font-extrabold bg-white/5 text-slate-300"}>وكلاء الشحن المعتمدون</button><button type="button" onClick={() => setAgentSubTab("apply")} className={agentSubTab === "apply" ? "py-2 rounded-xl text-xs font-extrabold gold-btn text-[#070913]" : "py-2 rounded-xl text-xs font-extrabold bg-white/5 text-slate-300"}>تقديم طلب وكالة شحن</button></div>{agentSubTab === "list" ? (<div className="rounded-2xl bg-[#070913]/85 border border-[#D4AF37]/25 p-3 flex items-center justify-between text-xs"><span className="font-extrabold text-[#FCE9A6]">الوكيل الرسمي المعتمد - الإدارة العليا</span><a href="/messages" className="gold-btn rounded-xl px-3 py-1.5 text-[11px] font-extrabold">مراسلة</a></div>) : (<form onSubmit={(e) => { e.preventDefault(); setAgentDone(true); setAgentName(""); setAgentContact(""); setAgentTx(""); }} className="space-y-2 text-xs"><p className="rounded-xl bg-amber-500/10 border border-amber-300/30 p-2.5 text-[11px] text-amber-100">الشروط: إيداع 500$ USDT + الالتزام بالأسعار الرسمية والتسليم خلال 10 دقائق.</p>{agentDone && <p className="text-emerald-300 text-[11px] font-bold">تم إرسال طلب وكالة الشحن (500$) للإدارة بنجاح.</p>}<input required value={agentName} onChange={(e) => setAgentName(e.target.value)} placeholder="Full Name & City" className="w-full rounded-xl bg-[#070913] border border-white/15 px-3 py-2 text-white" /><input required value={agentContact} onChange={(e) => setAgentContact(e.target.value)} placeholder="WhatsApp / Telegram" className="w-full rounded-xl bg-[#070913] border border-white/15 px-3 py-2 text-white" /><input required value={agentTx} onChange={(e) => setAgentTx(e.target.value)} placeholder="500$ USDT TxID" className="w-full rounded-xl bg-[#070913] border border-white/15 px-3 py-2 text-white" /><button type="submit" className="gold-btn w-full py-2.5 rounded-xl text-xs font-extrabold">إرسال طلب الوكالة</button></form>)}</div></div>)}</div>
+    {showAgentsModal && (<div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setShowAgentsModal(false)}><div className="w-full max-w-md rounded-3xl bg-[#101522] border border-[#D4AF37]/40 p-4 space-y-3 text-right" onClick={(e) => e.stopPropagation()}><div className="flex items-center justify-between border-b border-white/10 pb-2"><h3 className="text-sm font-extrabold text-[#FCE9A6]">وكلاء الشحن المعتمدون</h3><button type="button" onClick={() => setShowAgentsModal(false)} className="text-xs text-slate-400 px-2 py-1">إغلاق</button></div><div className="grid grid-cols-1 gap-2"><button type="button" onClick={() => setAgentSubTab("list")} className={agentSubTab === "list" ? "py-2 rounded-xl text-xs font-extrabold gold-btn text-[#070913]" : "py-2 rounded-xl text-xs font-extrabold bg-white/5 text-slate-300"}>وكلاء الشحن المعتمدون</button><button type="button" onClick={() => setAgentSubTab("apply")} className={agentSubTab === "apply" ? "py-2 rounded-xl text-xs font-extrabold gold-btn text-[#070913]" : "py-2 rounded-xl text-xs font-extrabold bg-white/5 text-slate-300"}>تقديم طلب وكالة شحن</button></div>{agentSubTab === "list" ? (<div className="rounded-2xl bg-[#070913]/85 border border-[#D4AF37]/25 p-3 flex items-center justify-between text-xs"><span className="font-extrabold text-[#FCE9A6]">الوكيل الرسمي المعتمد - الإدارة العليا</span><a href="/messages" className="gold-btn rounded-xl px-3 py-1.5 text-[11px] font-extrabold">مراسلة</a></div>) : (<form onSubmit={(e) => { e.preventDefault(); setAgentDone(true); setAgentName(""); setAgentContact(""); setAgentTx(""); }} className="space-y-2 text-xs"><p className="rounded-xl bg-amber-500/10 border border-amber-300/30 p-2.5 text-[11px] text-amber-100">الشروط: إيداع 500$ USDT + الالتزام بالأسعار الرسمية والتسليم خلال 10 دقائق.</p>{agentDone && <p className="text-emerald-300 text-[11px] font-bold">تم إرسال طلب وكالة الشحن (500$) للإدارة بنجاح.</p>}<input required value={agentName} onChange={(e) => setAgentName(e.target.value)} placeholder="Full Name & City" className="w-full rounded-xl bg-[#070913] border border-white/15 px-3 py-2 text-white" /><input required value={agentContact} onChange={(e) => setAgentContact(e.target.value)} placeholder="WhatsApp / Telegram" className="w-full rounded-xl bg-[#070913] border border-white/15 px-3 py-2 text-white" /><input required value={agentTx} onChange={(e) => setAgentTx(e.target.value)} placeholder="500$ USDT TxID" className="w-full rounded-xl bg-[#070913] border border-white/15 px-3 py-2 text-white" /><button type="submit" className="gold-btn w-full py-2.5 rounded-xl text-xs font-extrabold">إرسال طلب الوكالة</button></form>)}</div></div>)}</div>
   );
 };

@@ -129,7 +129,7 @@ export async function getAdminOverviewFromSupabase(): Promise<AdminOverviewPaylo
     economySettings,
   ] = await Promise.all([
     supabase.from('sada_users').select(USER_COLUMNS).order('created_at', { ascending: false }),
-    supabase.from('sada_device_locks').select(DEVICE_LOCK_COLUMNS).order('last_attempt_at', { ascending: false }),
+    supabase.from('sada_device_locks').select(DEVICE_LOCK_COLUMNS).order('last_attempt_at', { ascending: false }).then((res) => { const seenEmail = new Set(); return { ...res, data: (res.data || []).filter((row) => { const em = String(row.bound_email || row.device_uuid || '').toLowerCase(); if (!em || seenEmail.has(em)) return false; seenEmail.add(em); return true; }) }; }),
     supabase.from('sada_security_logs').select(SECURITY_LOG_COLUMNS).order('timestamp', { ascending: false }).limit(80).then((res) => { const seen = new Set(); return { ...res, data: (res.data || []).filter((row) => { const k = String(row.device_uuid || row.email || row.id); if (seen.has(k)) return false; seen.add(k); return true; }) }; }),
     supabase.from('sada_rooms').select(ROOM_COLUMNS).order('created_at', { ascending: false }),
     supabase.from('sada_competitions').select(COMPETITION_COLUMNS).order('ends_at', { ascending: false }),

@@ -647,7 +647,7 @@ const RoomWheelGame: React.FC<RoomWheelGameProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-3 backdrop-blur-md"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-3 "
       onClick={() => !spinning && !busy && onClose()}
     >
       <section
@@ -1337,7 +1337,7 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
     if (isJoinSystem) {
       return (
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-bold text-white shadow-sm backdrop-blur-md">
+          <span className="inline-flex items-center gap-1 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-bold text-white shadow-sm ">
             <span>🔔</span>
             <span>{m.text}</span>
           </span>
@@ -1348,7 +1348,7 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
     if (m.type === 'system') {
       return (
         <div
-          className="inline-block rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] text-white shadow-sm backdrop-blur-md"
+          className="inline-block rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] text-white shadow-sm "
         >
           {m.text}
         </div>
@@ -1358,7 +1358,7 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
     if (m.type === 'entry') {
       if (resolvedVip === 'vip1' || m.text.includes('VIP 1')) {
         return (
-          <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm backdrop-blur-md">
+          <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm ">
             <VipTierBadge vipTier="vip1" compact />
             <span className="truncate">{m.text}</span>
           </div>
@@ -1366,7 +1366,7 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
       }
       if (resolvedVip === 'vip2' || m.text.includes('VIP 2')) {
         return (
-          <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm backdrop-blur-md">
+          <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm ">
             <VipTierBadge vipTier="vip2" compact />
             <span className="truncate">{m.text}</span>
           </div>
@@ -1374,14 +1374,14 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
       }
       if (resolvedVip === 'svip' || m.text.includes('الإمبراطور')) {
         return (
-          <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-black text-white shadow-sm backdrop-blur-md">
+          <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-black text-white shadow-sm ">
             <VipTierBadge vipTier="svip" compact />
             <VipUserName name={m.text} vipTier="svip" className="truncate" />
           </div>
         );
       }
       return (
-        <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm backdrop-blur-md">
+        <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm ">
           {resolvedVip !== 'none' && <VipTierBadge vipTier={resolvedVip} compact />}
           <span className="truncate">{m.text}</span>
         </div>
@@ -1390,7 +1390,7 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
 
     if (m.type === 'gift' || m.type === 'wheel') {
       return (
-        <div className="rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-bold text-white shadow-sm backdrop-blur-md">
+        <div className="rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-bold text-white shadow-sm ">
           {m.text}
         </div>
       );
@@ -1398,7 +1398,7 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
 
     return (
       <div
-        className="flex items-start gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-xs leading-snug text-white shadow-sm backdrop-blur-md"
+        className="flex items-start gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-xs leading-snug text-white shadow-sm "
       >
         <button
           type="button"
@@ -2901,7 +2901,7 @@ export const RoomPage: React.FC = () => {
 
             {chatFilter === 'all' && (
               <div
-                className="rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-xs leading-relaxed text-white shadow-sm backdrop-blur-md"
+                className="rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-xs leading-relaxed text-white shadow-sm "
               >
                 <div className="flex items-center justify-between gap-2 mb-0.5">
                   <span className="font-extrabold text-[#FCE9A6]">إعلان الغرفة</span>
@@ -3733,7 +3733,7 @@ export const RoomPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void handleCopyAgencyId()}
-                    className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-mono-num font-bold text-amber-100 backdrop-blur-md cursor-pointer hover:bg-white/15"
+                    className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-mono-num font-bold text-amber-100  cursor-pointer hover:bg-white/15"
                   >
                     <span>ID {isAgency ? 'الوكالة' : 'الغرفة'}: {AGENCY_ID}</span>
                     {agencyIdCopied ? (
@@ -3849,7 +3849,7 @@ export const RoomPage: React.FC = () => {
         </>
       )}
       {shouldBlockAgencyRoom && (
-        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-slate-950/85  p-4">
           <div className="w-full max-w-sm rounded-3xl border border-[#D4AF37]/35 bg-[#10131d] p-6 text-white shadow-2xl">
             {!agencyLockRoleChecked ? (
               <p className="text-center text-sm font-bold text-amber-100">

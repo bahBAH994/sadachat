@@ -1439,7 +1439,7 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     async (text: string) => {
       if (!room || !user || !text.trim()) return;
       try {
-        const sent = await sendRoomChatInSupabase(room.id, user, text);
+        const optId = 'opt_' + Date.now(); const optMsg = { id: optId, roomId: room.id, userId: user.id, displayName: user.displayName, avatarUrl: user.avatarUrl, frameId: user.equippedFrameId, gender: user.gender, level: user.level, isAdmin: user.is_admin, vipLevel: user.vipLevel, femaleVerifiedBadge: user.femaleVerifiedBadge, text: text.trim(), type: 'chat', timestamp: new Date().toISOString() }; setRoom((prev) => prev ? { ...prev, messages: [...prev.messages, optMsg].slice(-40) } : prev); const sent = await sendRoomChatInSupabase(room.id, user, text); setRoom((prev) => prev ? { ...prev, messages: prev.messages.map((m) => m.id === optId ? sent : m) } : prev);
         setRoom((prev) => {
           if (!prev) return prev;
           if (prev.messages.some((m) => m.id === sent.id)) return prev;
