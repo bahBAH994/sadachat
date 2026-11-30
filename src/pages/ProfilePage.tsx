@@ -771,7 +771,7 @@ export const ProfilePage: React.FC = () => {
       </section>
 
       <div className="w-full max-w-3xl mx-auto -mt-6 relative z-20 shrink-0 rounded-t-[28px] bg-[#0C101B] px-4 pt-5 pb-3 space-y-3">
-        <section className="rounded-3xl bg-[#141927] border border-white/10 p-3 grid grid-cols-4 gap-1.5 text-center">
+        <section className="rounded-3xl bg-[#141927] border border-white/10 p-3 flex items-center gap-2 overflow-x-auto pb-0.5 text-center">
           <button type="button" onClick={() => navigate('/my-level')} className="flex flex-col items-center gap-1 cursor-pointer">
             <div className="w-10 h-10 rounded-2xl bg-amber-400/10 border border-amber-300/25 flex items-center justify-center text-[#FCE9A6]"><CrownIcon className="w-5 h-5" /></div>
             <span className="text-[11px] font-extrabold text-slate-200">مستواي</span>
@@ -824,10 +824,10 @@ export const ProfilePage: React.FC = () => {
           <span className="text-xs font-black text-[#FCE9A6]">عضوية VIP الملكية</span>
           <CrownIcon className="h-4 w-4 text-[#D4AF37]" />
         </div>
-        <div className="grid grid-cols-4 gap-1.5 text-center">{[["VIP 1","100,000"],["VIP 2","200,000"],["VIP 3","300,000"],["SVIP","500,000"],["SVIP 1","600,000"],["SVIP 2","800,000"],["SVIP 3","1,000,000"]].map(([l,a])=>(<div key={l} className="rounded-lg border border-[#D4AF37]/20 bg-black/20 py-1"><span className="block text-[10px] font-black text-[#FCE9A6]">{l}</span><span className="block text-[9px] font-mono-num text-slate-300">{a}</span></div>))}</div></section>
+        <div className="flex items-center gap-2 overflow-x-auto pb-0.5 text-center">{[["VIP 1","100,000"],["VIP 2","200,000"],["VIP 3","300,000"],["SVIP","500,000"],["SVIP 1","600,000"],["SVIP 2","800,000"],["SVIP 3","1,000,000"]].map(([l,a])=>(<div key={l} className="shrink-0 min-w-[78px] rounded-xl border border-[#D4AF37]/25 bg-black/25 px-2.5 py-1"><span className="block text-[10px] font-black text-[#FCE9A6]">{l}</span><span className="block text-[9px] font-mono-num text-slate-300">{a}</span></div>))}</div></section>
 
       <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y">
-      <div className="max-w-3xl mx-auto px-4 pt-3 pb-6 space-y-4">
+      <div className="max-w-3xl mx-auto px-4 pt-2 pb-4 space-y-2.5">
         {feedback && (
           <div
             className={`rounded-2xl px-4 py-3 text-xs font-bold border ${
@@ -1279,7 +1279,7 @@ export const ProfilePage: React.FC = () => {
           <form
             onSubmit={handleSave}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg max-h-[90vh] overflow-y-auto no-scrollbar rounded-3xl bg-white border border-slate-200 p-6 space-y-4 shadow-2xl text-slate-900"
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto no-scrollbar rounded-3xl bg-white border border-slate-200 p-6 space-y-2.5 shadow-2xl text-slate-900"
           >
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-extrabold text-slate-900">تعديل الملف الشخصي</h2>
@@ -1437,7 +1437,7 @@ export const ProfilePage: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="my-room-choice-title"
-            className="w-full max-w-sm rounded-3xl bg-white border border-slate-200 p-5 space-y-4 shadow-2xl text-slate-900"
+            className="w-full max-w-sm rounded-3xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-2xl text-slate-900"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3">
@@ -1497,7 +1497,7 @@ export const ProfilePage: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="create-my-room-title"
-            className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-slate-200 p-6 space-y-4 shadow-2xl text-slate-900"
+            className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-slate-200 p-6 space-y-2.5 shadow-2xl text-slate-900"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3">
