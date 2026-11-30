@@ -991,7 +991,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
         }, 350);
       };
 
-      let kh1:any, kh2:any; Keyboard.addListener("keyboardWillShow", (info) => { setNativeKbHeight(info.keyboardHeight); setIsKeyboardOpen(true); }).then(h => kh1 = h); Keyboard.addListener("keyboardWillHide", () => { setNativeKbHeight(0); setIsKeyboardOpen(false); }).then(h => kh2 = h); viewport?.addEventListener('resize', updateKeyboardState);
+      let kh1:any, kh2:any; Keyboard.addListener("keyboardWillShow", (info) => { setNativeKbHeight(info.keyboardHeight); setIsKeyboardOpen(true); }).then(h => kh1 = h); Keyboard.addListener("keyboardWillHide", () => { inputRef.current?.blur(); setNativeKbHeight(0); setIsKeyboardOpen(false); }).then(h => kh2 = h); viewport?.addEventListener('resize', updateKeyboardState);
       viewport?.addEventListener('scroll', updateKeyboardState);
       window.addEventListener('resize', updateKeyboardState);
       window.addEventListener('orientationchange', resetAfterOrientationChange);
@@ -1026,7 +1026,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
     };
 
     return (
-      <><form
+      <><form style={(nativeKbHeight > 0 || showInlineEmojis) ? { position: "fixed", left: "12px", right: "12px", bottom: `${showInlineEmojis ? 230 : nativeKbHeight + 6}px`, zIndex: 95 } : undefined}
         onSubmit={handleSubmit}
         className="flex-1 min-w-0 flex items-center gap-1 rounded-full bg-black/35 border border-white/20 px-3 py-1">
         <input
@@ -1257,7 +1257,7 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
                       glyph={seatEmoji.emoji}
                       alt={seatEmoji.label || 'تفاعل'}
                       priority
-                      sizeClass="w-12 h-12 sm:w-14 sm:h-14"
+                      sizeClass="w-11 h-11 sm:w-14 sm:h-14"
                       fallbackTextClass="text-4xl"
                       className="drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]"
                     />
@@ -1301,7 +1301,7 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
             </span>
           )}
         </div>
-      <div className="h-[16px] mt-0.5 flex items-center justify-center">{seat.userId && (<span className="inline-flex items-center gap-0.5 rounded-full bg-black/55 border border-sky-400/30 px-1.5 py-[1px] text-[8.5px] font-mono-num font-extrabold text-sky-200"><span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span><DiamondIcon className="w-2 h-2" /></span>)}</div></button>
+      <div className="h-[14px] mt-0.5 flex items-center justify-center">{seat.userId && (<span className="inline-flex items-center gap-0.5 rounded-full bg-black/55 border border-sky-400/30 px-1.5 py-[1px] text-[8.5px] font-mono-num font-extrabold text-sky-200"><span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span><DiamondIcon className="w-2 h-2" /></span>)}</div></button>
     );
   }
 );
@@ -2479,7 +2479,7 @@ export const RoomPage: React.FC = () => {
     micSeats.length === 6
       ? 'grid-cols-3 gap-6'
       : micSeats.length === 12
-      ? 'grid-cols-4 gap-x-4 gap-y-6'
+      ? 'grid-cols-4 gap-x-3 gap-y-2'
       : 'grid-cols-6 gap-x-2.5 gap-y-4';
   const renderMicSeat = (seat: RoomSeat) => {
     const seatLookup = seat.userId ? userProfileLookup.get(seat.userId) : undefined;
@@ -2492,7 +2492,7 @@ export const RoomPage: React.FC = () => {
         isHost={Boolean(seat.userId && seat.userId === room?.hostId)}
         isHero5={false}
         vipLevel={seatLookup?.vipLevel || seat.vipLevel || 'none'}
-        sizeClass={micSeats.length === 6 && seat.seatIndex === 0 ? 'w-12 h-12' : 'w-11 h-11'}
+        sizeClass={micSeats.length === 6 && seat.seatIndex === 0 ? 'w-11 h-11' : 'w-11 h-11'}
         seat={
           seat.userId === user?.id && (seatLookup?.frameId || equippedFrameId)
             ? { ...seat, frameId: seatLookup?.frameId || equippedFrameId || seat.frameId }
@@ -2848,7 +2848,7 @@ export const RoomPage: React.FC = () => {
         </div>
 
         {/* 2. TAKA MIC GRID */}
-        <section className="shrink-0 relative z-20 min-h-[270px] flex flex-col justify-start pt-0">
+        <section className="shrink-0 relative z-20 h-[272px] shrink-0 flex flex-col justify-start pt-0">
           <div className={`grid w-full content-center justify-items-center px-1.5 ${micGridClass}`}>
             {micSeats.map(renderMicSeat)}
           </div>
@@ -3141,7 +3141,7 @@ export const RoomPage: React.FC = () => {
                       glyph={fly.gift.glyph}
                       alt={fly.gift.name}
                       priority
-                      sizeClass="w-12 h-12"
+                      sizeClass="w-11 h-11"
                       fallbackTextClass="text-4xl"
                       className="drop-shadow-[0_6px_16px_rgba(251,191,36,0.95)]"
                     />
