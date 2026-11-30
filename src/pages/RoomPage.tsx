@@ -1039,7 +1039,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
           placeholder="أهلاً..."
           className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none py-1"
         />
-        {false && (
+        {!(isKeyboardOpen || showInlineEmojis) && (
           <button
             type="button"
             onClick={() => {
