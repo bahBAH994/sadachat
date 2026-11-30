@@ -242,7 +242,7 @@ export async function submitUsdtWithdrawalInSupabase(
     );
   }
 
-  const currency = payload.sourceCurrency === 'coins' ? 'coins' : 'diamonds';
+  const currency: 'diamonds' = 'diamonds';
   if (currency === 'diamonds' && isFemaleVoiceLocked(freshUser)) {
     throw new Error('رصيد الألماس مقفل لحين إتمام التوثيق الصوتي واعتماد الإدارة.');
   }

@@ -955,7 +955,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
     setShowEmojiPicker,
   }) => {
     const [chatText, setChatText] = useState(''); const [showInlineEmojis, setShowInlineEmojis] = useState(false);
-    const [isKeyboardOpen, setIsKeyboardOpen] = useState(false); const [nativeKbHeight, setNativeKbHeight] = useState(0);
+    const [isKeyboardOpen, setIsKeyboardOpen] = useState(false); const [nativeKbHeight, setNativeKbHeight] = useState(285);
 
     useEffect(() => {
       insertEmojiRef.current = (emoji) => setChatText((current) => `${current}${emoji}`);
@@ -3788,7 +3788,7 @@ export const RoomPage: React.FC = () => {
             );
           }}
           onUpdateSettings={handleUpdateRoomSettings}
-          onClearRoomChat={handleClearRoomChat}
+          
           onAdminAction={runAdminAction}
           onClose={() => setShowSettingsModal(false)}
         />
