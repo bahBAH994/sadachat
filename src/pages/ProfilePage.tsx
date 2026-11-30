@@ -830,7 +830,7 @@ export const ProfilePage: React.FC = () => {
       <div className="max-w-3xl mx-auto px-4 pt-2 pb-4 space-y-2.5">
         {feedback && (
           <div
-            className={`rounded-2xl px-4 py-3 text-xs font-bold border ${
+            className={`rounded-2xl px-4 py-1.5 text-xs font-bold border ${
               feedback.type === 'ok'
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                 : 'bg-rose-50 border-rose-200 text-rose-700'
@@ -1015,14 +1015,14 @@ export const ProfilePage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="rounded-2xl bg-rose-600 hover:bg-rose-700 px-4 py-3 text-sm font-extrabold text-white cursor-pointer transition"
+                className="rounded-2xl bg-rose-600 hover:bg-rose-700 px-4 py-1.5 text-sm font-extrabold text-white cursor-pointer transition"
               >
                 نعم
               </button>
               <button
                 type="button"
                 onClick={() => setShowLogoutConfirm(false)}
-                className="rounded-2xl bg-slate-200 hover:bg-slate-300 px-4 py-3 text-sm font-extrabold text-slate-700 cursor-pointer transition"
+                className="rounded-2xl bg-slate-200 hover:bg-slate-300 px-4 py-1.5 text-sm font-extrabold text-slate-700 cursor-pointer transition"
               >
                 لا
               </button>
@@ -1410,7 +1410,7 @@ export const ProfilePage: React.FC = () => {
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 flex items-center gap-2 text-sm font-extrabold text-amber-900">
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-1.5 flex items-center gap-2 text-sm font-extrabold text-amber-900">
                 <ShieldCheck className="w-5 h-5 text-amber-600" />
                 <span>{user.is_admin ? 'حساب الإدارة العامة' : 'حساب مالك وكالة'}</span>
               </div>
