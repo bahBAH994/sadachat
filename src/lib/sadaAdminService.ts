@@ -851,7 +851,7 @@ export async function approveUsdtDepositInSupabase(depositId: string): Promise<v
     .select('id')
     .maybeSingle();
   if (approvalError) throw new Error(`تعذّر اعتماد طلب الإيداع: ${approvalError.message}`);
-  if (!approvedDeposit) throw new Error('تمت مراجعة هذا الطلب مسبقاً.');
+  if (!approvedDeposit) throw new Error('تمت مراجعة هذا الطلب مسبقاً.'); if (String(dep.txHash || '').startsWith('RECHARGE_AGENT')) { const curAgents = Array.isArray((state.settings as Record<string, unknown>).rechargeAgents) ? ((state.settings as Record<string, unknown>).rechargeAgents as unknown[]) : []; const parts = String(dep.txHash).split('|').map((x) => x.trim()); await savePlatformSettingsInSupabase({ rechargeAgents: [...curAgents, { userId: dep.userId, name: parts[1] || u.displayName, contact: parts[2] || '', approvedAt: now }] } as Partial<PlatformSettings>); return; }
 
   const tier = getRechargeRewardTier(dep.amountUsdt, state.settings.rechargeRewardTiers);
   const nextUnlocked = [...u.unlockedFrames];
