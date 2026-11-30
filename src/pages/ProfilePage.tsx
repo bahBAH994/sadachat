@@ -770,8 +770,8 @@ export const ProfilePage: React.FC = () => {
         </div>
       </section>
 
-      <div className="w-full max-w-3xl mx-auto -mt-6 relative z-20 shrink-0 rounded-t-[28px] bg-[#0C101B] px-4 pt-5 pb-3 space-y-3">
-        <section className="rounded-3xl bg-[#141927] border border-white/10 p-3 flex items-center gap-2 overflow-x-auto pb-0.5 text-center">
+      <div className="w-full max-w-3xl mx-auto -mt-8 relative z-20 shrink-0 rounded-t-[24px] bg-[#0C101B] px-4 pt-2 pb-1.5 space-y-2">
+        <section className="rounded-2xl bg-[#141927] border border-white/10 px-2 py-2 grid grid-cols-4 gap-2 text-center">
           <button type="button" onClick={() => navigate('/my-level')} className="flex flex-col items-center gap-1 cursor-pointer">
             <div className="w-10 h-10 rounded-2xl bg-amber-400/10 border border-amber-300/25 flex items-center justify-center text-[#FCE9A6]"><CrownIcon className="w-5 h-5" /></div>
             <span className="text-[11px] font-extrabold text-slate-200">مستواي</span>
@@ -818,7 +818,7 @@ export const ProfilePage: React.FC = () => {
 
       <section
         aria-label="مستويات عضوية VIP"
-        className="mx-auto w-full max-w-3xl shrink-0 border-y border-amber-300/20 bg-gradient-to-r from-[#171522] via-[#201A0D] to-[#101522] px-4 py-2.5"
+        className="mx-auto w-full max-w-3xl shrink-0 border-y border-amber-300/20 bg-gradient-to-r from-[#171522] via-[#201A0D] to-[#101522] px-4 py-1.5"
       >
         <div className="mb-2 flex items-center justify-between">
           <span className="text-xs font-black text-[#FCE9A6]">عضوية VIP الملكية</span>
@@ -826,7 +826,7 @@ export const ProfilePage: React.FC = () => {
         </div>
         <div className="flex items-center gap-2 overflow-x-auto pb-0.5 text-center">{[["VIP 1","100,000"],["VIP 2","200,000"],["VIP 3","300,000"],["SVIP","500,000"],["SVIP 1","600,000"],["SVIP 2","800,000"],["SVIP 3","1,000,000"]].map(([l,a])=>(<div key={l} className="shrink-0 min-w-[78px] rounded-xl border border-[#D4AF37]/25 bg-black/25 px-2.5 py-1"><span className="block text-[10px] font-black text-[#FCE9A6]">{l}</span><span className="block text-[9px] font-mono-num text-slate-300">{a}</span></div>))}</div></section>
 
-      <div className="h-[40dvh] shrink-0 overflow-y-auto overscroll-y-contain touch-pan-y">
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y">
       <div className="max-w-3xl mx-auto px-4 pt-2 pb-4 space-y-2.5">
         {feedback && (
           <div
