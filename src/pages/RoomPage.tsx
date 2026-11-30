@@ -1028,7 +1028,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
     return (
       <><><form
         onSubmit={handleSubmit}
-        style={(isKeyboardOpen || showInlineEmojis) ? { bottom: `${showInlineEmojis ? 276 : Math.max(nativeKbHeight, 260) + 6}px` } : undefined} className={(isKeyboardOpen || showInlineEmojis) ? "fixed inset-x-3 z-[90] flex items-center gap-1.5 rounded-full bg-slate-950/95 border border-amber-300/45 px-3 py-1.5 shadow-2xl backdrop-blur-xl" : "flex-1 min-w-0 flex items-center gap-1 rounded-full bg-black/15 border border-white/20 px-3 py-1"}
+        style={(isKeyboardOpen || showInlineEmojis) ? { bottom: `${showInlineEmojis ? 276 : Math.max(nativeKbHeight, 260) + 6}px` } : undefined} className={false ? "fixed inset-x-3 z-[90] flex items-center gap-1.5 rounded-full bg-slate-950/95 border border-amber-300/45 px-3 py-1.5 shadow-2xl backdrop-blur-xl" : "flex-1 min-w-0 flex items-center gap-1 rounded-full bg-black/15 border border-white/20 px-3 py-1"}
       >
         <input
           ref={inputRef}
@@ -1039,7 +1039,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
           placeholder="أهلاً..."
           className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none py-1"
         />
-        {(isKeyboardOpen || showInlineEmojis) && (
+        {false && (
           <button
             type="button"
             onClick={() => {
