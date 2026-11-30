@@ -1028,7 +1028,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
     return (
       <><><form
         onSubmit={handleSubmit}
-        style={(isKeyboardOpen || showInlineEmojis) ? { bottom: `${showInlineEmojis ? 276 : Math.max(nativeKbHeight, 260) + 6}px` } : undefined} style={(isKeyboardOpen || showInlineEmojis) ? { position: "fixed", left: "12px", right: "12px", bottom: `${showInlineEmojis ? 270 : Math.max(nativeKbHeight, 265) + 6}px`, zIndex: 60 } : undefined} className={false ? "fixed inset-x-3 z-[90] flex items-center gap-1.5 rounded-full bg-slate-950/95 border border-amber-300/45 px-3 py-1.5 shadow-2xl backdrop-blur-xl" : "flex-1 min-w-0 flex items-center gap-1 rounded-full bg-black/15 border border-white/20 px-3 py-1"}
+        style={(isKeyboardOpen || showInlineEmojis) ? { bottom: `${showInlineEmojis ? 276 : Math.max(nativeKbHeight, 260) + 6}px` } : undefined} style={(isKeyboardOpen || showInlineEmojis) ? { position: "fixed", left: "12px", right: "12px", bottom: `${showInlineEmojis ? 270 : Math.max(nativeKbHeight, 265) + 6}px`, zIndex: 60 } : undefined} style={(isKeyboardOpen || showInlineEmojis) ? { position: "fixed", left: "12px", right: "12px", bottom: "6px", transform: `translate3d(0, -${showInlineEmojis ? 268 : Math.max(nativeKbHeight, 265)}px, 0)`, willChange: "transform", zIndex: 60 } : { transform: "translate3d(0, 0, 0)" }} className={false ? "fixed inset-x-3 z-[90] flex items-center gap-1.5 rounded-full bg-slate-950/95 border border-amber-300/45 px-3 py-1.5 shadow-2xl backdrop-blur-xl" : "flex-1 min-w-0 flex items-center gap-1 rounded-full bg-black/15 border border-white/20 px-3 py-1"}
       >
         <input
           ref={inputRef}
