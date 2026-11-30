@@ -1038,7 +1038,7 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         const joinRes = await joinRoomInSupabase(roomId, userRef.current || currentUser);
         if (activeRoomIdRef.current !== roomId) return;
         safeSetItem(ACTIVE_ROOM_STORAGE_KEY, roomId);
-        const hadOldSeat = Array.isArray(joinRes.room?.seats) && joinRes.room.seats.some((s) => s.userId === user?.id); if (hadOldSeat) { const cleanedSeats = await updateRoomSeatInSupabase(roomId, user, { type: "leave" }).catch(() => joinRes.room.seats.map((s) => s.userId === user?.id ? { ...s, userId: null, displayName: null, avatarUrl: null, isMuted: false, isSpeaking: false } : s)); setRoom({ ...joinRes.room, seats: cleanedSeats, messages: [] }); } else { setRoom({ ...joinRes.room, messages: [] }); }
+        const hadOldSeat = Array.isArray(joinRes.room?.seats) && joinRes.room.seats.some((s) => s.userId === user?.id); if (hadOldSeat) { const cleanedSeats = await updateRoomSeatInSupabase(roomId, user, { type: "leave" }).catch(() => joinRes.room.seats.map((s) => s.userId === user?.id ? { ...s, userId: null, displayName: null, avatarUrl: null, isMuted: false, isSpeaking: false } : s)); setRoom({ ...joinRes.room, seats: cleanedSeats, messages: [] }); } else { /* staleMicCleanup */ const cleanSeats = (joinRes.room.micSeats || []).map((s) => s.userId === user.id ? { ...s, userId: null, displayName: null, avatarUrl: null, frameId: null, isMuted: false } : s); setRoom({ ...joinRes.room, micSeats: cleanSeats, messages: [] }); }
         setExtras(joinRes.extras);
         if (joinRes.entryEvent) {
           showTimedEntryBanner(joinRes.entryEvent);
