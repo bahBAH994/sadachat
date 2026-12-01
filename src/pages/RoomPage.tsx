@@ -1034,17 +1034,14 @@ const RoomChatInput = memo<RoomChatInputProps>(
           type="text"
           value={chatText}
           onChange={(e) => setChatText(e.target.value)}
-          onFocus={() => { setShowInlineEmojis(false); setIsKeyboardOpen(true); window.scrollTo(0, 0); onInputFocus(); }} onBlur={() => { setIsKeyboardOpen(false); setNativeKbHeight(0); }}
+          onFocus={() => { setShowInlineEmojis(false); setIsKeyboardOpen(true); window.scrollTo(0, 0); }} onBlur={() => { setIsKeyboardOpen(false); setNativeKbHeight(0); }}
           placeholder="أهلاً..."
           className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none py-1"
         />
         {!showInlineEmojis && (
           <button
             type="button"
-            onClick={() => {
-              inputRef.current?.blur();
-              setIsKeyboardOpen(false); setShowInlineEmojis((v) => !v);
-            }}
+            onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); setShowInlineEmojis(true); setIsKeyboardOpen(false); inputRef.current?.blur(); }}
             className="w-8 h-8 rounded-full flex items-center justify-center text-[#FCE9A6] cursor-pointer shrink-0"
             aria-label="سمايلات"
           >
