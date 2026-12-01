@@ -855,3 +855,4 @@ html, body, #root { width: 100%; max-width: 100vw; overflow-x: hidden; margin: 0
 main, section, header, nav { box-sizing: border-box; }
 
 /* gpu-input-bar */ html, body, #root { height: 100dvh; overflow: hidden; overscroll-behavior: none; } input, textarea { transform: translateZ(0); }
+/* zero-bounce-lock */ html, body, #root { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-height: 100vh !important; overflow: hidden !important; overscroll-behavior: none !important; touch-action: manipulation; }
