@@ -1052,7 +1052,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
           </button>
         )}
         <button
-          type="submit" onMouseDown={(e) => e.preventDefault()} onTouchStart={(e) => e.preventDefault()}
+          type="submit" onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); }}
           disabled={!chatText.trim()}
           className="w-8 h-8 rounded-full bg-gradient-to-br from-[#FEF08A] via-[#D4AF37] to-[#B45309] border border-[#FFF8DC] text-[#070913] flex items-center justify-center cursor-pointer shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.45)] disabled:opacity-50 disabled:cursor-default active:scale-95"
           aria-label="إرسال"
@@ -3886,7 +3886,7 @@ export const RoomPage: React.FC = () => {
                     className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-3 text-left font-mono-num text-sm text-white focus:border-amber-300 focus:outline-none"
                   />
                   <button
-                    type="submit" onMouseDown={(e) => e.preventDefault()} onTouchStart={(e) => e.preventDefault()}
+                    type="submit" onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); }}
                     className="w-full rounded-xl bg-amber-400 px-4 py-3 text-sm font-extrabold text-slate-950 cursor-pointer"
                   >
                     تحقق ودخول
