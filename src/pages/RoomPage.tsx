@@ -2332,7 +2332,7 @@ export const RoomPage: React.FC = () => {
       if (feed) {
         feed.scrollTop = feed.scrollHeight;
       }
-      chatEndRef.current?;
+      
     }, 100);
 
     return () => window.clearTimeout(timeout);
