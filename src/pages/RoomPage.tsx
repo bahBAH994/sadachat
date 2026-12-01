@@ -1056,7 +1056,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
         >
           <Send className="w-3.5 h-3.5" />
         </button>
-      </form>{showInlineEmojis && (<div className='fixed inset-x-0 bottom-0 h-[225px] z-[99] bg-[#101522] border-t border-amber-300/30 p-2.5 shadow-2xl flex flex-col'><div className='flex items-center justify-between pb-1.5 px-1'><span className='text-[11px] font-bold text-[#FCE9A6]'>Emojis</span><button type='button' onClick={() => setShowInlineEmojis(false)} className='px-2.5 py-0.5 rounded-lg bg-white/10 text-xs font-bold text-slate-200'>X</button></div><div className='flex-1 overflow-hidden'><div className='grid grid-cols-8 gap-2 text-2xl text-center'>{['\uD83D\uDE00','\uD83D\uDE02','\uD83E\uDD23','\uD83D\uDE0D','\uD83E\uDD70','\uD83D\uDE18','\uD83D\uDE0E','\uD83E\uDD73','\uD83E\uDD29','\uD83D\uDE2D','\uD83D\uDE31','\uD83D\uDE21','\uD83E\uDD7A','\uD83E\uDD17','\uD83E\uDD14','\uD83D\uDE34','\uD83D\uDD25','\u2764\uFE0F','\uD83D\uDC96','\uD83D\uDCAF','\uD83D\uDC4F','\uD83D\uDE4C','\uD83D\uDC4D','\uD83C\uDF39','\uD83D\uDC51','\uD83D\uDC8E','\uD83C\uDF89'].map((em) => (<button key={em} type='button' onClick={() => setChatText((c) => c + em)} className='py-1 rounded-xl hover:bg-white/10 active:scale-90 transition'>{em}</button>))}</div></div></div>)}</>
+      </form>{showInlineEmojis && (<div className='fixed inset-x-0 bottom-0 h-[205px] z-[99] bg-[#101522] border-t border-amber-300/30 p-2.5 shadow-2xl flex flex-col'><div className='flex items-center justify-between pb-1.5 px-1'><span className='text-[11px] font-bold text-[#FCE9A6]'>Emojis</span><button type='button' onClick={() => setShowInlineEmojis(false)} className='px-2.5 py-0.5 rounded-lg bg-white/10 text-xs font-bold text-slate-200'>X</button></div><div className='flex-1 overflow-hidden'><div className='grid grid-cols-8 gap-2 text-2xl text-center'>{['\uD83D\uDE00','\uD83D\uDE02','\uD83E\uDD23','\uD83D\uDE0D','\uD83E\uDD70','\uD83D\uDE18','\uD83D\uDE0E','\uD83E\uDD73','\uD83E\uDD29','\uD83D\uDE2D','\uD83D\uDE31','\uD83D\uDE21','\uD83E\uDD7A','\uD83E\uDD17','\uD83E\uDD14','\uD83D\uDE34','\uD83D\uDD25','\u2764\uFE0F','\uD83D\uDC96','\uD83D\uDCAF','\uD83D\uDC4F','\uD83D\uDE4C','\uD83D\uDC4D','\uD83C\uDF39'].map((em) => (<button key={em} type='button' onClick={() => setChatText((c) => c + em)} className='py-1 rounded-xl hover:bg-white/10 active:scale-90 transition'>{em}</button>))}</div></div></div>)}</>
     );
   }
 );
@@ -1271,7 +1271,7 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
             </span>
           )}
 
-          {/* Mic Muted Badge */}
+          {/* Smart Top Diamond Badge (Floats above Avatar Frame when equipped) */}{seat.userId && (<span className={`absolute left-1/2 -translate-x-1/2 inline-flex items-center gap-0.5 rounded-full bg-black/75 backdrop-blur-md border px-1.5 py-[1px] text-[8.5px] font-mono-num font-extrabold whitespace-nowrap shadow-[0_2px_8px_rgba(0,0,0,0.8)] ${frameUrl ? "-top-2.5 z-40 border-amber-300/70 text-[#FCE9A6]" : "-top-1.5 z-30 border-sky-400/40 text-sky-200"}`}><span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span><DiamondIcon className="w-2 h-2" /></span>)}{/* Mic Muted Badge */}
           {seat.userId && seat.isMuted && (
             <span className="absolute -bottom-0.5 -left-0.5 w-4 h-4 rounded-full bg-rose-600 border border-[#0A0805] flex items-center justify-center text-white z-10">
               <MicOff className="w-2.5 h-2.5" />
@@ -1298,7 +1298,7 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
             </span>
           )}
         </div>
-      <div className="h-[14px] mt-0.5 flex items-center justify-center">{seat.userId && (<span className="inline-flex items-center gap-0.5 rounded-full bg-black/55 border border-sky-400/30 px-1.5 py-[1px] text-[8.5px] font-mono-num font-extrabold text-sky-200"><span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span><DiamondIcon className="w-2 h-2" /></span>)}</div></button>
+      </button>
     );
   }
 );
@@ -2990,7 +2990,7 @@ export const RoomPage: React.FC = () => {
         )}
 
         {/* 4. FIXED SINGLE-ROW BOTTOM ACTION BAR */}
-        <footer className="relative z-30 shrink-0 bg-[#14161f] px-2 py-2 pb-4">
+        <footer className="relative z-30 shrink-0 bg-gradient-to-t from-[#070913]/95 via-[#070913]/75 to-transparent backdrop-blur-md px-2.5 py-2 pb-3">
           <div className="flex items-center gap-1.5">
             {/* 1. Public Chat Input Box */}
             <RoomChatInput
