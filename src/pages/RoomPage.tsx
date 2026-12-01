@@ -1018,7 +1018,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
       const text = chatText.trim();
       try {
         await sendChat(text);
-        setChatText(''); setShowInlineEmojis(false); setNativeKbHeight(0); setIsKeyboardOpen(false); inputRef.current?.blur();
+        setChatText(''); setShowInlineEmojis(false); setTimeout(() => { setNativeKbHeight(0); setIsKeyboardOpen(false); inputRef.current?.blur(); }, 120);
         setShowEmojiPicker(false);
       } catch {
         setChatText(text);
@@ -2332,7 +2332,7 @@ export const RoomPage: React.FC = () => {
       if (feed) {
         feed.scrollTop = feed.scrollHeight;
       }
-      chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+      chatEndRef.current?.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
     }, 100);
 
     return () => window.clearTimeout(timeout);
