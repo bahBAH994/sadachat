@@ -857,7 +857,7 @@ main, section, header, nav { box-sizing: border-box; }
 /* gpu-input-bar */ html, body, #root { height: 100dvh; overflow: hidden; overscroll-behavior: none; } input, textarea { transform: translateZ(0); }
 /* zero-bounce-lock */ html, body, #root { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-height: 100vh !important; overflow: hidden !important; overscroll-behavior: none !important; touch-action: manipulation; }
 /* gpu-room-boost */
-html,body,#root{overscroll-behavior:none!important;-webkit-overflow-scrolling:touch;overflow:hidden!important;height:100dvh!important;width:100vw!important;position:fixed!important;inset:0!important;}
+html,body,#root{overscroll-behavior:none!important;-webkit-overflow-scrolling:touch;overflow:hidden!important;height:100%!important;width:100vw!important;position:fixed!important;inset:0!important;}
 .room-gpu-layer{contain:layout style paint;transform:translateZ(0);will-change:transform;}
 
 /* zero-kb-gap */

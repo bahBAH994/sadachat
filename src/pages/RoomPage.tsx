@@ -1271,7 +1271,7 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
             </span>
           )}
 
-          {/* Smart Top Diamond Badge (Floats above Avatar Frame when equipped) */}{seat.userId && (<span className={`absolute left-1/2 -translate-x-1/2 inline-flex items-center gap-0.5 rounded-full bg-black/75 backdrop-blur-md border px-1.5 py-[1px] text-[8.5px] font-mono-num font-extrabold whitespace-nowrap shadow-[0_2px_8px_rgba(0,0,0,0.8)] ${frameUrl ? "-top-2.5 z-40 border-amber-300/70 text-[#FCE9A6]" : "-top-1.5 z-30 border-sky-400/40 text-sky-200"}`}><span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span><DiamondIcon className="w-2 h-2" /></span>)}{/* Smart Top Diamond Badge (Floats above Avatar Frame when equipped) */}{seat.userId && (<span className={`absolute -bottom-1 -right-1 z-40 inline-flex items-center gap-0.5 rounded-full bg-black/90 border border-amber-300/60 px-1 py-0 text-[7.5px] font-mono-num font-extrabold text-[#FCE9A6] leading-tight shadow`}><span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span><DiamondIcon className="w-2 h-2" /></span>)}{/* Smart Top Diamond Badge (Floats above Avatar Frame when equipped) */}{seat.userId && (<span className={`absolute -bottom-1 -right-1 z-40 inline-flex items-center gap-0.5 rounded-full bg-black/90 border border-amber-300/60 px-1 py-0 text-[7.5px] font-mono-num font-extrabold text-[#FCE9A6] leading-tight shadow`}><span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span><DiamondIcon className="w-2 h-2" /></span>)}{/* Mic Muted Badge */}
+          {/* Smart Top Diamond Badge (Floats above Avatar Frame when equipped) */}{/* Smart Top Diamond Badge (Floats above Avatar Frame when equipped) */}{seat.userId && (<span className={`absolute -bottom-1 -right-1 z-40 inline-flex items-center gap-0.5 rounded-full bg-black/90 border border-amber-300/60 px-1 py-0 text-[7.5px] font-mono-num font-extrabold text-[#FCE9A6] leading-tight shadow`}><span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span><DiamondIcon className="w-2 h-2" /></span>)}{/* Smart Top Diamond Badge (Floats above Avatar Frame when equipped) */}{seat.userId && (<span className={`absolute -bottom-1 -right-1 z-40 inline-flex items-center gap-0.5 rounded-full bg-black/90 border border-amber-300/60 px-1 py-0 text-[7.5px] font-mono-num font-extrabold text-[#FCE9A6] leading-tight shadow`}><span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span><DiamondIcon className="w-2 h-2" /></span>)}{/* Mic Muted Badge */}
           {seat.userId && seat.isMuted && (
             <span className="absolute -bottom-0.5 -left-0.5 w-4 h-4 rounded-full bg-rose-600 border border-[#0A0805] flex items-center justify-center text-white z-10">
               <MicOff className="w-2.5 h-2.5" />
@@ -2332,7 +2332,7 @@ export const RoomPage: React.FC = () => {
       if (feed) {
         feed.scrollTop = feed.scrollHeight;
       }
-      chatEndRef.current?.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
+      chatEndRef.current?;
     }, 100);
 
     return () => window.clearTimeout(timeout);
