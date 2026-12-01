@@ -1026,7 +1026,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
     };
 
     return (
-      <><form style={(nativeKbHeight > 0 || showInlineEmojis) ? { position: "fixed", left: "12px", right: "12px", bottom: `${showInlineEmojis ? 222 : 6}px`, zIndex: 95 } : undefined}
+      <><form style={(nativeKbHeight > 0 || showInlineEmojis) ? { position: "fixed", left: "12px", right: "12px", bottom: `${showInlineEmojis ? 222 : Math.max(nativeKbHeight, 265) + 6}px`, zIndex: 95 } : undefined}
         onSubmit={handleSubmit}
         className="flex-1 min-w-0 flex items-center gap-1 rounded-full bg-[#070B14] border-[#D4AF37]/60 shadow-2xl px-3 py-1">
         <input
