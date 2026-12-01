@@ -1,3 +1,4 @@
+const resetViewportScroll=()=>{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;const r=document.getElementById('root');if(r)r.scrollTop=0;};window.addEventListener('scroll',resetViewportScroll,true);document.addEventListener('focusin',()=>{resetViewportScroll();requestAnimationFrame(resetViewportScroll);setTimeout(resetViewportScroll,60);},true);document.addEventListener('touchmove',(e)=>{const el=e.target as HTMLElement|null;if(!el)return;if(el.closest('.overflow-y-auto,[data-scrollable]'))return;e.preventDefault();},{passive:false});/* preventRoomTouchDrag */
 window.addEventListener('scroll', () => { if (window.scrollY !== 0 || window.scrollX !== 0) window.scrollTo(0, 0); }, { passive: true });
 import React, { Component } from 'react';
 import { createRoot } from 'react-dom/client';

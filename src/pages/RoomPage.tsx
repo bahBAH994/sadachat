@@ -2476,7 +2476,7 @@ export const RoomPage: React.FC = () => {
     micSeats.length === 6
       ? 'grid-cols-3 gap-6'
       : micSeats.length === 12
-      ? 'grid-cols-4 gap-x-3 gap-y-2'
+      ? 'grid-cols-4 gap-x-3 gap-y-1'
       : 'grid-cols-6 gap-x-2.5 gap-y-4';
   const renderMicSeat = (seat: RoomSeat) => {
     const seatLookup = seat.userId ? userProfileLookup.get(seat.userId) : undefined;
