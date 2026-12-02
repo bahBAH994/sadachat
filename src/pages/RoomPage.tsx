@@ -3527,7 +3527,7 @@ export const RoomPage: React.FC = () => {
                   <button key={g.id} type="button" onClick={() => setSelectedGiftId(g.id)}
                     className={`relative flex flex-col items-center rounded-2xl p-2 border cursor-pointer ${selectedGiftId === g.id ? 'bg-gradient-to-b from-[#D4AF37]/30 to-[#070913] border-[#FCE9A6]' : 'bg-white/5 border-white/10'}`}>
                     {g.category === 'lucky' && <span className="absolute top-1 right-1 rounded-full bg-emerald-500/90 px-1.5 text-[8px] font-black text-white">x500</span>}
-                    <img src={g.glyph} alt={g.name} className="w-11 h-11 object-contain mb-1" />
+                    {g.glyph.startsWith("http") ? <img src={g.glyph} alt={g.name} className="w-11 h-11 object-contain mb-1" /> : <span className="text-4xl leading-none my-1 drop-shadow-md">{g.glyph}</span>}
                     <span className="text-[10px] font-extrabold text-white truncate w-full text-center">{g.name}</span>
                     <span className="inline-flex items-center gap-0.5 text-[10px] font-mono-num font-bold text-[#FCE9A6]"><CoinIcon className="w-3 h-3" />{g.coins_cost.toLocaleString('en-US')}</span>
                   </button>
