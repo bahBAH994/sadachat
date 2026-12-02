@@ -1518,6 +1518,7 @@ export const RoomPage: React.FC = () => {
     handleManualSpeakToggle,
     handleRequestMicAccess,
     sendChat,
+    sendGift,
     sendSeatEmoji,
     updateSettings,
     runAdminAction,
@@ -1544,6 +1545,25 @@ export const RoomPage: React.FC = () => {
   const [agencyEntryPassword, setAgencyEntryPassword] = useState('');
   const [agencyEntryError, setAgencyEntryError] = useState<string | null>(null);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [showGiftDrawer, setShowGiftDrawer] = useState(false);
+  const [roomGifts, setRoomGifts] = useState<Array<{ id: string; name: string; coins_cost: number; diamonds_value: number; xp_gain: number; tier: string; category: string; glyph: string }>>([]);
+  const [selectedGiftId, setSelectedGiftId] = useState<string>('');
+  const [giftRecipientId, setGiftRecipientId] = useState<string>('');
+  const [giftQty, setGiftQty] = useState<number>(1);
+  const [giftTab, setGiftTab] = useState<'all' | 'lucky' | 'flame'>('all');
+  const [sendingGift, setSendingGift] = useState(false);
+
+  useEffect(() => {
+    if (!showGiftDrawer) return;
+    void supabase.from('sada_gifts').select('*').order('coins_cost', { ascending: true }).then(({ data }) => {
+      if (data && data.length > 0) {
+        setRoomGifts(data);
+        setSelectedGiftId((prev) => prev || data[0].id);
+      }
+    });
+    const seated = (room?.seats || []).find((s) => s.userId && s.userId !== user?.id) || (room?.seats || []).find((s) => s.userId);
+    if (seated?.userId) setGiftRecipientId((prev) => prev || seated.userId!);
+  }, [showGiftDrawer, room?.seats, user?.id]);
   const [showWheelModal, setShowWheelModal] = useState(false);
   const [showGamesOverlay, setShowGamesOverlay] = useState(false);
   const [showInboxOverlay, setShowInboxOverlay] = useState(false);
@@ -3402,6 +3422,70 @@ export const RoomPage: React.FC = () => {
         )}
       </AnimatePresence>
 
+      <AnimatePresence>
+        {showGiftDrawer && (
+          <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/55" onClick={() => setShowGiftDrawer(false)}>
+            <motion.div
+              initial={{ y: 90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 90, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-2xl rounded-t-3xl border-t border-[#F3D37A]/50 bg-[#0B0F1D]/95 backdrop-blur-xl p-4 pb-5 space-y-3"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  {[{ id: 'all', label: 'الكل ✨' }, { id: 'lucky', label: 'الحظ 🍀' }, { id: 'flame', label: 'المشاهير 🔥' }].map((t) => (
+                    <button key={t.id} type="button" onClick={() => setGiftTab(t.id as 'all' | 'lucky' | 'flame')}
+                      className={`px-3 py-1 rounded-full text-xs font-extrabold border cursor-pointer ${giftTab === t.id ? 'bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] border-[#FFF8DC] text-[#070913]' : 'bg-white/5 border-white/10 text-slate-300'}`}>
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+                <button type="button" onClick={() => setShowGiftDrawer(false)} className="w-7 h-7 rounded-full bg-white/10 text-slate-300 flex items-center justify-center cursor-pointer"><X className="w-4 h-4" /></button>
+              </div>
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+                <span className="text-[11px] font-bold text-[#FCE9A6] shrink-0">إلى:</span>
+                {(room?.seats || []).filter((s) => s.userId).map((s) => (
+                  <button key={s.seatIndex} type="button" onClick={() => setGiftRecipientId(s.userId!)}
+                    className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 border text-[11px] font-bold shrink-0 cursor-pointer ${giftRecipientId === s.userId ? 'bg-[#D4AF37]/30 border-[#FCE9A6] text-white' : 'bg-white/5 border-white/10 text-slate-300'}`}>
+                    <span className="w-4 h-4 rounded-full bg-[#D4AF37] text-[#070913] text-[9px] font-black flex items-center justify-center">{s.seatIndex + 1}</span>
+                    <span className="max-w-[70px] truncate">{s.displayName}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="grid grid-cols-4 gap-2 max-h-52 overflow-y-auto no-scrollbar py-1">
+                {roomGifts.filter((g) => giftTab === 'all' || g.category === giftTab).map((g) => (
+                  <button key={g.id} type="button" onClick={() => setSelectedGiftId(g.id)}
+                    className={`relative flex flex-col items-center rounded-2xl p-2 border cursor-pointer ${selectedGiftId === g.id ? 'bg-gradient-to-b from-[#D4AF37]/30 to-[#070913] border-[#FCE9A6]' : 'bg-white/5 border-white/10'}`}>
+                    {g.category === 'lucky' && <span className="absolute top-1 right-1 rounded-full bg-emerald-500/90 px-1.5 text-[8px] font-black text-white">x500</span>}
+                    <img src={g.glyph} alt={g.name} className="w-11 h-11 object-contain mb-1" />
+                    <span className="text-[10px] font-extrabold text-white truncate w-full text-center">{g.name}</span>
+                    <span className="inline-flex items-center gap-0.5 text-[10px] font-mono-num font-bold text-[#FCE9A6]"><CoinIcon className="w-3 h-3" />{g.coins_cost.toLocaleString('en-US')}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
+                <div className="flex items-center gap-1.5 text-xs font-mono-num font-extrabold text-[#FCE9A6]"><CoinIcon className="w-4 h-4" /><span>{(user?.coins ?? 0).toLocaleString('en-US')}</span></div>
+                <div className="flex items-center gap-1.5">
+                  {[1, 10, 99].map((q) => (
+                    <button key={q} type="button" onClick={() => setGiftQty(q)} className={`px-2.5 py-1.5 rounded-xl text-[11px] font-mono-num font-extrabold border cursor-pointer ${giftQty === q ? 'bg-[#D4AF37]/35 border-[#FCE9A6] text-[#FCE9A6]' : 'bg-white/5 border-white/15 text-slate-300'}`}>x{q}</button>
+                  ))}
+                  <button type="button" disabled={sendingGift || !selectedGiftId}
+                    onClick={async () => {
+                      const targetId = giftRecipientId || room?.hostId;
+                      if (!targetId || !selectedGiftId || !sendGift) return;
+                      setSendingGift(true);
+                      try { await sendGift({ giftId: selectedGiftId, recipientIds: [targetId], quantity: giftQty }); setShowGiftDrawer(false); }
+                      catch (err) { showToast(err instanceof Error ? err.message : 'تعذّر إرسال الهدية', 'error'); }
+                      finally { setSendingGift(false); }
+                    }}
+                    className="gold-btn px-5 py-2 rounded-full text-xs font-black cursor-pointer disabled:opacity-50">
+                    {sendingGift ? 'جارٍ...' : 'إرسال 🎁'}
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
       {/* LUCKY WHEEL MODAL */}
       {showWheelModal && (
         <RoomWheelGame
