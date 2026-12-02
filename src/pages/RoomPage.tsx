@@ -1518,7 +1518,7 @@ export const RoomPage: React.FC = () => {
     handleManualSpeakToggle,
     handleRequestMicAccess,
     sendChat,
-    sendGift,
+    sendGiftBatch,
     sendSeatEmoji,
     updateSettings,
     runAdminAction,
@@ -3543,9 +3543,9 @@ export const RoomPage: React.FC = () => {
                     onClick={async () => {
                       const seatedIds = (room?.seats || []).filter((s) => s.userId).map((s) => s.userId!);
                       const targets = giftRecipientId === 'ALL_SEATED' ? seatedIds : [giftRecipientId || room?.hostId].filter(Boolean) as string[];
-                      if (targets.length === 0 || !selectedGiftId || !sendGift) return;
+                      if (targets.length === 0 || !selectedGiftId || !sendGiftBatch) return;
                       setSendingGift(true);
-                      try { await sendGift({ giftId: selectedGiftId, recipientIds: targets, quantity: giftQty }); setShowGiftDrawer(false); }
+                      try { await sendGiftBatch(selectedGiftId, targets, giftQty, giftQty); setShowGiftDrawer(false); }
                       catch (err) { showToast(err instanceof Error ? err.message : 'تعذّر إرسال الهدية', 'error'); }
                       finally { setSendingGift(false); }
                     }}
