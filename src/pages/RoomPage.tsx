@@ -2992,6 +2992,14 @@ export const RoomPage: React.FC = () => {
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
               <button
+              type="button"
+              onClick={() => { chatInputRef.current?.blur(); setShowEmojiPicker(false); setShowGiftDrawer(true); }}
+              className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FEF08A] via-[#D4AF37] to-[#B45309] border border-[#FFF8DC] text-[#070913] flex items-center justify-center cursor-pointer shrink-0 shadow-[0_0_16px_rgba(212,175,55,0.65)] transition active:scale-95"
+              aria-label="صندوق الهدايا"
+            >
+              <GiftIcon className="w-5 h-5" />
+            </button>
+            <button
                 type="button"
                 onClick={() => approveMicRequest(micRequest)}
                 className="rounded-xl bg-emerald-600/80 border border-emerald-300/70 px-3 py-1 text-[10px] font-extrabold text-white cursor-pointer"
@@ -2999,6 +3007,14 @@ export const RoomPage: React.FC = () => {
                 موافقة
               </button>
               <button
+              type="button"
+              onClick={() => { chatInputRef.current?.blur(); setShowEmojiPicker(false); setShowGiftDrawer(true); }}
+              className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FEF08A] via-[#D4AF37] to-[#B45309] border border-[#FFF8DC] text-[#070913] flex items-center justify-center cursor-pointer shrink-0 shadow-[0_0_16px_rgba(212,175,55,0.65)] transition active:scale-95"
+              aria-label="صندوق الهدايا"
+            >
+              <GiftIcon className="w-5 h-5" />
+            </button>
+            <button
                 type="button"
                 onClick={() => denyMicRequest(micRequest)}
                 className="rounded-xl bg-rose-950/70 border border-rose-400/50 px-3 py-1 text-[10px] font-extrabold text-rose-200 cursor-pointer"
@@ -3058,6 +3074,14 @@ export const RoomPage: React.FC = () => {
             {/* Mic Control Button (🎙️ / 🔇) */}
             <button
               type="button"
+              onClick={() => { chatInputRef.current?.blur(); setShowEmojiPicker(false); setShowGiftDrawer(true); }}
+              className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FEF08A] via-[#D4AF37] to-[#B45309] border border-[#FFF8DC] text-[#070913] flex items-center justify-center cursor-pointer shrink-0 shadow-[0_0_16px_rgba(212,175,55,0.65)] transition active:scale-95"
+              aria-label="صندوق الهدايا"
+            >
+              <GiftIcon className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
               onClick={() => {
                 if (mySeat) {
                   void handleToggleMute?.();
@@ -3102,6 +3126,14 @@ export const RoomPage: React.FC = () => {
           {mySeat && micDenied && !mySeat.isMuted && (
             <div className="mt-1.5 flex items-center justify-center gap-2">
               <button
+              type="button"
+              onClick={() => { chatInputRef.current?.blur(); setShowEmojiPicker(false); setShowGiftDrawer(true); }}
+              className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FEF08A] via-[#D4AF37] to-[#B45309] border border-[#FFF8DC] text-[#070913] flex items-center justify-center cursor-pointer shrink-0 shadow-[0_0_16px_rgba(212,175,55,0.65)] transition active:scale-95"
+              aria-label="صندوق الهدايا"
+            >
+              <GiftIcon className="w-5 h-5" />
+            </button>
+            <button
                 type="button"
                 onClick={() => void handleRequestMicAccess()}
                 className="rounded-full bg-[#D4AF37]/25 border border-[#D4AF37]/60 px-3 py-0.5 text-[10px] font-bold text-[#FCE9A6] cursor-pointer"
@@ -3266,6 +3298,14 @@ export const RoomPage: React.FC = () => {
               {seatActionTarget.userId === user?.id ? (
                 <div className="grid grid-cols-3 gap-2">
                   <button
+              type="button"
+              onClick={() => { chatInputRef.current?.blur(); setShowEmojiPicker(false); setShowGiftDrawer(true); }}
+              className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FEF08A] via-[#D4AF37] to-[#B45309] border border-[#FFF8DC] text-[#070913] flex items-center justify-center cursor-pointer shrink-0 shadow-[0_0_16px_rgba(212,175,55,0.65)] transition active:scale-95"
+              aria-label="صندوق الهدايا"
+            >
+              <GiftIcon className="w-5 h-5" />
+            </button>
+            <button
                     type="button"
                     onClick={() => {
                       void handleToggleMute();
