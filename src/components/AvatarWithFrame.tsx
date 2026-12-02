@@ -370,7 +370,7 @@ export const AvatarWithFrame: React.FC<AvatarWithFrameProps> = ({
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 h-full w-full scale-[1.92] flex items-center justify-center"
+            className="pointer-events-none absolute inset-0 z-20 h-full w-full ${size === "sm" || size === "xs" || size === "md" ? "scale-[1.58]" : "scale-[1.78]"} flex items-center justify-center"
             style={{
               filter: `drop-shadow(0 0 4px ${frameColor}77)`,
             }}
