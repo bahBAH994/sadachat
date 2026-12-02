@@ -89,7 +89,7 @@ const ORNAMENT_SIZE = {
   xl: { crown: '-top-7 text-3xl', wing: 'text-4xl', dragon: 'text-4xl', tail: 'text-3xl' },
 };
 
-export default function AvatarWithFrame({
+export function AvatarWithFrame({
   avatarUrl,
   frameUrl,
   size = "md",
@@ -175,3 +175,4 @@ export default function AvatarWithFrame({
     </div>
   );
 }
+export default AvatarWithFrame;
