@@ -2144,7 +2144,7 @@ export const RoomPage: React.FC = () => {
       for (const s of room.seats) {
         if (s?.userId) {
           map.set(s.userId, {
-            avatarUrl: s.avatarUrl || undefined,
+            avatarUrl: (s.avatar || user?.avatar) || undefined,
             frameId: s.frameId || undefined,
             frameUrl: undefined,
             level: s.level ?? undefined,
@@ -3508,8 +3508,8 @@ export const RoomPage: React.FC = () => {
                           : 'opacity-75 hover:opacity-100'
                       }`}
                     >
-                      {s.avatarUrl ? (
-                        <img src={s.avatarUrl} alt={s.displayName} className="w-full h-full rounded-full object-cover" />
+                      {(s.avatar || user?.avatar) ? (
+                        <img src={(s.avatar || user?.avatar)} alt={s.displayName} className="w-full h-full rounded-full object-cover" />
                       ) : (
                         <div className="w-full h-full rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold text-[#FCE9A6]">
                           {(s.displayName || 'U').charAt(0)}
