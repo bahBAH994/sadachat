@@ -2144,7 +2144,7 @@ export const RoomPage: React.FC = () => {
       for (const s of room.seats) {
         if (s?.userId) {
           map.set(s.userId, {
-            avatarUrl: (s.avatar || user?.avatar) || undefined,
+            avatarUrl: (s.avatar || (s as any).avatarUrl || (s.userId === user?.id ? user?.avatar : "")) || undefined,
             frameId: s.frameId || undefined,
             frameUrl: undefined,
             level: s.level ?? undefined,
@@ -2157,7 +2157,7 @@ export const RoomPage: React.FC = () => {
     for (const p of presenceMembers) {
       const prev = map.get(p.userId);
       map.set(p.userId, {
-        avatarUrl: p.avatarUrl || prev?.avatarUrl,
+        avatarUrl: (p.avatarUrl || (p as any).avatar || (p.userId === user?.id ? user?.avatar : "")) || prev?.avatarUrl,
         frameId: p.frameId || prev?.frameId,
         frameUrl: p.frameUrl || prev?.frameUrl,
         gender: p.gender || prev?.gender,
@@ -2201,7 +2201,7 @@ export const RoomPage: React.FC = () => {
       map.set(p.userId, {
         userId: p.userId,
         displayName: p.displayName || existing?.displayName || 'عضو',
-        avatarUrl: p.avatarUrl || existing?.avatarUrl || 'host_male',
+        avatarUrl: (p.avatarUrl || (p as any).avatar || (p.userId === user?.id ? user?.avatar : "")) || existing?.avatarUrl || 'host_male',
         frameId: p.frameId || existing?.frameId || 'frame_obsidian',
         gender: p.gender || existing?.gender || fallback?.gender,
         level: p.level ?? existing?.level ?? fallback?.level ?? 1,
@@ -3508,8 +3508,8 @@ export const RoomPage: React.FC = () => {
                           : 'opacity-75 hover:opacity-100'
                       }`}
                     >
-                      {(s.avatar || user?.avatar) ? (
-                        <img src={(s.avatar || user?.avatar)} alt={s.displayName} className="w-full h-full rounded-full object-cover" />
+                      {(s.avatar || (s as any).avatarUrl || (s.userId === user?.id ? user?.avatar : "")) ? (
+                        <img src={(s.avatar || (s as any).avatarUrl || (s.userId === user?.id ? user?.avatar : ""))} alt={s.displayName} className="w-full h-full rounded-full object-cover" />
                       ) : (
                         <div className="w-full h-full rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold text-[#FCE9A6]">
                           {(s.displayName || 'U').charAt(0)}
