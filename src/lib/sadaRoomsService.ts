@@ -1117,7 +1117,7 @@ export async function sendRoomGiftInSupabase(
   luckyMultiplier: number | null;
   luckyBonusCoins: number;
 }> {
-  const gift = findGiftById(giftId);
+  let gift = findGiftById(giftId); if (!gift) { const { data: fg } = await supabase.from('sada_gifts').select('*').eq('id', giftId).maybeSingle(); if (fg) gift = { id: fg.id, name: fg.name, coinsCost: Number(fg.coins_cost || 0), diamondsValue: Number(fg.diamonds_value || 0), xpGain: Number(fg.xp_gain || 0), tier: (fg.tier || 'classic') as any, category: (fg.category || 'flame') as any, glyph: fg.glyph || '🎁' }; }
   if (!gift) throw new Error('الهدية غير متوفرة.');
 
   const { data: senderFreshRow } = await supabase
@@ -1339,7 +1339,7 @@ export async function sendRoomGiftBatchInSupabase(
   luckyMultiplier: number | null;
   luckyBonusCoins: number;
 }> {
-  const gift = findGiftById(giftId);
+  let gift = findGiftById(giftId); if (!gift) { const { data: fg } = await supabase.from('sada_gifts').select('*').eq('id', giftId).maybeSingle(); if (fg) gift = { id: fg.id, name: fg.name, coinsCost: Number(fg.coins_cost || 0), diamondsValue: Number(fg.diamonds_value || 0), xpGain: Number(fg.xp_gain || 0), tier: (fg.tier || 'classic') as any, category: (fg.category || 'flame') as any, glyph: fg.glyph || '🎁' }; }
   if (!gift) throw new Error('الهدية غير متوفرة.');
 
   const safeQty = Math.max(1, Math.min(100, Math.round(quantity)));
