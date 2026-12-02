@@ -3481,15 +3481,46 @@ export const RoomPage: React.FC = () => {
                 </div>
                 <button type="button" onClick={() => setShowGiftDrawer(false)} className="w-7 h-7 rounded-full bg-white/10 text-slate-300 flex items-center justify-center cursor-pointer"><X className="w-4 h-4" /></button>
               </div>
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+              <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1">
                 <span className="text-[11px] font-bold text-[#FCE9A6] shrink-0">إلى:</span>
-                {(room?.seats || []).filter((s) => s.userId).map((s) => (
-                  <button key={s.seatIndex} type="button" onClick={() => setGiftRecipientId(s.userId!)}
-                    className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 border text-[11px] font-bold shrink-0 cursor-pointer ${giftRecipientId === s.userId ? 'bg-[#D4AF37]/30 border-[#FCE9A6] text-white' : 'bg-white/5 border-white/10 text-slate-300'}`}>
-                    <span className="w-4 h-4 rounded-full bg-[#D4AF37] text-[#070913] text-[9px] font-black flex items-center justify-center">{s.seatIndex + 1}</span>
-                    <span className="max-w-[70px] truncate">{s.displayName}</span>
-                  </button>
-                ))}
+                <button
+                  type="button"
+                  onClick={() => setGiftRecipientId('ALL_SEATED')}
+                  className={`flex flex-col items-center justify-center w-10 h-10 rounded-full border text-[10px] font-black shrink-0 cursor-pointer transition ${
+                    giftRecipientId === 'ALL_SEATED'
+                      ? 'bg-gradient-to-br from-[#FEF08A] to-[#D4AF37] border-[#FFF8DC] text-[#070913] scale-105 shadow-[0_0_12px_rgba(212,175,55,0.6)]'
+                      : 'bg-white/10 border-white/15 text-[#FCE9A6]'
+                  }`}
+                >
+                  الكل
+                </button>
+                {(room?.seats || []).filter((s) => s.userId).map((s) => {
+                  const isTarget = giftRecipientId === s.userId;
+                  return (
+                    <button
+                      key={s.seatIndex}
+                      type="button"
+                      onClick={() => setGiftRecipientId(s.userId!)}
+                      title={s.displayName}
+                      className={`relative w-10 h-10 rounded-full shrink-0 cursor-pointer transition ${
+                        isTarget
+                          ? 'ring-2 ring-[#FCE9A6] scale-105 shadow-[0_0_12px_rgba(212,175,55,0.7)]'
+                          : 'opacity-75 hover:opacity-100'
+                      }`}
+                    >
+                      {s.avatarUrl ? (
+                        <img src={s.avatarUrl} alt={s.displayName} className="w-full h-full rounded-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold text-[#FCE9A6]">
+                          {(s.displayName || 'U').charAt(0)}
+                        </div>
+                      )}
+                      <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 px-1.5 rounded-full bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] text-[#070913] text-[8px] font-black leading-tight">
+                        {s.seatIndex + 1}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
               <div className="grid grid-cols-4 gap-2 max-h-52 overflow-y-auto no-scrollbar py-1">
                 {roomGifts.filter((g) => giftTab === 'all' || g.category === giftTab).map((g) => (
@@ -3510,10 +3541,11 @@ export const RoomPage: React.FC = () => {
                   ))}
                   <button type="button" disabled={sendingGift || !selectedGiftId}
                     onClick={async () => {
-                      const targetId = giftRecipientId || room?.hostId;
-                      if (!targetId || !selectedGiftId || !sendGift) return;
+                      const seatedIds = (room?.seats || []).filter((s) => s.userId).map((s) => s.userId!);
+                      const targets = giftRecipientId === 'ALL_SEATED' ? seatedIds : [giftRecipientId || room?.hostId].filter(Boolean) as string[];
+                      if (targets.length === 0 || !selectedGiftId || !sendGift) return;
                       setSendingGift(true);
-                      try { await sendGift({ giftId: selectedGiftId, recipientIds: [targetId], quantity: giftQty }); setShowGiftDrawer(false); }
+                      try { await sendGift({ giftId: selectedGiftId, recipientIds: targets, quantity: giftQty }); setShowGiftDrawer(false); }
                       catch (err) { showToast(err instanceof Error ? err.message : 'تعذّر إرسال الهدية', 'error'); }
                       finally { setSendingGift(false); }
                     }}
