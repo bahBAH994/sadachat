@@ -9,8 +9,16 @@ const removeDarkPixels = (
   const pixels = imageData.data;
 
   for (let index = 0; index < pixels.length; index += 4) {
-    if (pixels[index] < 35 && pixels[index + 1] < 35 && pixels[index + 2] < 35) {
+    const r = pixels[index];
+    const g = pixels[index + 1];
+    const b = pixels[index + 2];
+    const maxChannel = Math.max(r, g, b);
+
+    if (maxChannel < 32) {
       pixels[index + 3] = 0;
+    } else if (maxChannel < 68) {
+      const alphaRatio = (maxChannel - 32) / 36;
+      pixels[index + 3] = Math.round(pixels[index + 3] * alphaRatio);
     }
   }
 
