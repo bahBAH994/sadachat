@@ -1081,7 +1081,8 @@ export async function updateRoomSeatInSupabase(
 export async function sendRoomChatInSupabase(
   roomId: string,
   user: User,
-  text: string
+  text: string,
+  messageType: 'chat' | 'game' = 'chat'
 ): Promise<RoomMessage> {
   const cleanText = text.trim().slice(0, 300);
   if (!cleanText) throw new Error('الرسالة فارغة.');
@@ -1103,7 +1104,7 @@ export async function sendRoomChatInSupabase(
     hostBadge: user.hostBadge || null,
     femaleVerifiedBadge: user.femaleVerifiedBadge || null,
     text: cleanText,
-    type: 'chat',
+    type: messageType,
     timestamp: new Date().toISOString(),
   };
 

@@ -208,6 +208,7 @@ interface ActiveRoomContextValue {
   handleManualSpeakToggle: () => Promise<void>;
   handleRequestMicAccess: () => Promise<void>;
   sendChat: (text: string) => Promise<void>;
+  sendGameChat: (text: string) => Promise<void>;
   sendGift: (giftId: string, targetUserId?: string) => Promise<void>;
   sendGiftBatch: (
     giftId: string,
@@ -1478,6 +1479,23 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     [room, user]
   );
 
+  const sendGameChat = useCallback(
+    async (text: string) => {
+      if (!room || !user || !text.trim()) return;
+      try {
+        const sent = await sendRoomChatInSupabase(room.id, user, text, 'game');
+        setRoom((prev) => {
+          if (!prev || prev.messages.some((message) => message.id === sent.id)) return prev;
+          return { ...prev, messages: [...prev.messages, sent].slice(-40) };
+        });
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'تعذّر إرسال نتيجة اللعبة.');
+        throw err;
+      }
+    },
+    [room, user]
+  );
+
   const clearRoomChat = useCallback(async () => {
     if (!room || !user) {
       throw new Error('يجب دخول الغرفة قبل مسح الدردشة.');
@@ -2022,6 +2040,7 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         handleManualSpeakToggle,
         handleRequestMicAccess,
         sendChat,
+        sendGameChat,
         sendGift,
         sendGiftBatch,
         sendSeatEmoji,

@@ -128,7 +128,7 @@ export interface RoomMessage {
   hostBadge?: string | null;
   femaleVerifiedBadge?: string | null;
   text: string;
-  type: 'chat' | 'system' | 'gift' | 'wheel' | 'entry';
+  type: 'chat' | 'game' | 'system' | 'gift' | 'wheel' | 'entry';
   timestamp: string;
 }
 
@@ -274,6 +274,7 @@ export interface Room {
   maxSeats: number;
   seats: RoomSeat[];
   listenersCount: number;
+  likesCount?: number;
   isActive: boolean;
   totalGiftsCoins: number;
   createdAt: string;

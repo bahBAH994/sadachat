@@ -16,6 +16,7 @@ import {
   userToRow,
 } from './sadaMappers';
 import { enrichUserWithVipTotals } from './sadaVipService';
+import { awardReferralSignup } from './sadaEngagementService';
 import { supabase } from './supabase';
 
 async function sha256Hex(input: string): Promise<string> {
@@ -151,7 +152,7 @@ async function createUserProfileRow(params: {
     }
   }
 
-  const ownReferralCode = `REF-${params.id.replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toUpperCase()}`;
+  const ownReferralCode = `REF-${params.id.replace(/[^a-zA-Z0-9]/g, '').slice(0, 12).toUpperCase()}`;
 
   const newUser: User = {
     id: params.id,
@@ -210,16 +211,6 @@ async function createUserProfileRow(params: {
   }
 
   await upsertDeviceLock(newUser, params.deviceUuid);
-
-  if (validReferrer) {
-    await supabase
-      .from('sada_users')
-      .update({
-        referral_count: (validReferrer.referralCount || 0) + 1,
-        referral_spins: (validReferrer.referralSpins || 0) + 1,
-      })
-      .eq('id', validReferrer.id);
-  }
 
   return newUser;
 }
@@ -337,6 +328,9 @@ export async function loginOrRegisterWithSupabase(payload: {
         );
       }
     }
+    if (createdUser.referredBy) {
+      await awardReferralSignup(createdUser.id, createdUser.referredBy);
+    }
 
     return {
       user: createdUser,
@@ -394,6 +388,9 @@ export async function loginOrRegisterWithSupabase(payload: {
   } catch (err) {
     await supabase.auth.signOut();
     throw err;
+  }
+  if (profile.referredBy) {
+    await awardReferralSignup(profile.id, profile.referredBy);
   }
 
   const now = new Date().toISOString();

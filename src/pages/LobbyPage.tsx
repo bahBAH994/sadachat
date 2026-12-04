@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Check,
   ChevronDown,
+  Gift,
   Headphones,
   Heart,
   Lock,
@@ -40,6 +41,7 @@ import type { Room, RoomExtrasConfig, User, VipTierKey } from '../types';
 import { AvatarWithFrame, VipTierBadge, VipUserName } from '../components/AvatarWithFrame';
 import { FemaleVerifiedBadge } from '../components/FemaleVoiceVerificationCard';
 import { WeeklyLeaderboardModal } from '../components/WeeklyLeaderboardModal';
+import { DailyRewardsModal } from '../components/DailyRewardsModal';
 
 type FilterChip = 'الوكالات' | 'الغرف الخاصة' | 'لايف';
 type LobbyMainTab = 'party' | 'mine';
@@ -245,6 +247,10 @@ const LobbyRoomCard = memo<LobbyRoomCardProps>(
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
+              <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-extrabold text-rose-500" aria-label={`${room.likesCount || 0} إعجاب`}>
+                <Heart className="h-3 w-3 fill-current" />
+                <span>{(room.likesCount || 0).toLocaleString('en-US')}</span>
+              </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-sky-500 text-white px-2.5 py-0.5 text-[11px] font-extrabold font-mono-num shadow-sm">
                 <Headphones className="w-3 h-3" />
                 <span>{liveCount}</span>
@@ -344,6 +350,7 @@ export const LobbyPage: React.FC = () => {
   );
   const [showCountryMenu, setShowCountryMenu] = useState(false);
   const [showWeeklyLeaderboard, setShowWeeklyLeaderboard] = useState(false);
+  const [showDailyRewards, setShowDailyRewards] = useState(false);
 
   useEffect(() => {
     const navigationState: LobbyNavigationState = {
@@ -717,6 +724,8 @@ export const LobbyPage: React.FC = () => {
     return [...list].sort((a, b) => {
       const pDiff = pinRank(a.id) - pinRank(b.id);
       if (pDiff !== 0) return pDiff;
+      const likeDiff = (b.likesCount || 0) - (a.likesCount || 0);
+      if (likeDiff !== 0) return likeDiff;
       return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
     });
   }, [rooms, activeChip, search, selectedCountry, userMeta, pinnedRoomIds]);
@@ -1157,6 +1166,15 @@ export const LobbyPage: React.FC = () => {
             >
               <UsersRound className="h-5 w-5" />
               العائلات
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowDailyRewards(true)}
+              className="flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-amber-200 bg-gradient-to-r from-orange-50 to-white px-3 text-xs font-black text-amber-900 shadow-sm"
+              aria-label="المكافآت اليومية والدعوات"
+            >
+              <Gift className="h-5 w-5 text-amber-600" />
+              المكافآت اليومية
             </button>
           </section>
 
@@ -1716,6 +1734,10 @@ export const LobbyPage: React.FC = () => {
       <WeeklyLeaderboardModal
         open={showWeeklyLeaderboard}
         onClose={() => setShowWeeklyLeaderboard(false)}
+      />
+      <DailyRewardsModal
+        open={showDailyRewards}
+        onClose={() => setShowDailyRewards(false)}
       />
     </div>
   );

@@ -77,6 +77,7 @@ import { Fluent3DAsset } from '../components/Fluent3DAsset';
 import { RoomExitModal } from '../components/RoomExitModal';
 import { VipEntranceOverlay } from '../components/VipEntranceOverlay';
 import { RoomGamesModal } from '../components/RoomGamesModal';
+import { RoomLiveFeatures } from '../components/RoomLiveFeatures';
 import { RoomMusicModal } from '../components/RoomMusicModal';
 import { RoomSettingsModal } from '../components/RoomSettingsModal';
 import { Royal3DDieFaceBadge } from '../components/Royal3DDice';
@@ -1401,6 +1402,18 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
       );
     }
 
+    if (m.type === 'game') {
+      return (
+        <div className="w-full rounded-2xl border border-violet-300/35 bg-gradient-to-l from-violet-950/85 via-slate-950/80 to-fuchsia-950/65 px-3 py-2 shadow-[0_0_18px_rgba(139,92,246,.16)]">
+          <div className="mb-1 flex items-center gap-1.5 text-[9px] font-black uppercase tracking-wide text-violet-200">
+            <span>🎮</span>
+            <span>تحدي الغرفة</span>
+          </div>
+          <p className="text-[11px] font-bold leading-relaxed text-white">{m.text}</p>
+        </div>
+      );
+    }
+
     return (
       <div
         className="flex items-start gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-xs leading-snug text-white shadow-sm "
@@ -1527,6 +1540,7 @@ export const RoomPage: React.FC = () => {
     handleManualSpeakToggle,
     handleRequestMicAccess,
     sendChat,
+    sendGameChat,
     sendGiftBatch,
     broadcastRoomSoundEffect,
     sendSeatEmoji,
@@ -2582,7 +2596,7 @@ export const RoomPage: React.FC = () => {
       return true;
     });
     if (chatFilter === 'chat') {
-      return deduplicated.filter((m) => m.type === 'chat');
+      return deduplicated.filter((m) => m.type === 'chat' || m.type === 'game');
     }
     return deduplicated;
   }, [chatFilter, hiddenRoomMessageIds, room?.messages]);
@@ -2753,6 +2767,13 @@ export const RoomPage: React.FC = () => {
         className="pointer-events-none fixed inset-0 z-[1] bg-gradient-to-b from-black/45 via-black/30 to-black/75"
       />
       <div className="relative z-10 flex flex-1 min-h-0 flex-col gap-1 max-w-2xl w-full mx-auto px-2.5 sm:px-4 pt-0 pb-2">
+        <RoomLiveFeatures
+          roomId={room.id}
+          roomContainerRef={roomContainerRef}
+          sendChat={sendChat}
+          sendGameChat={sendGameChat}
+          user={user}
+        />
         {/* 1. ROOM TOP BAR */}
         <header
           className={`relative z-30 shrink-0 py-1.5 px-2.5 flex items-center justify-between gap-1.5 border ${
