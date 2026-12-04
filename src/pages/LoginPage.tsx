@@ -9,7 +9,6 @@ import {
   Globe2,
   Lock,
   Mail,
-  ShieldCheck,
   User as UserIcon,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -17,7 +16,7 @@ import { resolveAsset } from '../lib/assets';
 import { ARAB_COUNTRIES } from '../lib/sadaCatalog';
 
 export const LoginPage: React.FC = () => {
-  const { loginOrRegister, deviceUuid } = useAuth();
+  const { loginOrRegister } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
@@ -332,17 +331,6 @@ export const LoginPage: React.FC = () => {
             </button>
           </form>
 
-          <div className="mt-5 pt-4 border-t border-amber-500/20 flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
-              <div className="flex items-center gap-1.5 text-emerald-300/90">
-                <ShieldCheck width={16} height={16} className="w-4 h-4 shrink-0" />
-                <span>حماية الجهاز ضد تعدد الحسابات مفعّلة</span>
-              </div>
-              <span className="font-mono-num text-[11px] text-slate-500" dir="ltr">
-                {deviceUuid.slice(0, 8)}…
-              </span>
-            </div>
-          </div>
         </div>
       </motion.div>
     </div>

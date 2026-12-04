@@ -19,6 +19,54 @@ export function isEffectsMuted(): boolean {
   return audioMuted || effectsMuted;
 }
 
+export type RoomSoundEffect = 'applause' | 'laugh' | 'drums' | 'whistle';
+
+export function playRoomSoundEffect(effect: RoomSoundEffect): void {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    const playTone = (
+      frequency: number,
+      start: number,
+      duration: number,
+      type: OscillatorType = 'sine',
+      volume = 0.12
+    ) => {
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(volume, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration);
+    };
+
+    if (effect === 'applause') {
+      for (let i = 0; i < 10; i += 1) {
+        playTone(520 + Math.random() * 900, now + i * 0.055, 0.12, 'triangle', 0.035);
+      }
+    } else if (effect === 'laugh') {
+      [420, 510, 390, 475].forEach((frequency, index) =>
+        playTone(frequency, now + index * 0.13, 0.16, 'triangle', 0.075)
+      );
+    } else if (effect === 'drums') {
+      [110, 82, 110, 65].forEach((frequency, index) =>
+        playTone(frequency, now + index * 0.16, 0.2, 'sawtooth', 0.11)
+      );
+    } else {
+      playTone(1250, now, 0.45, 'sine', 0.09);
+      playTone(1650, now + 0.08, 0.36, 'sine', 0.06);
+    }
+  } catch (error) {
+    console.warn('Unable to play room sound effect:', error);
+  }
+}
+
 export function getEffectsMutedSetting(): boolean {
   return effectsMuted;
 }

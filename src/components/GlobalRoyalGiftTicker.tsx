@@ -7,7 +7,7 @@ import { playGlobalRoyalAnnouncementChime } from '../lib/sadaAudio';
 import { Fluent3DAsset } from './Fluent3DAsset';
 
 /**
- * Global Cross-Room Royal Announcement Ticker (>= 5,000 coins gifts)
+ * Global Cross-Room Royal Announcement Ticker (>= 1,000 coins gifts or x50 lucky wins)
  * & Admin Public Broadcast Banner shown across all screens.
  */
 export const GlobalRoyalGiftTicker: React.FC = () => {
@@ -138,15 +138,27 @@ export const GlobalRoyalGiftTicker: React.FC = () => {
                   <div className="flex items-center gap-1.5 text-[10px] font-black text-[#FEF08A]">
                     <Sparkles className="w-3 h-3 text-amber-300 shrink-0" />
                     <span className="truncate">
-                      بث ملكي عالمي · {globalRoyalGift.totalCoins.toLocaleString('en-US')} عملة
+                      {globalRoyalGift.luckyMultiplier
+                        ? `فوز هدية الحظ ×${globalRoyalGift.luckyMultiplier}`
+                        : `هدية ملكية · ${globalRoyalGift.totalCoins.toLocaleString('en-US')} عملة`}
                     </span>
                   </div>
 
                   <p className="text-[11px] sm:text-xs font-extrabold text-white leading-snug line-clamp-2 group-hover:text-[#FEF08A] transition">
-                    👑 خبر ملكي:{' '}
-                    <span className="text-[#FCE9A6]">{globalRoyalGift.senderName}</span> أهدى{' '}
-                    <span className="text-amber-300">{globalRoyalGift.giftName}</span> إلى{' '}
-                    <span className="text-[#FCE9A6]">{globalRoyalGift.recipientName}</span> في غرفة{' '}
+                    👑{' '}
+                    <span className="text-[#FCE9A6]">{globalRoyalGift.senderName}</span>{' '}
+                    {globalRoyalGift.luckyMultiplier ? 'فاز بمضاعف' : 'أرسل'}{' '}
+                    <span className="text-amber-300">
+                      {globalRoyalGift.luckyMultiplier
+                        ? `×${globalRoyalGift.luckyMultiplier} (${globalRoyalGift.giftName})`
+                        : globalRoyalGift.giftName}
+                    </span>{' '}
+                    {globalRoyalGift.luckyMultiplier ? 'في هدية الحظ داخل غرفة' : 'إلى'}{' '}
+                    {!globalRoyalGift.luckyMultiplier && (
+                      <>
+                        <span className="text-[#FCE9A6]">{globalRoyalGift.recipientName}</span> في غرفة{' '}
+                      </>
+                    )}
                     <span className="underline decoration-[#FCE9A6]/70">
                       {globalRoyalGift.roomTitle}
                     </span>

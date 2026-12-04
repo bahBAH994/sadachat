@@ -7,6 +7,7 @@ import {
   playRoyalGiftCinematicSound,
 } from '../lib/sadaAudio';
 import { Fluent3DAsset } from './Fluent3DAsset';
+import { TransparentAssetVideo } from './TransparentAssetImage';
 
 interface DragonCinemaOverlayProps {
   event: RoomFlyingGiftEvent | null;
@@ -259,15 +260,23 @@ export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
                 />
               )}
 
-              <Fluent3DAsset
-                glyph={event.gift.glyph}
-                imageUrl={event.gift.imageUrl}
-                alt={event.gift.name}
-                priority
-                sizeClass="w-36 h-36 sm:w-48 sm:h-48"
-                fallbackTextClass="text-8xl"
-                className="relative z-10 drop-shadow-[0_18px_38px_rgba(251,191,36,0.85)]"
-              />
+              {event.gift.imageUrl && /\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(event.gift.imageUrl) ? (
+                <TransparentAssetVideo
+                  src={event.gift.imageUrl}
+                  alt={event.gift.name}
+                  className="fixed inset-0 z-40 h-full w-full object-cover pointer-events-none mix-blend-screen"
+                />
+              ) : (
+                <Fluent3DAsset
+                  glyph={event.gift.glyph}
+                  imageUrl={event.gift.imageUrl}
+                  alt={event.gift.name}
+                  priority
+                  sizeClass="w-36 h-36 sm:w-48 sm:h-48"
+                  fallbackTextClass="text-8xl"
+                  className="relative z-10 drop-shadow-[0_18px_38px_rgba(251,191,36,0.85)]"
+                />
+              )}
 
               {(event.quantity > 1 || event.comboCount > 1) && (
                 <motion.div

@@ -10,8 +10,10 @@ import React, {
 import { useAuth } from './AuthContext';
 import {
   getEffectsMutedSetting,
+  playRoomSoundEffect,
   setAudioMuted,
   setEffectsMuted as setAudioEffectsMuted,
+  type RoomSoundEffect,
 } from '../lib/sadaAudio';
 import {
   getGiftEffectTier,
@@ -217,6 +219,7 @@ interface ActiveRoomContextValue {
     label: string;
     isDice?: boolean;
   }) => void;
+  broadcastRoomSoundEffect: (effect: RoomSoundEffect) => void;
   updateRoomFromWheel: (nextRoom: Room, coinsCost: number) => Promise<void>;
   updateSettings: (patch: {
     maxSeats?: number;
@@ -898,6 +901,17 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
             const flyData = payload as RoomFlyingGiftEvent;
             dispatchTieredGiftEffects(flyData);
           })
+          .on('broadcast', { event: 'room:sound-effect' }, ({ payload }) => {
+            const effect = (payload as { effect?: RoomSoundEffect } | null)?.effect;
+            if (
+              effect === 'applause' ||
+              effect === 'laugh' ||
+              effect === 'drums' ||
+              effect === 'whistle'
+            ) {
+              playRoomSoundEffect(effect);
+            }
+          })
           .on('broadcast', { event: 'seat:emoji' }, ({ payload }) => {
             const em = payload as RoomSeatEmojiEvent;
             setSeatEmojis((prev) => ({ ...prev, [em.userId]: em }));
@@ -1508,7 +1522,10 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         payload: flyEvent,
       });
 
-      if (data.gift.category !== 'lucky' && data.gift.coinsCost >= 5000) {
+      if (
+        (data.gift.category !== 'lucky' && data.gift.coinsCost >= 1000) ||
+        (data.gift.category === 'lucky' && (data.luckyMultiplier || 0) >= 50)
+      ) {
         const globalPayload: GlobalRoyalGiftAnnouncement = {
           id: `groyal_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
           senderId: data.user.id,
@@ -1520,6 +1537,7 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
           roomId: data.room.id,
           roomTitle: data.room.title,
           totalCoins: data.gift.coinsCost,
+          luckyMultiplier: data.gift.category === 'lucky' ? data.luckyMultiplier || undefined : undefined,
           timestamp: new Date().toISOString(),
         };
         showGlobalRoyalGift(globalPayload);
@@ -1585,8 +1603,9 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       const totalBatchCoins =
         data.gift.coinsCost * data.quantity * Math.max(1, data.recipientIds.length);
       if (
-        data.gift.category !== 'lucky' &&
-        Math.max(data.gift.coinsCost, totalBatchCoins) >= 5000
+        (data.gift.category !== 'lucky' &&
+          Math.max(data.gift.coinsCost, totalBatchCoins) >= 1000) ||
+        (data.gift.category === 'lucky' && (data.luckyMultiplier || 0) >= 50)
       ) {
         const recipientLabel =
           data.recipientNames.length > 1
@@ -1602,7 +1621,10 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
           recipientName: recipientLabel,
           roomId: data.room.id,
           roomTitle: data.room.title,
-          totalCoins: totalBatchCoins,
+          totalCoins: data.gift.category === 'lucky'
+            ? data.luckyBonusCoins
+            : totalBatchCoins,
+          luckyMultiplier: data.gift.category === 'lucky' ? data.luckyMultiplier || undefined : undefined,
           timestamp: new Date().toISOString(),
         };
         showGlobalRoyalGift(globalPayload);
@@ -1644,6 +1666,21 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         type: 'broadcast',
         event: 'seat:emoji',
         payload: event,
+      });
+    },
+    [room, user]
+  );
+
+  const broadcastRoomSoundEffect = useCallback(
+    (effect: RoomSoundEffect) => {
+      if (!room || !user) return;
+      const isSpeaker = room.seats.some((seat) => seat.userId === user.id);
+      if (room.hostId !== user.id && !isSpeaker) return;
+      playRoomSoundEffect(effect);
+      void roomChannelRef.current?.send({
+        type: 'broadcast',
+        event: 'room:sound-effect',
+        payload: { effect },
       });
     },
     [room, user]
@@ -1977,6 +2014,7 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         sendGift,
         sendGiftBatch,
         sendSeatEmoji,
+        broadcastRoomSoundEffect,
         updateRoomFromWheel,
         updateSettings,
         runAdminAction,

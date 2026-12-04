@@ -423,7 +423,8 @@ export async function loginOrRegisterWithSupabase(payload: {
 export async function fetchCurrentUserFromSupabaseSession(
   deviceUuid: string
 ): Promise<User | null> {
-  const { data: sessionData } = await supabase.auth.getSession();
+  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+  if (sessionError) throw sessionError;
   const authUser = sessionData.session?.user;
   if (!authUser || !authUser.email) return null;
 
@@ -432,11 +433,12 @@ export async function fetchCurrentUserFromSupabaseSession(
 
   void ensureGlobalZeroResetInSupabase();
 
-  const { data: row } = await supabase
+  const { data: row, error: profileError } = await supabase
     .from('sada_users')
     .select(USER_COLUMNS)
     .eq('email', cleanEmail)
     .maybeSingle();
+  if (profileError) throw profileError;
 
   let profile: User;
   if (row) {

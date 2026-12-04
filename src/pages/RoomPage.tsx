@@ -67,6 +67,7 @@ import type {
   RoomSeatEmojiEvent,
   SeatGiftReactionEvent,
 } from '../context/ActiveRoomContext';
+import type { RoomSoundEffect } from '../lib/sadaAudio';
 import { AvatarWithFrame, VipTierBadge, VipUserName } from '../components/AvatarWithFrame';
 import { GenderBadge } from '../components/GenderBadge';
 import { DragonCinemaOverlay } from '../components/DragonCinemaOverlay';
@@ -1519,6 +1520,7 @@ export const RoomPage: React.FC = () => {
     handleRequestMicAccess,
     sendChat,
     sendGiftBatch,
+    broadcastRoomSoundEffect,
     sendSeatEmoji,
     updateSettings,
     runAdminAction,
@@ -1550,8 +1552,10 @@ export const RoomPage: React.FC = () => {
   const [selectedGiftId, setSelectedGiftId] = useState<string>('');
   const [giftRecipientId, setGiftRecipientId] = useState<string>('');
   const [giftQty, setGiftQty] = useState<number>(1);
+  const [showGiftQtyOptions, setShowGiftQtyOptions] = useState(false);
   const [giftTab, setGiftTab] = useState<'all' | 'lucky' | 'flame'>('all');
   const [sendingGift, setSendingGift] = useState(false);
+  const [showSoundboard, setShowSoundboard] = useState(false);
 
   useEffect(() => {
     if (!showGiftDrawer) return;
@@ -3039,6 +3043,48 @@ export const RoomPage: React.FC = () => {
             />
 
             <div className="room-keyboard-hide flex items-center gap-1.5">
+            {(room?.hostId === user?.id || Boolean(mySeat)) && (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setShowSoundboard((open) => !open)}
+                  aria-label="المؤثرات الصوتية"
+                  aria-expanded={showSoundboard}
+                  className={`w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer shrink-0 transition active:scale-95 ${
+                    showSoundboard
+                      ? 'bg-[#D4AF37] border-[#FFF3C4] text-[#070913]'
+                      : 'bg-black/60 border-[#D4AF37]/45 text-[#FCE9A6]'
+                  }`}
+                >
+                  <Volume2 className="w-4 h-4" />
+                </button>
+                {showSoundboard && (
+                  <div
+                    role="group"
+                    aria-label="لوحة المؤثرات الصوتية"
+                    className="absolute bottom-full left-0 mb-2 flex gap-1.5 rounded-2xl border border-[#D4AF37]/50 bg-[#0B0F1D]/95 p-2 shadow-xl backdrop-blur-md"
+                  >
+                    {([
+                      ['applause', '👏', 'تصفيق'],
+                      ['laugh', '😂', 'ضحك'],
+                      ['drums', '🥁', 'طبول حماس'],
+                      ['whistle', '📣', 'صفارة'],
+                    ] as [RoomSoundEffect, string, string][]).map(([effect, emoji, label]) => (
+                      <button
+                        key={effect}
+                        type="button"
+                        onClick={() => broadcastRoomSoundEffect(effect)}
+                        title={label}
+                        aria-label={label}
+                        className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-xl hover:bg-[#D4AF37]/25 cursor-pointer"
+                      >
+                        {emoji}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
             {/* 2. Interactive Seat Emojis Button (😊) */}
             <button
               type="button"
@@ -3536,9 +3582,42 @@ export const RoomPage: React.FC = () => {
               <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
                 <div className="flex items-center gap-1.5 text-xs font-mono-num font-extrabold text-[#FCE9A6]"><CoinIcon className="w-4 h-4" /><span>{(user?.coins ?? 0).toLocaleString('en-US')}</span></div>
                 <div className="flex items-center gap-1.5">
-                  {[1, 10, 99].map((q) => (
-                    <button key={q} type="button" onClick={() => setGiftQty(q)} className={`px-2.5 py-1.5 rounded-xl text-[11px] font-mono-num font-extrabold border cursor-pointer ${giftQty === q ? 'bg-[#D4AF37]/35 border-[#FCE9A6] text-[#FCE9A6]' : 'bg-white/5 border-white/15 text-slate-300'}`}>x{q}</button>
-                  ))}
+                  <div className="relative">
+                    <button
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-expanded={showGiftQtyOptions}
+                      onClick={() => setShowGiftQtyOptions((open) => !open)}
+                      className="min-w-[58px] rounded-xl border border-[#FCE9A6]/70 bg-[#D4AF37]/25 px-2.5 py-1.5 text-[11px] font-mono-num font-extrabold text-[#FCE9A6] cursor-pointer"
+                    >
+                      x{giftQty}⌃
+                    </button>
+                    {showGiftQtyOptions && (
+                      <div
+                        role="menu"
+                        className="absolute bottom-full left-0 mb-2 flex min-w-[68px] flex-col overflow-hidden rounded-xl border border-[#FCE9A6]/50 bg-[#0B0F1D] p-1 shadow-xl"
+                      >
+                        {[1, 10, 25, 50, 100].map((quantity) => (
+                          <button
+                            key={quantity}
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setGiftQty(quantity);
+                              setShowGiftQtyOptions(false);
+                            }}
+                            className={`rounded-lg px-3 py-1.5 text-left text-[11px] font-mono-num font-extrabold cursor-pointer ${
+                              giftQty === quantity
+                                ? 'bg-[#D4AF37]/35 text-[#FCE9A6]'
+                                : 'text-slate-300 hover:bg-white/10'
+                            }`}
+                          >
+                            x{quantity}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                   <button type="button" disabled={sendingGift || !selectedGiftId}
                     onClick={async () => {
                       const seatedIds = (room?.seats || []).filter((s) => s.userId).map((s) => s.userId!);

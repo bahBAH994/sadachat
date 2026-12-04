@@ -14,9 +14,30 @@ import {
   logoutFromSupabase,
 } from '../lib/sadaAuth';
 import { supabase } from '../lib/supabase';
+import { safeGetItem, safeRemoveItem, safeSetItem } from '../lib/safeStorage';
 import type { User } from '../types';
 
 const BOOT_SAFETY_TIMEOUT_MS = 2500;
+const CACHED_AUTH_USER_KEY = 'sada_cached_auth_user_v1';
+
+function readCachedUser(): User | null {
+  try {
+    const raw = safeGetItem(CACHED_AUTH_USER_KEY);
+    if (!raw) return null;
+    const user = JSON.parse(raw) as User;
+    return user && typeof user.id === 'string' && typeof user.email === 'string'
+      ? user
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function isNetworkFailure(error: unknown): boolean {
+  if (error instanceof TypeError) return true;
+  if (!(error instanceof Error)) return false;
+  return /network|fetch|offline|connection|internet/i.test(error.message);
+}
 
 interface AuthPayload {
   email: string;
@@ -77,7 +98,7 @@ function areUsersEqualMeaningfully(a: User | null, b: User | null): boolean {
 }
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<User | null>(readCachedUser);
   const [loading, setLoading] = useState(true);
   const [deviceUuid] = useState(() => getOrCreateDeviceUuid());
   const [onlineUserIds, setOnlineUserIds] = useState<string[]>([]);
@@ -90,6 +111,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const skipNextAuthEventRef = useRef<boolean>(false);
 
   const commitUserSilently = useCallback((next: User | null) => {
+    if (next) {
+      safeSetItem(CACHED_AUTH_USER_KEY, JSON.stringify(next));
+    } else {
+      safeRemoveItem(CACHED_AUTH_USER_KEY);
+    }
     setUser((prev) => (areUsersEqualMeaningfully(prev, next) ? prev : next));
   }, []);
 
@@ -107,8 +133,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         try {
           lastRefreshAtRef.current = Date.now();
           const profile = await fetchCurrentUserFromSupabaseSession(deviceUuid);
-          commitUserSilently(profile);
-        } catch {
+          if (profile || navigator.onLine || !userRef.current) {
+            commitUserSilently(profile);
+          }
+        } catch (error) {
+          if (isNetworkFailure(error)) {
+            window.dispatchEvent(new Event('sada:network-error'));
+          }
           // Keep current user if cached & only clear if no active session and no error recovery
           if (!userRef.current) {
             commitUserSilently(null);
@@ -144,7 +175,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const { data: authSub } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'SIGNED_OUT') {
-        commitUserSilently(null);
+        if (typeof navigator === 'undefined' || navigator.onLine) {
+          commitUserSilently(null);
+        }
         setLoading(false);
       } else if (
         event === 'SIGNED_IN' ||
@@ -159,10 +192,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         void refreshUser();
       }
     });
+    const handleOnline = () => {
+      void refreshUser({ force: true });
+    };
+    window.addEventListener('online', handleOnline);
 
     return () => {
       active = false;
       window.clearTimeout(bootTimer);
+      window.removeEventListener('online', handleOnline);
       authSub.subscription.unsubscribe();
     };
   }, [commitUserSilently, refreshUser]);
@@ -312,6 +350,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return result;
       } catch (err) {
         skipNextAuthEventRef.current = false;
+        if (isNetworkFailure(err)) {
+          window.dispatchEvent(new Event('sada:network-error'));
+        }
         throw err;
       }
     },

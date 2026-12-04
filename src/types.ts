@@ -88,6 +88,7 @@ export interface GlobalRoyalGiftAnnouncement {
   roomId: string;
   roomTitle: string;
   totalCoins: number;
+  luckyMultiplier?: number;
   timestamp: string;
 }
 

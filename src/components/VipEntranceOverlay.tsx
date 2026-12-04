@@ -54,7 +54,7 @@ export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry })
               muted
               playsInline
               aria-hidden="true"
-              className="relative h-full w-full object-contain mix-blend-screen"
+              className="fixed inset-0 z-40 h-full w-full object-cover pointer-events-none mix-blend-screen"
             />
           ) : (
             <TransparentAssetImage

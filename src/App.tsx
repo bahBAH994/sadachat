@@ -70,6 +70,39 @@ const clearPersistedRoomAgencyState = () => {
 
 clearPersistedRoomAgencyState();
 
+const NetworkStatusBanner: React.FC = () => {
+  const [offline, setOffline] = useState(
+    () => typeof navigator !== 'undefined' && !navigator.onLine
+  );
+
+  useEffect(() => {
+    const handleOffline = () => setOffline(true);
+    const handleOnline = () => setOffline(false);
+    const handleNetworkError = () => setOffline(true);
+    window.addEventListener('offline', handleOffline);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('sada:network-error', handleNetworkError);
+    return () => {
+      window.removeEventListener('offline', handleOffline);
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('sada:network-error', handleNetworkError);
+    };
+  }, []);
+
+  if (!offline) return null;
+  return (
+    <div
+      role="status"
+      className="fixed inset-x-0 top-0 z-[160] flex justify-center px-3 pt-2 pointer-events-none"
+      aria-live="polite"
+    >
+      <div className="rounded-full border border-amber-200/50 bg-slate-950/90 px-4 py-2 text-xs font-extrabold text-amber-100 shadow-lg shadow-black/30 backdrop-blur-md">
+        لا يوجد اتصال بالإنترنت
+      </div>
+    </div>
+  );
+};
+
 class AppErrorBoundary extends Component<
   { children: React.ReactNode },
   { hasError: boolean; error: Error | null }
@@ -466,6 +499,7 @@ export default function App() {
         <ActiveRoomProvider>
           <MiniProfileProvider>
             <OfflineIndicator />
+            <NetworkStatusBanner />
             <HashRouter>
               <AuthenticatedAppShell />
             </HashRouter>
