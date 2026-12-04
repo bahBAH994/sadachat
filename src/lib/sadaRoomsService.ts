@@ -41,6 +41,26 @@ import { enrichUserWithVipTotals, invalidateUserVipCache } from './sadaVipServic
 import { getEquippedStoreAsset } from './sadaStoreService';
 import { supabase } from './supabase';
 
+function rowToGiftItem(row: Record<string, unknown>): GiftItem {
+  const tier = row.tier === 'imperial' || row.tier === 'royal' ? row.tier : 'classic';
+  const category =
+    row.category === 'lucky' || row.category === 'royal' ? row.category : 'fixed';
+  return {
+    id: String(row.id),
+    name: String(row.name || 'هدية'),
+    coinsCost: Number(row.coins_cost || 0),
+    diamondsValue: Number(row.diamonds_value || 0),
+    xpGain: Number(row.xp_gain || 0),
+    tier,
+    category,
+    glyph: String(row.glyph || '🎁'),
+    ...(typeof row.image_url === 'string' && row.image_url ? { imageUrl: row.image_url } : {}),
+    ...(typeof row.animation_url === 'string' && row.animation_url
+      ? { animationUrl: row.animation_url }
+      : {}),
+  };
+}
+
 export function createEmptyRoomExtras(): RoomExtrasConfig {
   return {
     deputyIds: [],
@@ -680,6 +700,11 @@ export async function joinRoomInSupabase(
     vipInfo.key !== 'none'
       ? vipInfo.key
       : getVipTierLabel(vipUser.level, vipUser.is_admin);
+  const stealthEntry = Boolean(
+    vipUser.preferences?.roomStealthMode &&
+      vipUser.svipExpiresAt &&
+      Date.now() < new Date(vipUser.svipExpiresAt).getTime()
+  );
 
   const hasValidStoreEntry = Boolean(
     vipUser.activeEntryId &&
@@ -694,7 +719,7 @@ export async function joinRoomInSupabase(
   );
 
   // If user is VIP1/2/3/SVIP, emit styled VIP entry bar in chat; otherwise keep standard join notice
-  if (vipInfo.key === 'none') {
+  if (!stealthEntry && vipInfo.key === 'none') {
     const joinText = `دخل الغرفة ${vipUser.displayName}`;
     const { data: existingJoin } = await supabase
       .from('sada_room_messages')
@@ -734,7 +759,7 @@ export async function joinRoomInSupabase(
         timestamp: joinNoticeMsg.timestamp,
       });
     }
-  } else {
+  } else if (!stealthEntry) {
     const vipChatText =
       vipInfo.key === 'svip'
         ? `👑 تشرف الغرفة بحضور الإمبراطور ${vipUser.displayName}!`
@@ -775,9 +800,8 @@ export async function joinRoomInSupabase(
 
   let entryEvent: RoomEntryEvent | null = null;
   if (
-    vipInfo.key === 'svip' ||
-    vipInfo.key === 'vip3' ||
-    vipInfo.key === 'vip2'
+    !stealthEntry &&
+    (vipInfo.key === 'svip' || vipInfo.key === 'vip3' || vipInfo.key === 'vip2')
   ) {
     entryEvent = {
       userId: vipUser.id,
@@ -797,7 +821,7 @@ export async function joinRoomInSupabase(
           : `دخولية VIP 2 الفضية السماوية`),
       timestamp: nowJoinIso,
     };
-  } else if (hasValidStoreEntry && vipUser.activeEntryId) {
+  } else if (!stealthEntry && hasValidStoreEntry && vipUser.activeEntryId) {
     entryEvent = {
       userId: vipUser.id,
       displayName: vipUser.displayName,
@@ -1117,7 +1141,16 @@ export async function sendRoomGiftInSupabase(
   luckyMultiplier: number | null;
   luckyBonusCoins: number;
 }> {
-  let gift = findGiftById(giftId); if (!gift) { const { data: fg } = await supabase.from('sada_gifts').select('*').eq('id', giftId).maybeSingle(); if (fg) gift = { id: fg.id, name: fg.name, coinsCost: Number(fg.coins_cost || 0), diamondsValue: Number(fg.diamonds_value || 0), xpGain: Number(fg.xp_gain || 0), tier: (fg.tier || 'classic') as any, category: (fg.category || 'flame') as any, glyph: fg.glyph || '🎁' }; }
+  let gift = findGiftById(giftId);
+  if (!gift) {
+    const { data: giftRow, error } = await supabase
+      .from('sada_gifts')
+      .select('*')
+      .eq('id', giftId)
+      .maybeSingle();
+    if (error) throw new Error(error.message);
+    if (giftRow) gift = rowToGiftItem(giftRow as Record<string, unknown>);
+  }
   if (!gift) throw new Error('الهدية غير متوفرة.');
 
   const { data: senderFreshRow } = await supabase
@@ -1262,6 +1295,21 @@ export async function sendRoomGiftInSupabase(
     }),
   ]);
 
+  const { error: giftEventError } = await supabase.from('sada_room_gift_events').insert({
+    id: genId('gift_event'),
+    room_id: roomId,
+    sender_id: freshSender.id,
+    recipient_id: recipient.id,
+    coins: gift.coinsCost,
+  });
+  if (giftEventError) throw new Error(`أُرسلت الهدية، لكن تعذّر تسجيل نقاط المسابقات الأسبوعية: ${giftEventError.message}`);
+  const { error: pkScoreError } = await supabase.rpc('sada_record_room_pk_gift', {
+    p_room_id: roomId,
+    p_sender_id: freshSender.id,
+    p_recipient_ids: [recipient.id],
+  });
+  if (pkScoreError) throw new Error(`أُرسلت الهدية، لكن تعذّر تحديث نقاط تحدي PK: ${pkScoreError.message}`);
+
   if (luckyBonusCoins > 0 && luckyMultiplier) {
     await recordTransaction({
       userId: freshSender.id,
@@ -1339,7 +1387,16 @@ export async function sendRoomGiftBatchInSupabase(
   luckyMultiplier: number | null;
   luckyBonusCoins: number;
 }> {
-  let gift = findGiftById(giftId); if (!gift) { const { data: fg } = await supabase.from('sada_gifts').select('*').eq('id', giftId).maybeSingle(); if (fg) gift = { id: fg.id, name: fg.name, coinsCost: Number(fg.coins_cost || 0), diamondsValue: Number(fg.diamonds_value || 0), xpGain: Number(fg.xp_gain || 0), tier: (fg.tier || 'classic') as any, category: (fg.category || 'flame') as any, glyph: fg.glyph || '🎁' }; }
+  let gift = findGiftById(giftId);
+  if (!gift) {
+    const { data: giftRow, error } = await supabase
+      .from('sada_gifts')
+      .select('*')
+      .eq('id', giftId)
+      .maybeSingle();
+    if (error) throw new Error(error.message);
+    if (giftRow) gift = rowToGiftItem(giftRow as Record<string, unknown>);
+  }
   if (!gift) throw new Error('الهدية غير متوفرة.');
 
   const safeQty = Math.max(1, Math.min(100, Math.round(quantity)));
@@ -1520,6 +1577,24 @@ export async function sendRoomGiftBatchInSupabase(
   }
 
   await Promise.all(dbOps);
+
+  const giftEventRows = recipients.map((recipient) => ({
+    id: genId('gift_event'),
+    room_id: roomId,
+    sender_id: freshSender.id,
+    recipient_id: recipient.id,
+    coins: gift.coinsCost * safeQty,
+  }));
+  const { error: giftEventError } = await supabase
+    .from('sada_room_gift_events')
+    .insert(giftEventRows);
+  if (giftEventError) throw new Error(`أُرسلت الهدايا، لكن تعذّر تسجيل نقاط المسابقات الأسبوعية: ${giftEventError.message}`);
+  const { error: pkScoreError } = await supabase.rpc('sada_record_room_pk_gift', {
+    p_room_id: roomId,
+    p_sender_id: freshSender.id,
+    p_recipient_ids: recipients.map((recipient) => recipient.id),
+  });
+  if (pkScoreError) throw new Error(`أُرسلت الهدايا، لكن تعذّر تحديث نقاط تحدي PK: ${pkScoreError.message}`);
 
   for (const r of recipients) {
     await applyHostEarningsAndAgencyCommission(r, diamondsPerRecipient, now);

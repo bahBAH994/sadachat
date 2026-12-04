@@ -10,6 +10,7 @@ import {
   Plus,
   Search,
   Sparkles,
+  UsersRound,
   Unlock,
   UserCheck,
   UserPlus,
@@ -38,6 +39,7 @@ import { supabase } from '../lib/supabase';
 import type { Room, RoomExtrasConfig, User, VipTierKey } from '../types';
 import { AvatarWithFrame, VipTierBadge, VipUserName } from '../components/AvatarWithFrame';
 import { FemaleVerifiedBadge } from '../components/FemaleVoiceVerificationCard';
+import { WeeklyLeaderboardModal } from '../components/WeeklyLeaderboardModal';
 
 type FilterChip = 'الوكالات' | 'الغرف الخاصة' | 'لايف';
 type LobbyMainTab = 'party' | 'mine';
@@ -341,6 +343,7 @@ export const LobbyPage: React.FC = () => {
     initialLobbyNavigationState.showSearch
   );
   const [showCountryMenu, setShowCountryMenu] = useState(false);
+  const [showWeeklyLeaderboard, setShowWeeklyLeaderboard] = useState(false);
 
   useEffect(() => {
     const navigationState: LobbyNavigationState = {
@@ -1138,6 +1141,25 @@ export const LobbyPage: React.FC = () => {
             </button>
           </section>
 
+          <section className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => setShowWeeklyLeaderboard(true)}
+              className="flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-white px-3 text-xs font-black text-amber-900 shadow-sm"
+            >
+              <TrophyIcon className="h-5 w-5" />
+              لوحة الشرف
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/families')}
+              className="flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-violet-200 bg-gradient-to-r from-violet-50 to-white px-3 text-xs font-black text-violet-900 shadow-sm"
+            >
+              <UsersRound className="h-5 w-5" />
+              العائلات
+            </button>
+          </section>
+
           <section className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 overflow-x-auto touch-pan-x no-scrollbar py-0.5">
               {(['الوكالات', 'الغرف الخاصة', 'لايف'] as FilterChip[]).map((chip) => {
@@ -1691,6 +1713,10 @@ export const LobbyPage: React.FC = () => {
           </div>
         </div>
       )}
+      <WeeklyLeaderboardModal
+        open={showWeeklyLeaderboard}
+        onClose={() => setShowWeeklyLeaderboard(false)}
+      />
     </div>
   );
 };

@@ -19,6 +19,7 @@ interface AdminGiftsAnnouncementsTabProps {
     coinsCost: number;
     glyph?: string;
     imageUrl?: string;
+    animationUrl?: string;
     category: 'fixed' | 'lucky';
   }) => Promise<void>;
   onDeleteGift: (giftId: string) => Promise<void>;
@@ -78,6 +79,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
   const [giftCategory, setGiftCategory] = useState<'fixed' | 'lucky'>('fixed');
   const [giftGlyph, setGiftGlyph] = useState('🎁');
   const [giftImageUrl, setGiftImageUrl] = useState('');
+  const [giftAnimationUrl, setGiftAnimationUrl] = useState('');
   const [uploadingImage, setUploadingImage] = useState(false);
   const [creatingGift, setCreatingGift] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
@@ -112,11 +114,13 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
         coinsCost: parsedCoins,
         glyph: giftGlyph,
         imageUrl: giftImageUrl.trim() || undefined,
+        animationUrl: giftAnimationUrl.trim() || undefined,
         category: giftCategory,
       });
       setGiftName('');
       setGiftCoins('500');
       setGiftImageUrl('');
+      setGiftAnimationUrl('');
       setGiftGlyph('🎁');
     } catch (err) {
       setLocalError(err instanceof Error ? err.message : 'تعذّر إضافة الهدية.');
@@ -166,6 +170,20 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
                 يظهر فوراً كشريط علوي بارز فوق شاشات جميع الأعضاء في التطبيق
               </p>
             </div>
+          </div>
+
+          <div className="space-y-2">
+            <label className="block text-xs font-bold text-slate-300">
+              رابط فيديو العرض السينمائي (اختياري)
+            </label>
+            <input
+              type="url"
+              value={giftAnimationUrl}
+              onChange={(e) => setGiftAnimationUrl(e.target.value)}
+              dir="ltr"
+              placeholder="https://...mp4"
+              className="w-full min-h-[44px] rounded-xl bg-[#070913]/90 border border-[#D4AF37]/30 px-3.5 text-xs text-white text-left focus:outline-none focus:border-[#D4AF37]"
+            />
           </div>
 
           <form onSubmit={handleAnnouncementSubmit} className="space-y-3">

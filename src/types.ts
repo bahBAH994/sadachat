@@ -351,6 +351,7 @@ export interface GiftItem {
   category?: 'fixed' | 'lucky' | 'royal';
   glyph: string;
   imageUrl?: string;
+  animationUrl?: string;
 }
 
 export interface PrivateMessage {

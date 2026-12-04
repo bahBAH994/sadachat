@@ -245,7 +245,7 @@ export const ROOM_REACTION_EMOJIS: Array<{
 export const GIFT_LEVEL_STEP_COINS = 500_000;
 
 export function computeLevelFromXp(xp: number): number {
-  return Math.max(1, Math.floor(Math.sqrt(Math.max(0, xp) / 120)) + 1);
+  return Math.min(100, Math.max(1, Math.floor(Math.sqrt(Math.max(0, xp) / 120)) + 1));
 }
 
 export function computeGiftLevelStats(sentCoins: number, receivedCoins: number) {

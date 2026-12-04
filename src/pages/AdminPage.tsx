@@ -620,6 +620,7 @@ export const AdminPage: React.FC = () => {
     coinsCost: number;
     glyph?: string;
     imageUrl?: string;
+    animationUrl?: string;
     category: 'fixed' | 'lucky';
   }) => {
     await createCustomGiftInSupabase(payload);

@@ -171,6 +171,7 @@ export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
     event && ['🏎️', '🚘', '🚗', '🚀', '🚁'].includes(event.gift.glyph.trim())
   );
   const isDragon = Boolean(event && event.gift.glyph.trim() === '🐉');
+  const animationUrl = event?.gift.animationUrl || event?.gift.imageUrl;
 
   return (
     <div className="fixed inset-0 z-[55] pointer-events-none overflow-hidden flex flex-col items-center justify-center">
@@ -260,9 +261,9 @@ export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
                 />
               )}
 
-              {event.gift.imageUrl && /\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(event.gift.imageUrl) ? (
+              {animationUrl && /\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(animationUrl) ? (
                 <TransparentAssetVideo
-                  src={event.gift.imageUrl}
+                  src={animationUrl}
                   alt={event.gift.name}
                   className="fixed inset-0 z-40 h-full w-full object-cover pointer-events-none mix-blend-screen"
                 />

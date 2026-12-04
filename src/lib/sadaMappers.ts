@@ -119,7 +119,7 @@ export function rowToUser(r: Record<string, unknown>): User {
     svipExpiresAt: (r.svip_expires_at as string | null) || null,
     coins: Number(r.coins || 0),
     diamonds: Number(r.diamonds || 0),
-    level: Number(r.level || 1),
+    level: Math.min(100, Math.max(1, Number(r.level || 1))),
     xp: Number(r.xp || 0),
     role: isSuperAdmin
       ? 'admin'

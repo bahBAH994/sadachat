@@ -50,6 +50,7 @@ import { AdminPage } from './pages/AdminPage';
 import { SvipPage } from './pages/SvipPage';
 import { GrandCompetitionPage } from './pages/GrandCompetitionPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { FamiliesPage } from './pages/FamiliesPage';
 
 const clearPersistedRoomAgencyState = () => {
   const isRoomOrAgencyKey = (key: string) => /room|agency/i.test(key);
@@ -434,6 +435,7 @@ const AuthenticatedAppShell: React.FC = () => {
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/profile/:id" element={<PublicProfilePage />} />
             <Route path="/svip" element={<SvipPage />} />
+            <Route path="/families" element={<FamiliesPage />} />
             <Route path="/messages" element={<MessagesPage />} />
             <Route path="/agency" element={<AgencyPage />} />
             <Route

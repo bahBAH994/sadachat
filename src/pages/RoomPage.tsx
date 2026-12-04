@@ -62,7 +62,7 @@ import {
   getEquippedRoomBackground,
   type EquippedStoreAsset,
 } from '../lib/sadaStoreService';
-import type { RoomMessage, RoomSeat, User, VipTierKey } from '../types';
+import type { GiftItem, RoomMessage, RoomSeat, User, VipTierKey } from '../types';
 import type {
   RoomSeatEmojiEvent,
   SeatGiftReactionEvent,
@@ -82,6 +82,14 @@ import { RoomSettingsModal } from '../components/RoomSettingsModal';
 import { Royal3DDieFaceBadge } from '../components/Royal3DDice';
 import { TieredGiftEffectsOverlay } from '../components/TieredGiftEffectsOverlay';
 import { supabase } from '../lib/supabase';
+import {
+  getActiveRoomBanner,
+  getActiveRoomPk,
+  sendRoomBanner,
+  startRoomPk,
+  type RoomBannerMessage,
+  type RoomPkRound,
+} from '../lib/sadaPhaseTwoService';
 import { playWheelPegTick } from '../lib/sadaAudio';
 import {
   getEconomySettingsFromSupabase,
@@ -1548,7 +1556,18 @@ export const RoomPage: React.FC = () => {
   const [agencyEntryError, setAgencyEntryError] = useState<string | null>(null);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const [showGiftDrawer, setShowGiftDrawer] = useState(false);
-  const [roomGifts, setRoomGifts] = useState<Array<{ id: string; name: string; coins_cost: number; diamonds_value: number; xp_gain: number; tier: string; category: string; glyph: string }>>([]);
+  const [showBannerComposer, setShowBannerComposer] = useState(false);
+  const [bannerText, setBannerText] = useState('');
+  const [bannerColor, setBannerColor] = useState('#FCE9A6');
+  const [sendingBanner, setSendingBanner] = useState(false);
+  const [activeRoomBanner, setActiveRoomBanner] = useState<RoomBannerMessage | null>(null);
+  const [activePkRound, setActivePkRound] = useState<RoomPkRound | null>(null);
+  const [pkPlayerAId, setPkPlayerAId] = useState('');
+  const [pkPlayerBId, setPkPlayerBId] = useState('');
+  const [startingPk, setStartingPk] = useState(false);
+  const [pkNow, setPkNow] = useState(Date.now());
+  const phaseTwoLoadErrorShownRef = useRef(false);
+  const [roomGifts, setRoomGifts] = useState<GiftItem[]>([]);
   const [selectedGiftId, setSelectedGiftId] = useState<string>('');
   const [giftRecipientId, setGiftRecipientId] = useState<string>('');
   const [giftQty, setGiftQty] = useState<number>(1);
@@ -1559,12 +1578,32 @@ export const RoomPage: React.FC = () => {
 
   useEffect(() => {
     if (!showGiftDrawer) return;
-    void supabase.from('sada_gifts').select('*').order('coins_cost', { ascending: true }).then(({ data }) => {
-      if (data && data.length > 0) {
-        setRoomGifts(data);
-        setSelectedGiftId((prev) => prev || data[0].id);
-      }
-    });
+    void supabase
+      .from('sada_gifts')
+      .select('id, name, coins_cost, diamonds_value, xp_gain, tier, category, glyph, image_url, animation_url')
+      .order('coins_cost', { ascending: true })
+      .then(({ data, error }) => {
+        if (error) {
+          showToast(`تعذّر تحميل الهدايا: ${error.message}`, 'error');
+          return;
+        }
+        if (data?.length) {
+          const gifts: GiftItem[] = data.map((row) => ({
+            id: row.id,
+            name: row.name,
+            coinsCost: Number(row.coins_cost || 0),
+            diamondsValue: Number(row.diamonds_value || 0),
+            xpGain: Number(row.xp_gain || 0),
+            tier: row.tier === 'imperial' || row.tier === 'royal' ? row.tier : 'classic',
+            category: row.category === 'lucky' || row.category === 'royal' ? row.category : 'fixed',
+            glyph: row.glyph || '🎁',
+            imageUrl: row.image_url || undefined,
+            animationUrl: row.animation_url || undefined,
+          }));
+          setRoomGifts(gifts);
+          setSelectedGiftId((prev) => prev || gifts[0].id);
+        }
+      });
     const seated = (room?.seats || []).find((s) => s.userId && s.userId !== user?.id) || (room?.seats || []).find((s) => s.userId);
     if (seated?.userId) setGiftRecipientId((prev) => prev || seated.userId!);
   }, [showGiftDrawer, room?.seats, user?.id]);
@@ -1745,6 +1784,107 @@ export const RoomPage: React.FC = () => {
       );
     }, 2600);
   }, []);
+
+  useEffect(() => {
+    if (!room?.id || !activeRoomId || activeRoomId !== room.id) return;
+    let active = true;
+    const syncRoomPhaseTwo = async () => {
+      try {
+        const [pk, banner] = await Promise.all([
+          getActiveRoomPk(room.id),
+          getActiveRoomBanner(room.id),
+        ]);
+        if (!active) return;
+        setActivePkRound(pk);
+        setActiveRoomBanner(banner);
+        phaseTwoLoadErrorShownRef.current = false;
+      } catch (loadError) {
+        if (!active || phaseTwoLoadErrorShownRef.current) return;
+        phaseTwoLoadErrorShownRef.current = true;
+        showToast(
+          loadError instanceof Error ? loadError.message : 'تعذّر تحديث تحدي الغرفة.',
+          'error'
+        );
+      }
+    };
+    void syncRoomPhaseTwo();
+    const channel = supabase
+      .channel(`phase-two-${room.id}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'sada_room_pk_rounds', filter: `room_id=eq.${room.id}` },
+        () => void syncRoomPhaseTwo()
+      )
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'sada_room_banner_messages', filter: `room_id=eq.${room.id}` },
+        () => void syncRoomPhaseTwo()
+      )
+      .subscribe();
+    const clockId = window.setInterval(() => {
+      setPkNow(Date.now());
+    }, 1000);
+    const recoveryId = window.setInterval(() => {
+      void syncRoomPhaseTwo();
+    }, 10_000);
+    return () => {
+      active = false;
+      window.clearInterval(clockId);
+      window.clearInterval(recoveryId);
+      void supabase.removeChannel(channel);
+    };
+  }, [activeRoomId, room?.id, showToast]);
+
+  useEffect(() => {
+    const speakers = (room?.seats || []).filter((seat) => seat.userId).map((seat) => seat.userId!);
+    setPkPlayerAId((current) => speakers.includes(current) ? current : speakers[0] || '');
+    setPkPlayerBId((current) => speakers.includes(current) && current !== pkPlayerAId
+      ? current
+      : speakers.find((speakerId) => speakerId !== pkPlayerAId) || '');
+  }, [pkPlayerAId, room?.seats]);
+
+  const handleStartPk = async () => {
+    if (!room || !user || startingPk) return;
+    setStartingPk(true);
+    try {
+      const round = await startRoomPk({
+        roomId: room.id,
+        hostId: user.id,
+        playerAId: pkPlayerAId,
+        playerBId: pkPlayerBId,
+      });
+      setActivePkRound(round);
+      setPkNow(Date.now());
+    } catch (startError) {
+      showToast(startError instanceof Error ? startError.message : 'تعذّر بدء جولة PK.', 'error');
+    } finally {
+      setStartingPk(false);
+    }
+  };
+
+  const handleSendBanner = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!room || !user || sendingBanner) return;
+    setSendingBanner(true);
+    try {
+      const result = await sendRoomBanner({
+        roomId: room.id,
+        userId: user.id,
+        displayName: user.displayName,
+        message: bannerText,
+        color: bannerColor,
+      });
+      updateLocalUser({ ...user, coins: result.coins });
+      setActiveRoomBanner(result.banner);
+      setBannerText('');
+      setShowBannerComposer(false);
+      showToast('تم تثبيت رسالتك في أعلى الغرفة لمدة 10 ثوانٍ.');
+    } catch (sendError) {
+      showToast(sendError instanceof Error ? sendError.message : 'تعذّر إرسال الرسالة العائمة.', 'error');
+    } finally {
+      setSendingBanner(false);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -2868,6 +3008,96 @@ export const RoomPage: React.FC = () => {
 
         </div>
 
+        {activePkRound ? (
+          <section className="shrink-0 rounded-2xl border border-amber-300/35 bg-[#080B14]/90 px-3 py-2 shadow-lg">
+            {activePkRound.status === 'active' ? (
+              <>
+                <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] font-black">
+                  <span className="truncate text-sky-200">
+                    {room.seats.find((seat) => seat.userId === activePkRound.playerAId)?.displayName || 'المتسابق الأول'}
+                    {' · '}{activePkRound.scoreA.toLocaleString('en-US')}
+                  </span>
+                  <span className="shrink-0 rounded-full bg-rose-500/20 px-2 py-0.5 text-rose-200">
+                    PK · {Math.floor(Math.max(0, activePkRound.endsAt ? new Date(activePkRound.endsAt).getTime() - pkNow : 0) / 60000)}:
+                    {String(Math.floor((Math.max(0, new Date(activePkRound.endsAt).getTime() - pkNow) % 60000) / 1000)).padStart(2, '0')}
+                  </span>
+                  <span className="truncate text-pink-200">
+                    {room.seats.find((seat) => seat.userId === activePkRound.playerBId)?.displayName || 'المتسابق الثاني'}
+                    {' · '}{activePkRound.scoreB.toLocaleString('en-US')}
+                  </span>
+                </div>
+                <div className="flex h-2 overflow-hidden rounded-full bg-white/10">
+                  {(() => {
+                    const total = activePkRound.scoreA + activePkRound.scoreB;
+                    const aPercent = total > 0 ? (activePkRound.scoreA / total) * 100 : 50;
+                    return (
+                      <>
+                        <span
+                          className="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-[width] duration-700"
+                          style={{ width: `${aPercent}%` }}
+                        />
+                        <span
+                          className="h-full bg-gradient-to-l from-pink-500 to-rose-300 transition-[width] duration-700"
+                          style={{ width: `${100 - aPercent}%` }}
+                        />
+                      </>
+                    );
+                  })()}
+                </div>
+              </>
+            ) : (
+              <p className="text-center text-xs font-black text-amber-100">
+                {activePkRound.winnerId
+                  ? `🏆 فاز ${room.seats.find((seat) => seat.userId === activePkRound.winnerId)?.displayName || 'المتسابق'} بجولة PK!`
+                  : 'انتهت جولة PK بالتعادل'}
+              </p>
+            )}
+          </section>
+        ) : room.hostId === user?.id && (room.seats || []).filter((seat) => seat.userId).length >= 2 ? (
+          <section className="shrink-0 flex flex-wrap items-center gap-2 rounded-2xl border border-amber-300/25 bg-black/45 p-2">
+            <span className="text-[10px] font-black text-amber-100">تحدي PK · دقيقتان</span>
+            <select
+              aria-label="المتسابق الأول"
+              value={pkPlayerAId}
+              onChange={(event) => setPkPlayerAId(event.target.value)}
+              className="min-h-8 min-w-0 flex-1 rounded-lg border border-white/10 bg-slate-950 px-2 text-[10px] text-white"
+            >
+              {(room.seats || []).filter((seat) => seat.userId).map((seat) => (
+                <option key={seat.userId!} value={seat.userId!}>{seat.displayName || 'متحدث'}</option>
+              ))}
+            </select>
+            <select
+              aria-label="المتسابق الثاني"
+              value={pkPlayerBId}
+              onChange={(event) => setPkPlayerBId(event.target.value)}
+              className="min-h-8 min-w-0 flex-1 rounded-lg border border-white/10 bg-slate-950 px-2 text-[10px] text-white"
+            >
+              {(room.seats || []).filter((seat) => seat.userId && seat.userId !== pkPlayerAId).map((seat) => (
+                <option key={seat.userId!} value={seat.userId!}>{seat.displayName || 'متحدث'}</option>
+              ))}
+            </select>
+            <button type="button" disabled={startingPk || !pkPlayerAId || !pkPlayerBId} onClick={() => void handleStartPk()} className="min-h-8 rounded-lg bg-gradient-to-r from-rose-500 to-amber-400 px-3 text-[10px] font-black text-slate-950 disabled:opacity-50">
+              {startingPk ? 'جارٍ البدء...' : 'ابدأ الجولة'}
+            </button>
+          </section>
+        ) : null}
+
+        <AnimatePresence>
+          {activeRoomBanner && new Date(activeRoomBanner.expiresAt).getTime() > pkNow && (
+            <motion.div
+              key={activeRoomBanner.id}
+              initial={{ opacity: 0, y: -16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              className="pointer-events-none fixed left-3 right-3 top-14 z-[45] mx-auto max-w-2xl rounded-2xl border border-white/30 bg-slate-950/85 px-4 py-2.5 text-center shadow-xl backdrop-blur-md"
+              style={{ color: activeRoomBanner.color }}
+            >
+              <span className="text-[10px] font-black opacity-80">{activeRoomBanner.displayName} · رسالة تهنئة</span>
+              <p className="mt-0.5 break-words text-sm font-black">{activeRoomBanner.message}</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         {/* 2. TAKA MIC GRID */}
         <section className="shrink-0 relative z-20 shrink-0 flex flex-col justify-start pt-0">
           <div className={`grid w-full content-center justify-items-center px-1.5 grid-cols-6 gap-x-1 gap-y-1.5`}>
@@ -3041,6 +3271,16 @@ export const RoomPage: React.FC = () => {
               sendChat={sendChat}
               setShowEmojiPicker={setShowEmojiPicker}
             />
+
+            <button
+              type="button"
+              onClick={() => setShowBannerComposer(true)}
+              className="room-keyboard-hide grid h-9 w-9 shrink-0 place-items-center rounded-full border border-fuchsia-300/45 bg-black/55 text-fuchsia-200"
+              aria-label="إرسال رسالة تهنئة عائمة مقابل 100 كوين"
+              title="رسالة عائمة · 100 كوين"
+            >
+              <MessageSquareText className="h-4 w-4" />
+            </button>
 
             <div className="room-keyboard-hide flex items-center gap-1.5">
             {(room?.hostId === user?.id || Boolean(mySeat)) && (
@@ -3573,7 +3813,13 @@ export const RoomPage: React.FC = () => {
                   <button key={g.id} type="button" onClick={() => setSelectedGiftId(g.id)}
                     className={`relative flex flex-col items-center rounded-2xl p-2 border cursor-pointer ${selectedGiftId === g.id ? 'bg-gradient-to-b from-[#D4AF37]/30 to-[#070913] border-[#FCE9A6]' : 'bg-white/5 border-white/10'}`}>
                     {g.category === 'lucky' && <span className="absolute top-1 right-1 rounded-full bg-emerald-500/90 px-1.5 text-[8px] font-black text-white">x500</span>}
-                    {g.glyph.startsWith("http") ? <img src={g.glyph} alt={g.name} className="w-11 h-11 object-contain mb-1" /> : <span className="text-4xl leading-none my-1 drop-shadow-md">{g.glyph}</span>}
+                    <Fluent3DAsset
+                      glyph={g.glyph}
+                      imageUrl={g.imageUrl}
+                      alt={g.name}
+                      sizeClass="w-11 h-11"
+                      fallbackTextClass="text-3xl"
+                    />
                     <span className="text-[10px] font-extrabold text-white truncate w-full text-center">{g.name}</span>
                     <span className="inline-flex items-center gap-0.5 text-[10px] font-mono-num font-bold text-[#FCE9A6]"><CoinIcon className="w-3 h-3" />{g.coins_cost.toLocaleString('en-US')}</span>
                   </button>
@@ -3637,6 +3883,70 @@ export const RoomPage: React.FC = () => {
           </div>
         )}
       </AnimatePresence>
+
+      <AnimatePresence>
+        {showBannerComposer && (
+          <div
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+            onClick={() => setShowBannerComposer(false)}
+          >
+            <motion.form
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              onSubmit={(event) => void handleSendBanner(event)}
+              onClick={(event) => event.stopPropagation()}
+              className="w-full max-w-sm space-y-3 rounded-3xl border border-fuchsia-300/35 bg-[#0B1020] p-5 text-white shadow-2xl"
+            >
+              <div>
+                <h2 className="font-black text-fuchsia-100">رسالة تهنئة عائمة</h2>
+                <p className="mt-1 text-[11px] text-slate-400">تظهر للجميع أعلى الغرفة لمدة 10 ثوانٍ · 100 كوين</p>
+              </div>
+              <textarea
+                autoFocus
+                required
+                maxLength={120}
+                value={bannerText}
+                onChange={(event) => setBannerText(event.target.value)}
+                placeholder="اكتب تهنئتك..."
+                className="min-h-24 w-full resize-none rounded-xl border border-white/10 bg-black/30 p-3 text-sm text-white"
+              />
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2" aria-label="لون الرسالة">
+                  {[
+                    ['#FCE9A6', 'ذهبي'],
+                    ['#FCA5A5', 'وردي'],
+                    ['#93C5FD', 'أزرق'],
+                    ['#86EFAC', 'أخضر'],
+                    ['#F0ABFC', 'بنفسجي'],
+                  ].map(([color, label]) => (
+                    <button
+                      key={color}
+                      type="button"
+                      onClick={() => setBannerColor(color)}
+                      title={label}
+                      aria-label={label}
+                      aria-pressed={bannerColor === color}
+                      className={`h-6 w-6 rounded-full border-2 ${bannerColor === color ? 'border-white' : 'border-transparent'}`}
+                      style={{ backgroundColor: color }}
+                    />
+                  ))}
+                </div>
+                <span className="text-[10px] text-slate-400">{bannerText.length}/120</span>
+              </div>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => setShowBannerComposer(false)} className="min-h-11 flex-1 rounded-xl border border-white/10 text-xs font-bold text-slate-300">
+                  إلغاء
+                </button>
+                <button type="submit" disabled={sendingBanner || !bannerText.trim()} className="min-h-11 flex-1 rounded-xl bg-fuchsia-300 text-xs font-black text-slate-950 disabled:opacity-50">
+                  {sendingBanner ? 'جارٍ الإرسال...' : 'إرسال · 100 كوين'}
+                </button>
+              </div>
+            </motion.form>
+          </div>
+        )}
+      </AnimatePresence>
+
       {/* LUCKY WHEEL MODAL */}
       {showWheelModal && (
         <RoomWheelGame

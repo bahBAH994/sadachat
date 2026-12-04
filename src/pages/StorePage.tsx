@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CheckCircle2, Coins, Image, ShoppingBag, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -84,6 +85,17 @@ export const StorePage: React.FC = () => {
             {user.coins.toLocaleString('en-US')}
           </span>
         </div>
+
+        <Link
+          to="/svip"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-amber-300/30 bg-gradient-to-r from-amber-500/15 via-[#141927] to-violet-500/10 p-4"
+        >
+          <div>
+            <h2 className="text-sm font-black text-amber-100">باقات VIP وSVIP الشهرية</h2>
+            <p className="mt-1 text-[10px] text-slate-300">إطار حصري، دخولية مميزة، وامتيازات العضوية لمدة 30 يوماً</p>
+          </div>
+          <span className="shrink-0 rounded-xl bg-amber-300 px-3 py-2 text-xs font-black text-slate-950">استكشف</span>
+        </Link>
 
         <nav
           aria-label="أقسام المتجر"

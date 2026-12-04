@@ -47,6 +47,7 @@ import {
 } from '../lib/sadaRoomsService';
 import { refreshGameUserFromSupabase } from '../lib/sadaGamesService';
 import { getEquippedStoreAsset } from '../lib/sadaStoreService';
+import { setBackgroundRoomAudioActive } from '../lib/sadaBackgroundAudio';
 import { supabase } from '../lib/supabase';
 import { safeGetItem, safeRemoveItem, safeSetItem } from '../lib/safeStorage';
 import type {
@@ -289,6 +290,16 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [presenceMembers, setPresenceMembers] = useState<RoomPresenceMember[]>([]);
   const presenceMembersRef = useRef<RoomPresenceMember[]>([]);
   const [micActive, setMicActive] = useState(false);
+  useEffect(() => {
+    void setBackgroundRoomAudioActive(Boolean(activeRoomId), micActive).catch((error: unknown) => {
+      console.error('Unable to manage Android background room audio:', error);
+      setError(
+        error instanceof Error
+          ? `تعذّر تفعيل صوت الغرفة في الخلفية: ${error.message}`
+          : 'تعذّر تفعيل صوت الغرفة في الخلفية.'
+      );
+    });
+  }, [activeRoomId, micActive]);
   const [micDenied, setMicDenied] = useState(false);
   const [manualSpeakPulse, setManualSpeakPulse] = useState(false);
   const [micRequest, setMicRequest] = useState<{

@@ -632,6 +632,7 @@ export async function createCustomGiftInSupabase(payload: {
   coinsCost: number;
   glyph?: string;
   imageUrl?: string;
+  animationUrl?: string;
   category?: 'fixed' | 'lucky';
 }): Promise<GiftItem[]> {
   const cleanName = payload.name.trim();
@@ -640,6 +641,7 @@ export async function createCustomGiftInSupabase(payload: {
   }
   const cleanCost = Math.max(1, Math.floor(Number(payload.coinsCost) || 0));
   const cleanImage = (payload.imageUrl || '').trim();
+  const cleanAnimationUrl = (payload.animationUrl || '').trim();
   const cleanGlyph = (payload.glyph || '').trim() || '🎁';
   if (!cleanImage && !cleanGlyph) {
     throw new Error('يرجى إدخال رابط صورة 3D أو رفع صورة للهدية.');
@@ -664,15 +666,37 @@ export async function createCustomGiftInSupabase(payload: {
     category: payload.category === 'lucky' ? 'lucky' : 'fixed',
     glyph: cleanGlyph,
     ...(cleanImage ? { imageUrl: cleanImage } : {}),
+    ...(cleanAnimationUrl ? { animationUrl: cleanAnimationUrl } : {}),
   };
 
-  const nextCustomGifts = [newGift, ...(state.settings.customGifts || [])];
-  const saved = await savePlatformState({
-    settings: {
-      ...state.settings,
-      customGifts: nextCustomGifts,
-    },
+  const { error: giftInsertError } = await supabase.from('sada_gifts').insert({
+    id: newGift.id,
+    name: newGift.name,
+    coins_cost: newGift.coinsCost,
+    diamonds_value: newGift.diamondsValue,
+    xp_gain: newGift.xpGain,
+    tier: newGift.tier,
+    category: newGift.category,
+    glyph: newGift.glyph,
+    image_url: newGift.imageUrl || null,
+    animation_url: newGift.animationUrl || null,
   });
+  if (giftInsertError) throw new Error(giftInsertError.message);
+
+  const nextCustomGifts = [newGift, ...(state.settings.customGifts || [])];
+  let saved: Awaited<ReturnType<typeof savePlatformState>>;
+  try {
+    saved = await savePlatformState({
+      settings: {
+        ...state.settings,
+        customGifts: nextCustomGifts,
+      },
+    });
+  } catch (error) {
+    const { error: rollbackError } = await supabase.from('sada_gifts').delete().eq('id', newGift.id);
+    if (rollbackError) console.error('Unable to roll back custom gift after catalog save failed:', rollbackError);
+    throw error;
+  }
   return saved.settings.customGifts || nextCustomGifts;
 }
 
@@ -685,6 +709,8 @@ export async function deleteCustomGiftInSupabase(giftId: string): Promise<GiftIt
       customGifts: nextCustomGifts,
     },
   });
+  const { error } = await supabase.from('sada_gifts').delete().eq('id', giftId);
+  if (error) throw new Error(error.message);
   return saved.settings.customGifts || nextCustomGifts;
 }
 
