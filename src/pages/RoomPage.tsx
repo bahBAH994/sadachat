@@ -2104,7 +2104,7 @@ export const RoomPage: React.FC = () => {
     try {
       await clearRoomChat();
       setLikesResetVersion((version) => version + 1);
-      showToast('تم مسح الدردشة من الغرفة.');
+      showToast('تم مسح الدردشة');
     } catch (err) {
       showToast(
         err instanceof Error ? err.message : 'تعذّر مسح دردشة الغرفة.',

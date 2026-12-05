@@ -32,6 +32,11 @@ interface TransparentAssetProps {
   onDominantColor?: (color: string) => void;
 }
 
+interface TransparentAssetVideoProps extends TransparentAssetProps {
+  poster?: string;
+  onPlay?: React.ReactEventHandler<HTMLVideoElement>;
+}
+
 const getDominantColor = (imageData: ImageData): string | null => {
   const colors = new Map<number, { red: number; green: number; blue: number; count: number }>();
   const pixels = imageData.data;
@@ -216,11 +221,13 @@ export const TransparentAssetImage: React.FC<TransparentAssetProps> = ({
   );
 };
 
-export const TransparentAssetVideo: React.FC<TransparentAssetProps> = ({
+export const TransparentAssetVideo: React.FC<TransparentAssetVideoProps> = ({
   src,
   alt,
   className,
   onDominantColor,
+  poster,
+  onPlay,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -309,6 +316,8 @@ export const TransparentAssetVideo: React.FC<TransparentAssetProps> = ({
         loop
         playsInline
         preload="auto"
+        poster={poster}
+        onPlay={onPlay}
         controls={false}
         aria-hidden="true"
         className="hidden pointer-events-none mix-blend-screen bg-transparent"

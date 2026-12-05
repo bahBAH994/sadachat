@@ -50,6 +50,14 @@ export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry })
               muted
               playsInline
               preload="auto"
+              poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              onPlay={(e) => {
+                const vid = e.currentTarget;
+                setTimeout(() => {
+                  vid.muted = false;
+                  vid.volume = 1.0;
+                }, 100);
+              }}
               controls={false}
               aria-hidden="true"
               className="fixed inset-0 z-40 h-full w-full object-cover pointer-events-none mix-blend-screen bg-transparent"
