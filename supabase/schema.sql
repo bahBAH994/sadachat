@@ -1912,6 +1912,10 @@ BEGIN
   DELETE FROM public.sada_room_messages
   WHERE room_id = p_room_id;
 
+  UPDATE public.sada_rooms
+  SET likes_count = 0
+  WHERE id = p_room_id;
+
   INSERT INTO public.sada_room_messages (
     id,
     room_id,

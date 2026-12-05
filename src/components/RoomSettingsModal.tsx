@@ -13,7 +13,6 @@ import {
   Sparkles,
   Store,
   Trophy,
-  Trash2,
   Upload,
   UserMinus,
   Users,
@@ -35,7 +34,6 @@ interface RoomSettingsModalProps {
   isAgency?: boolean;
   isAgencyOwner?: boolean;
   isAgencyLockManager?: boolean;
-  canClearRoomChat?: boolean;
   initialTab?: 'agency' | 'members' | 'logs' | 'contests';
   ownedBackgrounds?: string[];
   onOpenStore?: () => void;
@@ -52,7 +50,6 @@ interface RoomSettingsModalProps {
     agencyLockEnabled?: boolean;
     agencyLockPassword?: string;
   }) => Promise<void>;
-  onClearRoomChat?: () => Promise<void>;
   onAdminAction: (
     action:
       | { type: 'mute_all' }
@@ -92,14 +89,12 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
   isAgency = false,
   isAgencyOwner = false,
   isAgencyLockManager = false,
-  canClearRoomChat = false,
   initialTab = 'agency',
   ownedBackgrounds = [],
   onOpenStore,
   effectsMuted = false,
   onToggleEffectsMuted,
   onUpdateSettings,
-  onClearRoomChat,
   onAdminAction,
   onStartAgencyContest,
   onClose,
@@ -287,22 +282,6 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
       setFeedback(`تم حفظ الرمز السري وتفعيل قفل ${placeName}.`);
     } catch (err) {
       setFeedback(err instanceof Error ? err.message : 'تعذّر حفظ الرمز السري.');
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleClearRoomChat = async () => {
-    if (!onClearRoomChat || !window.confirm('هل تريد مسح جميع رسائل الدردشة في هذه الغرفة؟')) {
-      return;
-    }
-    setSaving(true);
-    setFeedback(null);
-    try {
-      await onClearRoomChat();
-      setFeedback('تم مسح دردشة الغرفة.');
-    } catch (err) {
-      setFeedback(err instanceof Error ? err.message : 'تعذّر مسح دردشة الغرفة.');
     } finally {
       setSaving(false);
     }
@@ -658,18 +637,6 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
             )}
 
             {/* Active Mic Grid Size Selector */}
-            {canClearRoomChat && (
-              <button
-                type="button"
-                disabled={saving}
-                onClick={() => void handleClearRoomChat()}
-                className="w-full min-h-[46px] rounded-xl border border-rose-400/70 bg-rose-600/25 text-rose-100 hover:bg-rose-600/40 text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-              >
-                <Trash2 className="w-4 h-4" />
-                مسح الدردشة من الروم
-              </button>
-            )}
-
             <div className="space-y-2">
               <label className="text-xs font-bold text-[#F3D37A] flex items-center gap-1.5">
                 <Mic className="w-3.5 h-3.5" />

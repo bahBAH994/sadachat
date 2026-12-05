@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Dice5, Gift, Heart, X } from 'lucide-react';
+import { Heart, Music, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { trackRoomMinute } from '../lib/sadaEngagementService';
 import { supabase } from '../lib/supabase';
@@ -10,8 +10,9 @@ interface RoomLiveFeaturesProps {
   roomId: string;
   roomContainerRef: React.RefObject<HTMLDivElement | null>;
   sendChat: (message: string) => Promise<void>;
-  sendGameChat: (message: string) => Promise<void>;
   user: User | null;
+  likesResetVersion: number;
+  onOpenMusic: () => void;
 }
 
 interface TreasureRound {
@@ -32,14 +33,6 @@ interface TapParticle {
   emoji: string;
   x: number;
   y: number;
-}
-
-interface RpsChallenge {
-  id: string;
-  challengerId: string;
-  challengerName: string;
-  challengerMove: '✊' | '✋' | '✌️';
-  expiresAt: number;
 }
 
 function mapTreasureRound(value: unknown): TreasureRound | null {
@@ -64,8 +57,9 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
   roomId,
   roomContainerRef,
   sendChat,
-  sendGameChat,
   user,
+  likesResetVersion,
+  onOpenMusic,
 }) => {
   const { refreshUser } = useAuth();
   const [treasure, setTreasure] = useState<TreasureRound | null>(null);
@@ -77,7 +71,6 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [particles, setParticles] = useState<TapParticle[]>([]);
-  const [rpsChallenge, setRpsChallenge] = useState<RpsChallenge | null>(null);
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
   const lastTapRef = useRef(0);
   const trackingErrorShownRef = useRef(false);
@@ -163,17 +156,8 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
         if (Number.isFinite(event.count)) setLikes(Number(event.count));
         addParticle(Number(event.x ?? 0.5), Number(event.y ?? 0.5));
       })
-      .on('broadcast', { event: 'room:rps-challenge' }, ({ payload }) => {
-        const event = payload as RpsChallenge | null;
-        if (!event || event.challengerId === user?.id || event.expiresAt <= Date.now()) return;
-        setRpsChallenge(event);
-        flash(`${event.challengerName} يتحداك في حجر ورقة مقص!`);
-      })
-      .on('broadcast', { event: 'room:rps-result' }, ({ payload }) => {
-        const event = payload as { challengeId?: string; text?: string } | null;
-        if (!event?.challengeId) return;
-        setRpsChallenge((current) => current?.id === event.challengeId ? null : current);
-        if (event.text) flash(event.text);
+      .on('broadcast', { event: 'room:likes-reset' }, () => {
+        setLikes(0);
       })
       .subscribe();
     channelRef.current = channel;
@@ -186,8 +170,20 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
   }, [roomId, flash, addParticle, user?.id]);
 
   useEffect(() => {
-    if (rpsChallenge && rpsChallenge.expiresAt <= now) setRpsChallenge(null);
-  }, [rpsChallenge, now]);
+    if (likesResetVersion === 0) return;
+    setLikes(0);
+    const channel = channelRef.current;
+    if (!channel) return;
+    void channel.send({
+      type: 'broadcast',
+      event: 'room:likes-reset',
+      payload: {},
+    }).then((status) => {
+      if (status !== 'ok') flash('تم تصفير الإعجابات، لكن تعذّر تحديث العداد لدى الحاضرين.');
+    }).catch((error: unknown) => {
+      flash(error instanceof Error ? error.message : 'تعذّر بث تصفير الإعجابات.');
+    });
+  }, [likesResetVersion, flash]);
 
   useEffect(() => {
     if (!user?.id) return;
@@ -327,63 +323,6 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
     }
   };
 
-  const playDice = () => {
-    const result = Math.floor(Math.random() * 6) + 1;
-    void sendGameChat(`🎲 رمى ${user?.displayName || 'أحد الحاضرين'} النرد وظهرت ${result}!`)
-      .catch((error: unknown) => flash(error instanceof Error ? error.message : 'تعذّر إرسال نتيجة النرد.'));
-  };
-
-  const playRps = async (move: '✊' | '✋' | '✌️') => {
-    if (!user) return;
-    if (rpsChallenge && rpsChallenge.challengerId !== user.id) {
-      const challengerWins =
-        (rpsChallenge.challengerMove === '✊' && move === '✌️') ||
-        (rpsChallenge.challengerMove === '✋' && move === '✊') ||
-        (rpsChallenge.challengerMove === '✌️' && move === '✋');
-      const draw = rpsChallenge.challengerMove === move;
-      const result = draw
-        ? 'تعادل!'
-        : challengerWins
-        ? `فاز ${rpsChallenge.challengerName}!`
-        : `فاز ${user.displayName}!`;
-      const text = `✊✋✌️ تحدي ${rpsChallenge.challengerName} ${rpsChallenge.challengerMove} × ${user.displayName} ${move} — ${result}`;
-      setRpsChallenge(null);
-      try {
-        await sendGameChat(text);
-        const status = await channelRef.current?.send({
-          type: 'broadcast',
-          event: 'room:rps-result',
-          payload: { challengeId: rpsChallenge.id, text },
-        });
-        if (status && status !== 'ok') throw new Error('تعذّر بث نتيجة التحدي إلى الحاضرين.');
-      } catch (error) {
-        flash(error instanceof Error ? error.message : 'تعذّر إعلان نتيجة التحدي.');
-      }
-      return;
-    }
-
-    const challenge: RpsChallenge = {
-      id: `${user.id}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      challengerId: user.id,
-      challengerName: user.displayName,
-      challengerMove: move,
-      expiresAt: Date.now() + 20_000,
-    };
-    setRpsChallenge(challenge);
-    try {
-      await sendGameChat(`⚔️ ${user.displayName} يتحدى الغرفة في حجر ورقة مقص! اختار ${move} — لديك 20 ثانية للرد.`);
-      const status = await channelRef.current?.send({
-        type: 'broadcast',
-        event: 'room:rps-challenge',
-        payload: challenge,
-      });
-      if (status && status !== 'ok') throw new Error('تعذّر بث التحدي إلى الحاضرين.');
-    } catch (error) {
-      setRpsChallenge(null);
-      flash(error instanceof Error ? error.message : 'تعذّر إرسال التحدي.');
-    }
-  };
-
   const countdown = treasure ? Math.max(0, Math.ceil((new Date(treasure.startsAt).getTime() - now) / 1000)) : 0;
   const remaining = treasure ? Math.max(0, Math.ceil((new Date(treasure.endsAt).getTime() - now) / 1000)) : 0;
 
@@ -407,53 +346,31 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
         </AnimatePresence>
       </div>
 
-      <div data-room-tap-ignore className="absolute left-3 top-[4.3rem] z-[45] flex items-start gap-2">
-        <div className="rounded-2xl border border-rose-200/20 bg-slate-950/75 px-2.5 py-2 shadow-lg backdrop-blur-md">
-          <div className="flex items-center gap-1.5 text-rose-200">
-            <Heart className="h-4 w-4 fill-current" />
-            <span className="font-mono-num text-xs font-black">{likes.toLocaleString('en-US')}</span>
-          </div>
-          <p className="mt-0.5 text-[9px] text-slate-400">اضغط للخلفية وأرسل إعجاباً</p>
-        </div>
+      <div data-room-tap-ignore className="flex shrink-0 items-center justify-center gap-2 py-0.5">
+        <button type="button" onClick={onOpenMusic} title="الموسيقى" aria-label="الموسيقى" className="grid h-8 w-8 place-items-center rounded-full border border-purple-300/40 bg-purple-950/70 text-pink-200 hover:bg-purple-900/80">
+          <Music className="h-4 w-4" />
+        </button>
         {!treasure ? (
-          <button type="button" onClick={() => setShowTreasureSetup(true)} className="flex min-h-11 items-center gap-1.5 rounded-2xl border border-amber-200/45 bg-gradient-to-br from-amber-300 to-amber-600 px-3 text-[11px] font-black text-[#241604] shadow-[0_0_22px_rgba(245,158,11,.4)]">
-            <Gift className="h-4 w-4" /> صندوق الكنز
+          <button type="button" onClick={() => setShowTreasureSetup(true)} title="صندوق الكنز" aria-label="صندوق الكنز" className="grid h-8 w-8 place-items-center rounded-full border border-amber-200/45 bg-gradient-to-br from-amber-300 to-amber-600 text-lg shadow-[0_0_16px_rgba(245,158,11,.35)]">
+            💰
           </button>
         ) : (
           <button
             type="button"
             disabled={busy || countdown > 0 || remaining <= 0}
             onClick={() => void claimTreasure()}
-            className="rounded-2xl border border-amber-100/70 bg-gradient-to-br from-[#FFF4B0] via-[#E9AD29] to-[#9E5D08] px-3 py-2 text-right text-[#261500] shadow-[0_0_30px_rgba(245,158,11,.72)] transition hover:scale-105 disabled:opacity-70"
+            title={countdown > 0 ? `يفتح بعد ${countdown} ثانية` : remaining > 0 ? `${treasure.remainingCoins.toLocaleString('en-US')} كوين · ${treasure.maxWinners - treasure.claimsCount} فائز` : 'انتهى الوقت'}
+            aria-label="استلام من صندوق الكنز"
+            className="grid h-8 w-8 place-items-center rounded-full border border-amber-100/70 bg-gradient-to-br from-[#FFF4B0] via-[#E9AD29] to-[#9E5D08] text-lg text-[#261500] shadow-[0_0_20px_rgba(245,158,11,.55)] transition hover:scale-105 disabled:opacity-70"
           >
-            <span className="flex items-center gap-1.5 text-xs font-black"><span className="animate-bounce text-lg">🎁</span> صندوق ذهبي</span>
-            <span className="block text-[9px] font-bold">{countdown > 0 ? `يفتح بعد ${countdown} ث` : remaining > 0 ? `${treasure.remainingCoins.toLocaleString('en-US')} كوين · ${treasure.maxWinners - treasure.claimsCount} فائز` : 'انتهى الوقت'}</span>
+            💰
           </button>
         )}
-      </div>
-
-      <div data-room-tap-ignore className="absolute bottom-[5.15rem] left-3 z-[42] flex items-center gap-1 rounded-full border border-white/10 bg-slate-950/65 p-1 shadow-xl backdrop-blur-md">
-        <button type="button" onClick={playDice} title="ارمِ النرد" aria-label="رمي النرد" className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-amber-200 hover:bg-white/20">
-          <Dice5 className="h-4 w-4" />
-        </button>
-        {(['✊', '✋', '✌️'] as const).map((move) => (
-          <button key={move} type="button" disabled={rpsChallenge?.challengerId === user?.id} onClick={() => void playRps(move)} title={rpsChallenge?.challengerId !== user?.id ? `ردّ بـ ${move}` : `ابدأ تحدياً بـ ${move}`} aria-label={`${rpsChallenge?.challengerId !== user?.id ? 'الرد على تحدي' : 'تحدي حجر ورقة مقص'} ${move}`} className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-base hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40">
-            {move}
-          </button>
-        ))}
-      </div>
-      {rpsChallenge && (
-        <div data-room-tap-ignore className="absolute bottom-[8.8rem] left-3 z-[43] max-w-[230px] rounded-2xl border border-violet-300/30 bg-slate-950/85 px-3 py-2 shadow-xl backdrop-blur-md">
-          <p className="text-[10px] font-extrabold text-violet-100">
-            {rpsChallenge.challengerId === user?.id
-              ? `تحدّيك ${rpsChallenge.challengerMove} · بانتظار رد الغرفة`
-              : `${rpsChallenge.challengerName} اختار ${rpsChallenge.challengerMove} — اختر ردك`}
-          </p>
-          <p className="mt-0.5 text-[9px] text-slate-400">
-            ينتهي خلال {Math.max(0, Math.ceil((rpsChallenge.expiresAt - now) / 1000))} ث
-          </p>
+        <div className="flex h-8 items-center gap-1 rounded-full border border-rose-200/20 bg-slate-950/75 px-2 text-rose-200 shadow-lg" aria-label={`إعجابات الغرفة: ${likes.toLocaleString('en-US')}`}>
+          <Heart className="h-4 w-4 fill-current" />
+          <span className="font-mono-num text-xs font-black">{likes.toLocaleString('en-US')}</span>
         </div>
-      )}
+      </div>
 
       <AnimatePresence>
         {message && (

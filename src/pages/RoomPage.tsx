@@ -67,7 +67,6 @@ import type {
   RoomSeatEmojiEvent,
   SeatGiftReactionEvent,
 } from '../context/ActiveRoomContext';
-import type { RoomSoundEffect } from '../lib/sadaAudio';
 import { AvatarWithFrame, VipTierBadge, VipUserName } from '../components/AvatarWithFrame';
 import { GenderBadge } from '../components/GenderBadge';
 import { DragonCinemaOverlay } from '../components/DragonCinemaOverlay';
@@ -1540,9 +1539,8 @@ export const RoomPage: React.FC = () => {
     handleManualSpeakToggle,
     handleRequestMicAccess,
     sendChat,
-    sendGameChat,
     sendGiftBatch,
-    broadcastRoomSoundEffect,
+    clearRoomChat,
     sendSeatEmoji,
     updateSettings,
     runAdminAction,
@@ -1588,7 +1586,6 @@ export const RoomPage: React.FC = () => {
   const [showGiftQtyOptions, setShowGiftQtyOptions] = useState(false);
   const [giftTab, setGiftTab] = useState<'all' | 'lucky' | 'flame'>('all');
   const [sendingGift, setSendingGift] = useState(false);
-  const [showSoundboard, setShowSoundboard] = useState(false);
 
   useEffect(() => {
     if (!showGiftDrawer) return;
@@ -1626,7 +1623,7 @@ export const RoomPage: React.FC = () => {
   const [showInboxOverlay, setShowInboxOverlay] = useState(false);
   const [inboxSessionId, setInboxSessionId] = useState(0);
   const [clearingRoomChat, setClearingRoomChat] = useState(false);
-  const [hiddenRoomMessageIds, setHiddenRoomMessageIds] = useState<string[]>([]);
+  const [likesResetVersion, setLikesResetVersion] = useState(0);
   const [giftLevelLookup, setGiftLevelLookup] = useState<Record<string, number>>({});
   const [roomAgencyId, setRoomAgencyId] = useState<string | null>(null);
   const isAgency = room?.isAgency ?? room?.is_agency ?? Boolean(roomAgencyId);
@@ -2046,22 +2043,11 @@ export const RoomPage: React.FC = () => {
   const handleClearRoomChat = async () => {
     if (!canClearChat || clearingRoomChat || !room) return;
     setClearingRoomChat(true);
-    const messageIds = (room.messages || []).map((message) => message.id);
-    setHiddenRoomMessageIds((current) =>
-      Array.from(new Set([...current, ...messageIds]))
-    );
     try {
-      const { error: deleteError } = await supabase
-        .from('sada_room_messages')
-        .delete()
-        .not('id', 'is', null)
-        .eq('room_id', room.id);
-      if (deleteError) throw new Error(deleteError.message);
+      await clearRoomChat();
+      setLikesResetVersion((version) => version + 1);
       showToast('تم مسح الدردشة من الغرفة.');
     } catch (err) {
-      setHiddenRoomMessageIds((current) =>
-        current.filter((messageId) => !messageIds.includes(messageId))
-      );
       showToast(
         err instanceof Error ? err.message : 'تعذّر مسح دردشة الغرفة.',
         'error'
@@ -2576,8 +2562,7 @@ export const RoomPage: React.FC = () => {
   };
 
   const filteredMessages = useMemo(() => {
-    const hiddenIds = new Set(hiddenRoomMessageIds);
-    const list = (room?.messages || []).filter((message) => !hiddenIds.has(message.id));
+    const list = room?.messages || [];
     const seenJoinUserIds = new Set<string>();
     const seenEntryMessages = new Set<string>();
     const deduplicated = list.filter((m) => {
@@ -2599,7 +2584,7 @@ export const RoomPage: React.FC = () => {
       return deduplicated.filter((m) => m.type === 'chat' || m.type === 'game');
     }
     return deduplicated;
-  }, [chatFilter, hiddenRoomMessageIds, room?.messages]);
+  }, [chatFilter, room?.messages]);
 
   const handleChatInputFocus = useCallback(() => {
     window.scrollTo(0, 0);
@@ -2767,13 +2752,6 @@ export const RoomPage: React.FC = () => {
         className="pointer-events-none fixed inset-0 z-[1] bg-gradient-to-b from-black/45 via-black/30 to-black/75"
       />
       <div className="relative z-10 flex flex-1 min-h-0 flex-col gap-1 max-w-2xl w-full mx-auto px-2.5 sm:px-4 pt-0 pb-2">
-        <RoomLiveFeatures
-          roomId={room.id}
-          roomContainerRef={roomContainerRef}
-          sendChat={sendChat}
-          sendGameChat={sendGameChat}
-          user={user}
-        />
         {/* 1. ROOM TOP BAR */}
         <header
           className={`relative z-30 shrink-0 py-1.5 px-2.5 flex items-center justify-between gap-1.5 border ${
@@ -3125,6 +3103,14 @@ export const RoomPage: React.FC = () => {
             {micSeats.map(renderMicSeat)}
           </div>
         </section>
+        <RoomLiveFeatures
+          roomId={room.id}
+          roomContainerRef={roomContainerRef}
+          sendChat={sendChat}
+          user={user}
+          likesResetVersion={likesResetVersion}
+          onOpenMusic={() => setShowMusicModal(true)}
+        />
 
         {/* 3. PUBLIC CHAT (Compact Height + 2 Filter Tabs: All/Gifts vs Chat Only) */}
         <section className="flex-1 min-h-0 flex flex-col justify-between flex-1 min-h-0 overflow-hidden px-3 pb-1 py-1 flex flex-col mt-1">
@@ -3154,7 +3140,7 @@ export const RoomPage: React.FC = () => {
               <InboxIcon className="w-3 h-3" />
               <span>الدردشة فقط</span>
             </button>
-          <button type="button" onClick={() => setShowMusicModal(true)} className="mr-auto inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border bg-purple-950/75 border-purple-400/50 text-purple-100 hover:bg-purple-900/80 cursor-pointer"><Music className="w-3 h-3 text-pink-300" /><span>الموسيقى</span></button></div>
+          </div>
 
           <div ref={chatFeedRef} className="flex-1 min-h-0 overflow-y-auto mt-1 no-scrollbar space-y-1.5 px-1 py-0.5">
             {inlineSystemNotices.map((notice) => (
@@ -3304,48 +3290,6 @@ export const RoomPage: React.FC = () => {
             </button>
 
             <div className="room-keyboard-hide flex items-center gap-1.5">
-            {(room?.hostId === user?.id || Boolean(mySeat)) && (
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setShowSoundboard((open) => !open)}
-                  aria-label="المؤثرات الصوتية"
-                  aria-expanded={showSoundboard}
-                  className={`w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer shrink-0 transition active:scale-95 ${
-                    showSoundboard
-                      ? 'bg-[#D4AF37] border-[#FFF3C4] text-[#070913]'
-                      : 'bg-black/60 border-[#D4AF37]/45 text-[#FCE9A6]'
-                  }`}
-                >
-                  <Volume2 className="w-4 h-4" />
-                </button>
-                {showSoundboard && (
-                  <div
-                    role="group"
-                    aria-label="لوحة المؤثرات الصوتية"
-                    className="absolute bottom-full left-0 mb-2 flex gap-1.5 rounded-2xl border border-[#D4AF37]/50 bg-[#0B0F1D]/95 p-2 shadow-xl backdrop-blur-md"
-                  >
-                    {([
-                      ['applause', '👏', 'تصفيق'],
-                      ['laugh', '😂', 'ضحك'],
-                      ['drums', '🥁', 'طبول حماس'],
-                      ['whistle', '📣', 'صفارة'],
-                    ] as [RoomSoundEffect, string, string][]).map(([effect, emoji, label]) => (
-                      <button
-                        key={effect}
-                        type="button"
-                        onClick={() => broadcastRoomSoundEffect(effect)}
-                        title={label}
-                        aria-label={label}
-                        className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-xl hover:bg-[#D4AF37]/25 cursor-pointer"
-                      >
-                        {emoji}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
             {/* 2. Interactive Seat Emojis Button (😊) */}
             <button
               type="button"
@@ -4333,7 +4277,6 @@ export const RoomPage: React.FC = () => {
           isAgency={isAgency}
           isAgencyOwner={isRoomOwner}
           isAgencyLockManager={canManageAgencyLock}
-          canClearRoomChat={canClearChat}
           initialTab={settingsInitialTab}
           ownedBackgrounds={ownedBackgrounds}
           onOpenStore={() => {
