@@ -296,8 +296,8 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       console.error('Unable to manage Android background room audio:', error);
       setError(
         error instanceof Error
-          ? `تعذّر تفعيل صوت الغرفة في الخلفية: ${error.message}`
-          : 'تعذّر تفعيل صوت الغرفة في الخلفية.'
+          ? `
+          : ''
       );
     });
   }, [activeRoomId, micActive]);
