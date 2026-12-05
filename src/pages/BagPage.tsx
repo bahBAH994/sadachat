@@ -108,8 +108,8 @@ export const BagPage: React.FC = () => {
     <div className="min-h-full bg-[#F5F6FA] pb-28">
       <div className="mx-auto max-w-4xl space-y-4 px-4 pt-4">
         <div className="flex items-center justify-between rounded-2xl border border-[#D4AF37]/25 bg-white px-4 py-3 shadow-sm">
-          <span className="text-sm font-extrabold text-slate-700">رصيد الكوينز</span>
-          <span className="inline-flex items-center gap-2 text-lg font-black text-amber-700">
+          <span className="text-sm font-semibold text-slate-700">رصيد الكوينز</span>
+          <span className="inline-flex items-center gap-2 text-lg font-semibold text-amber-700">
             <Coins className="h-5 w-5 text-[#D4AF37]" />
             {user.coins.toLocaleString('en-US')}
           </span>
@@ -125,7 +125,7 @@ export const BagPage: React.FC = () => {
               type="button"
               onClick={() => setActiveTab(tab.id)}
               aria-pressed={activeTab === tab.id}
-              className={`min-h-[44px] rounded-xl px-2 text-sm font-extrabold transition ${
+              className={`min-h-[44px] rounded-xl px-2 text-sm font-semibold transition ${
                 activeTab === tab.id
                   ? 'bg-[#D4AF37] text-slate-950'
                   : 'text-slate-600 hover:bg-slate-50'
@@ -139,7 +139,7 @@ export const BagPage: React.FC = () => {
         {feedback && (
           <div
             role="status"
-            className={`rounded-xl border px-4 py-3 text-sm font-bold ${
+            className={`rounded-xl border px-4 py-3 text-sm font-semibold ${
               feedback.type === 'ok'
                 ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
                 : 'border-rose-200 bg-rose-50 text-rose-700'
@@ -156,7 +156,7 @@ export const BagPage: React.FC = () => {
             ))}
           </div>
         ) : visibleItems.length === 0 ? (
-          <div className="rounded-3xl border border-slate-200 bg-white px-5 py-12 text-center text-sm font-bold text-slate-600">
+          <div className="rounded-3xl border border-slate-200 bg-white px-5 py-12 text-center text-sm font-semibold text-slate-600">
             لا توجد عناصر مضافة في هذا القسم حالياً
           </div>
         ) : (
@@ -210,11 +210,11 @@ export const BagPage: React.FC = () => {
                   </div>
                   <div className="space-y-3 p-4">
                     <div className="flex items-center justify-between gap-2">
-                      <h2 className="truncate text-base font-extrabold text-slate-900">
+                      <h2 className="truncate text-base font-semibold text-slate-900">
                         {item.name}
                       </h2>
                       {item.equipped && (
-                        <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-700">
+                        <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-semibold text-emerald-700">
                           مرتدى
                         </span>
                       )}
@@ -224,7 +224,7 @@ export const BagPage: React.FC = () => {
                       <span>{item.priceCoins.toLocaleString('en-US')} كوينز</span>
                     </div>
                     {remainingDays !== null && (
-                      <p className="w-fit rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-extrabold text-amber-800">
+                      <p className="w-fit rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800">
                         متبقي {remainingDays} {remainingDays === 1 ? 'يوم' : 'يوماً'}
                       </p>
                     )}
@@ -233,7 +233,7 @@ export const BagPage: React.FC = () => {
                         type="button"
                         disabled={busyId === item.id}
                         onClick={() => void handleEquip(item)}
-                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-[#D4AF37] px-2 text-xs font-extrabold text-slate-950 disabled:opacity-60"
+                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-[#D4AF37] px-2 text-xs font-semibold text-slate-950 disabled:opacity-60"
                       >
                         {item.equipped ? (
                           <>
@@ -248,7 +248,7 @@ export const BagPage: React.FC = () => {
                         type="button"
                         disabled={busyId === item.id}
                         onClick={() => void handleDelete(item)}
-                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-2 text-xs font-extrabold text-rose-700 disabled:opacity-60"
+                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-2 text-xs font-semibold text-rose-700 disabled:opacity-60"
                       >
                         <Trash2 className="h-4 w-4" />
                         حذف

@@ -163,7 +163,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
               <Megaphone className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-extrabold text-[#FCE9A6]">
+              <h2 className="text-base font-semibold text-[#FCE9A6]">
                 إرسال إعلان عام لجميع المستخدمين
               </h2>
               <p className="text-xs text-slate-300">
@@ -173,7 +173,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
           </div>
 
           <div className="space-y-2">
-            <label className="block text-xs font-bold text-slate-300">
+            <label className="block text-xs font-semibold text-slate-300">
               رابط فيديو العرض السينمائي (اختياري)
             </label>
             <input
@@ -188,7 +188,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
 
           <form onSubmit={handleAnnouncementSubmit} className="space-y-3">
             <div>
-              <label className="block text-xs font-bold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-300 mb-1">
                 عنوان الإعلان (اختياري)
               </label>
               <input
@@ -202,7 +202,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-300 mb-1">
                 نص الإعلان العام
               </label>
               <textarea
@@ -222,7 +222,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
             <button
               type="submit"
               disabled={sendingAnn || !annMessage.trim()}
-              className="gold-btn w-full min-h-[46px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="gold-btn w-full min-h-[46px] rounded-2xl text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <Send className="w-4 h-4" />
               <span>{sendingAnn ? 'جارٍ البث لجميع المستخدمين...' : 'بث الإعلان العام الآن'}</span>
@@ -232,13 +232,13 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
           {latestAnnouncement && (
             <div className="rounded-2xl bg-[#070913]/85 border border-amber-400/30 p-3.5 space-y-1.5">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="font-extrabold text-[#FCE9A6]">آخر إعلان منشور:</span>
+                <span className="font-semibold text-[#FCE9A6]">آخر إعلان منشور:</span>
                 <span className="font-mono-num text-slate-400">
                   {new Date(latestAnnouncement.timestamp).toLocaleString('ar-EG')}
                 </span>
               </div>
               {latestAnnouncement.title && (
-                <p className="text-xs font-extrabold text-amber-200">
+                <p className="text-xs font-semibold text-amber-200">
                   {latestAnnouncement.title}
                 </p>
               )}
@@ -256,7 +256,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
               <Gift className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-extrabold text-[#FCE9A6]">
+              <h2 className="text-base font-semibold text-[#FCE9A6]">
                 إضافة هدية جديدة للغرف والرسائل
               </h2>
               <p className="text-xs text-slate-300">
@@ -268,7 +268,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
           <form onSubmit={handleGiftSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   اسم الهدية
                 </label>
                 <input
@@ -282,7 +282,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   السعر (كوينز)
                 </label>
                 <input
@@ -299,13 +299,13 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   تصنيف الهدية
                 </label>
                 <select
                   value={giftCategory}
                   onChange={(e) => setGiftCategory(e.target.value as 'gifts' | 'lucky' | 'vip' | 'cp')}
-                  className="w-full min-h-[42px] rounded-xl bg-[#070913]/90 border border-[#D4AF37]/30 px-3.5 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full min-h-[42px] rounded-xl bg-[#070913]/90 border border-[#D4AF37]/30 px-3.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-[#D4AF37]"
                 >
                   <option value="gifts">هدايا</option>
                   <option value="lucky">الحظ 🍀</option>
@@ -315,7 +315,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
                   رمز احتياطي (Glyph)
                 </label>
                 <input
@@ -330,7 +330,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
 
             {/* 3D Image URL OR Image Upload */}
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-slate-300">
+              <label className="block text-xs font-semibold text-slate-300">
                 رابط صورة 3D أو رفع صورة من الجهاز
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
@@ -352,7 +352,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
                 />
                 <label
                   htmlFor="admin-gift-image-upload"
-                  className="min-h-[44px] rounded-xl bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 border border-[#D4AF37]/45 px-4 text-xs font-extrabold text-[#FCE9A6] flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                  className="min-h-[44px] rounded-xl bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 border border-[#D4AF37]/45 px-4 text-xs font-semibold text-[#FCE9A6] flex items-center justify-center gap-2 cursor-pointer shrink-0"
                 >
                   <ImagePlus className="w-4 h-4" />
                   <span>{uploadingImage ? 'جارٍ الرفع...' : 'رفع صورة'}</span>
@@ -386,17 +386,17 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
                   />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm font-extrabold text-white">
+                  <p className="text-sm font-semibold text-white">
                     {giftName.trim() || 'معاينة الهدية الجديدة'}
                   </p>
-                  <p className="text-xs font-mono-num font-bold text-[#FCE9A6]">
+                  <p className="text-xs font-mono-num font-semibold text-[#FCE9A6]">
                     {parsedCoins.toLocaleString('en-US')} كوينز
                   </p>
                 </div>
               </div>
 
               <span
-                className={`rounded-xl border px-3 py-1.5 text-[11px] font-extrabold shrink-0 ${
+                className={`rounded-xl border px-3 py-1.5 text-[11px] font-semibold shrink-0 ${
                   effectTier === 3
                     ? 'bg-amber-500/20 border-amber-300/60 text-amber-200'
                     : effectTier === 2
@@ -415,7 +415,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
             <button
               type="submit"
               disabled={creatingGift || uploadingImage || !giftName.trim()}
-              className="gold-btn w-full min-h-[46px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="gold-btn w-full min-h-[46px] rounded-2xl text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <Sparkles className="w-4 h-4" />
               <span>{creatingGift ? 'جارٍ الحفظ...' : 'إضافة الهدية إلى المتجر والغرف'}</span>
@@ -427,7 +427,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
       {/* Custom Added Gifts List */}
       <section className="royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-extrabold text-[#FCE9A6]">
+          <h3 className="text-base font-semibold text-[#FCE9A6]">
             الهدايا المضافة من الإدارة ({customGifts.length})
           </h3>
           <span className="text-xs text-slate-400">
@@ -457,7 +457,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
                     />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-extrabold text-white truncate">{g.name}</p>
+                    <p className="text-sm font-semibold text-white truncate">{g.name}</p>
                     <p className="text-xs font-mono-num text-[#FCE9A6]">
                       {g.coinsCost.toLocaleString('en-US')} كوينز ·{' '}
                       <span className="text-slate-400">

@@ -160,7 +160,7 @@ export const LuckyWheelModal: React.FC<LuckyWheelModalProps> = ({
       >
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-extrabold gold-gradient-text flex items-center gap-2">
+            <h3 className="text-lg font-semibold gold-gradient-text flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-[#F3D37A]" />
               <span>دولاب الحظ الملكي 3D</span>
             </h3>
@@ -413,7 +413,7 @@ export const LuckyWheelModal: React.FC<LuckyWheelModalProps> = ({
 
         {wonSegment && (
           <div className="rounded-2xl border border-[#F3D37A]/75 bg-gradient-to-r from-[#D4AF37]/25 via-[#D4AF37]/15 to-[#D4AF37]/25 px-4 py-3 text-center space-y-1 shadow-[0_0_24px_rgba(212,175,55,0.3)]">
-            <div className="flex items-center justify-center gap-2 text-sm font-extrabold text-[#FCE9A6]">
+            <div className="flex items-center justify-center gap-2 text-sm font-semibold text-[#FCE9A6]">
               <Trophy className="w-4 h-4 text-[#D4AF37] shrink-0" />
               <Fluent3DAsset
                 glyph={wonSegment.glyph}

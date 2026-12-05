@@ -177,11 +177,11 @@ const LobbyRoomCard = memo<LobbyRoomCardProps>(
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
           />
-          <div className="absolute top-1.5 right-1.5 rounded-md bg-slate-950/75 px-1.5 py-0.5 text-[10px] font-bold text-[#FCE9A6]">
+          <div className="absolute top-1.5 right-1.5 rounded-md bg-slate-950/75 px-1.5 py-0.5 text-[10px] font-semibold text-[#FCE9A6]">
             {room.category}
           </div>
           {isPinned && (
-            <div className="absolute bottom-1.5 right-1.5 rounded-md bg-gradient-to-r from-[#FDE047] to-[#D4AF37] px-1.5 py-0.5 text-[9px] font-black text-[#070913] shadow">
+            <div className="absolute bottom-1.5 right-1.5 rounded-md bg-gradient-to-r from-[#FDE047] to-[#D4AF37] px-1.5 py-0.5 text-[9px] font-semibold text-[#070913] shadow">
               مثبتة 📌
             </div>
           )}
@@ -196,7 +196,7 @@ const LobbyRoomCard = memo<LobbyRoomCardProps>(
           <div className="flex items-center gap-1.5">
             <span className="text-sm">{flag}</span>
             <div className="flex items-center gap-1 min-w-0">
-              <h3 className="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+              <h3 className="text-sm sm:text-base font-semibold text-slate-900 truncate">
                 {room.title}
               </h3>
               {isAgencyLocked && (
@@ -247,11 +247,11 @@ const LobbyRoomCard = memo<LobbyRoomCardProps>(
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-extrabold text-rose-500" aria-label={`${room.likesCount || 0} إعجاب`}>
+              <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-500" aria-label={`${room.likesCount || 0} إعجاب`}>
                 <Heart className="h-3 w-3 fill-current" />
                 <span>{(room.likesCount || 0).toLocaleString('en-US')}</span>
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-sky-500 text-white px-2.5 py-0.5 text-[11px] font-extrabold font-mono-num shadow-sm">
+              <span className="inline-flex items-center gap-1 rounded-full bg-sky-500 text-white px-2.5 py-0.5 text-[11px] font-semibold font-mono-num shadow-sm">
                 <Headphones className="w-3 h-3" />
                 <span>{liveCount}</span>
               </span>
@@ -902,13 +902,13 @@ export const LobbyPage: React.FC = () => {
         <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
           {/* Right Brand + Tabs (حفلة / الخاص بي) */}
           <div className="flex items-center gap-3.5 sm:gap-5">
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-black text-emerald-700 shrink-0">
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 shrink-0">
               صَدَى - SADA
             </span>
             <button
               type="button"
               onClick={() => setMainTab('party')}
-              className={`relative py-2 text-base sm:text-lg font-extrabold cursor-pointer transition ${
+              className={`relative py-2 text-base sm:text-lg font-semibold cursor-pointer transition ${
                 mainTab === 'party' ? 'text-slate-900' : 'text-slate-400'
               }`}
             >
@@ -920,7 +920,7 @@ export const LobbyPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setMainTab('mine')}
-              className={`relative py-2 text-sm sm:text-base font-bold cursor-pointer transition ${
+              className={`relative py-2 text-sm sm:text-base font-semibold cursor-pointer transition ${
                 mainTab === 'mine' ? 'text-slate-900' : 'text-slate-400'
               }`}
             >
@@ -936,7 +936,7 @@ export const LobbyPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowCountryMenu((prev) => !prev)}
-              className="flex items-center gap-1 rounded-full bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-700 cursor-pointer transition"
+              className="flex items-center gap-1 rounded-full bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 cursor-pointer transition"
             >
               <span className="text-sm">{selectedCountry.flag}</span>
               <span>{selectedCountry.label}</span>
@@ -965,7 +965,7 @@ export const LobbyPage: React.FC = () => {
                       setSelectedCountry(c);
                       setShowCountryMenu(false);
                     }}
-                    className={`w-full rounded-xl px-3 py-2 text-xs font-bold flex items-center justify-between cursor-pointer transition ${
+                    className={`w-full rounded-xl px-3 py-2 text-xs font-semibold flex items-center justify-between cursor-pointer transition ${
                       selectedCountry.code === c.code
                         ? 'bg-emerald-50 text-emerald-700'
                         : 'text-slate-700 hover:bg-slate-50'
@@ -1005,7 +1005,7 @@ export const LobbyPage: React.FC = () => {
             {/* Live Opposite-Gender Online Discovery inside Search */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="font-extrabold text-emerald-700 flex items-center gap-1.5">
+                <span className="font-semibold text-emerald-700 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   <span>
                     {search.trim()
@@ -1021,7 +1021,7 @@ export const LobbyPage: React.FC = () => {
                     setShowSearch(false);
                     navigate('/meet');
                   }}
-                  className="font-bold text-slate-500 hover:text-emerald-700 cursor-pointer"
+                  className="font-semibold text-slate-500 hover:text-emerald-700 cursor-pointer"
                 >
                   عرض الكل في لقاء &larr;
                 </button>
@@ -1063,7 +1063,7 @@ export const LobbyPage: React.FC = () => {
                           </div>
                           <div className="min-w-0">
                             <div className="flex items-center gap-1 flex-wrap">
-                              <span className="text-xs font-extrabold text-slate-900 truncate">
+                              <span className="text-xs font-semibold text-slate-900 truncate">
                                 <VipUserName name={u.displayName} vipTier={getUserVipTierInfo(u).key} />
                               </span>
                               <VipTierBadge vipTier={getUserVipTierInfo(u).key} compact />
@@ -1086,7 +1086,7 @@ export const LobbyPage: React.FC = () => {
                               setShowSearch(false);
                               navigate(`/messages?to=${encodeURIComponent(u.id)}`);
                             }}
-                            className="emerald-btn rounded-xl px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1 cursor-pointer"
+                            className="emerald-btn rounded-xl px-2.5 py-1.5 text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
                           >
                             <MessageCircle className="w-3 h-3" />
                             <span>مراسلة</span>
@@ -1095,7 +1095,7 @@ export const LobbyPage: React.FC = () => {
                             type="button"
                             disabled={togglingFollowId === u.id}
                             onClick={() => handleToggleFollowInSearch(u.id)}
-                            className={`rounded-xl px-2.5 py-1.5 text-[11px] font-extrabold border flex items-center gap-1 cursor-pointer transition disabled:opacity-50 ${
+                            className={`rounded-xl px-2.5 py-1.5 text-[11px] font-semibold border flex items-center gap-1 cursor-pointer transition disabled:opacity-50 ${
                               rel.isMutual
                                 ? 'bg-amber-50 border-amber-300 text-amber-800'
                                 : rel.iFollowThem
@@ -1143,7 +1143,7 @@ export const LobbyPage: React.FC = () => {
                 <TrophyIcon className="w-7 h-7" />
               </div>
               <div className="flex-1 min-w-0">
-                <span className="block text-base sm:text-lg font-black text-slate-900">مسابقة صدى الكبرى</span>
+                <span className="block text-base sm:text-lg font-semibold text-slate-900">مسابقة صدى الكبرى</span>
                 <span className="block mt-1 text-xs text-slate-500 font-semibold">الجوائز وشروط المشاركة</span>
               </div>
               <ChevronDown className="w-5 h-5 -rotate-90 text-sky-600 shrink-0" />
@@ -1154,7 +1154,7 @@ export const LobbyPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowWeeklyLeaderboard(true)}
-              className="flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border border-amber-200 bg-gradient-to-b from-amber-50 to-white px-1.5 text-[10px] font-black text-amber-900 shadow-sm"
+              className="flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border border-amber-200 bg-gradient-to-b from-amber-50 to-white px-1.5 text-[10px] font-semibold text-amber-900 shadow-sm"
             >
               <TrophyIcon className="h-4 w-4" />
               <span>الشرف</span>
@@ -1162,7 +1162,7 @@ export const LobbyPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/families')}
-              className="flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border border-violet-200 bg-gradient-to-b from-violet-50 to-white px-1.5 text-[10px] font-black text-violet-900 shadow-sm"
+              className="flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border border-violet-200 bg-gradient-to-b from-violet-50 to-white px-1.5 text-[10px] font-semibold text-violet-900 shadow-sm"
             >
               <UsersRound className="h-4 w-4" />
               <span>العائلات</span>
@@ -1170,7 +1170,7 @@ export const LobbyPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowDailyRewards(true)}
-              className="flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border border-amber-200 bg-gradient-to-b from-orange-50 to-white px-1.5 text-[10px] font-black text-amber-900 shadow-sm"
+              className="flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border border-amber-200 bg-gradient-to-b from-orange-50 to-white px-1.5 text-[10px] font-semibold text-amber-900 shadow-sm"
               aria-label="المكافآت اليومية والدعوات"
             >
               <Gift className="h-4 w-4 text-amber-600" />
@@ -1187,7 +1187,7 @@ export const LobbyPage: React.FC = () => {
                     key={chip}
                     type="button"
                     onClick={() => setActiveChip(chip)}
-                    className={`rounded-xl px-3.5 py-1.5 text-xs font-extrabold whitespace-nowrap cursor-pointer transition flex items-center gap-1 ${
+                    className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer transition flex items-center gap-1 ${
                       active
                         ? 'bg-amber-50 border border-amber-300 text-amber-900 shadow-sm'
                         : 'bg-white border border-slate-200/70 text-slate-600 hover:bg-slate-50'
@@ -1213,7 +1213,7 @@ export const LobbyPage: React.FC = () => {
               <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-rose-500/15 to-amber-500/15 border border-rose-200 flex items-center justify-center text-rose-500">
                 <PartyIcon className="w-7 h-7" />
               </div>
-              <h3 className="text-base font-extrabold text-slate-900">
+              <h3 className="text-base font-semibold text-slate-900">
                 قريباً - خدمة البث المباشر قيد التفعيل
               </h3>
               <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
@@ -1228,7 +1228,7 @@ export const LobbyPage: React.FC = () => {
             </div>
           ) : filteredRooms.length === 0 ? (
             <div className="light-card rounded-3xl p-8 text-center space-y-3">
-              <p className="text-sm font-bold text-slate-700">
+              <p className="text-sm font-semibold text-slate-700">
                 {activeChip === 'الوكالات'
                   ? 'لا توجد وكالات صوتية مطابقة حالياً'
                   : 'لا توجد غرف خاصة مطابقة حالياً'}
@@ -1276,7 +1276,7 @@ export const LobbyPage: React.FC = () => {
             {/* 1. User's Own Room / Agency at Top */}
             <section className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-1.5">
+                <h2 className="text-sm sm:text-base font-semibold text-slate-900 flex items-center gap-1.5">
                   <MicIcon className="w-4 h-4 text-emerald-600" />
                   <span>غرفتي الصوتية</span>
                 </h2>
@@ -1289,7 +1289,7 @@ export const LobbyPage: React.FC = () => {
                       setCreateError(null);
                       setShowCreate(true);
                     }}
-                    className="emerald-btn rounded-xl px-3 py-1.5 text-xs font-extrabold flex items-center gap-1 cursor-pointer disabled:opacity-60"
+                    className="emerald-btn rounded-xl px-3 py-1.5 text-xs font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-60"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>إنشاء غرفة</span>
@@ -1299,7 +1299,7 @@ export const LobbyPage: React.FC = () => {
 
               {myOwnedRooms.length === 0 ? (
                 <div className="light-card rounded-3xl p-6 text-center space-y-2.5">
-                  <p className="text-xs sm:text-sm font-bold text-slate-600">
+                  <p className="text-xs sm:text-sm font-semibold text-slate-600">
                     لا توجد غرفة صوتية خاصة بك مفتوحة حالياً
                   </p>
                 </div>
@@ -1321,10 +1321,10 @@ export const LobbyPage: React.FC = () => {
                         className="w-20 h-20 rounded-2xl object-cover shrink-0 border border-emerald-200 bg-slate-900"
                       />
                       <div className="flex-1 min-w-0 space-y-1">
-                        <span className="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700">
+                        <span className="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
                           غرفتي الملكية ✦
                         </span>
-                        <h3 className="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+                        <h3 className="text-sm sm:text-base font-semibold text-slate-900 truncate">
                           <span className="inline-flex items-center gap-1">
                             <span>{getCountryFlag(userMeta[room.hostId]?.country)}</span>
                             {room.title}
@@ -1338,7 +1338,7 @@ export const LobbyPage: React.FC = () => {
                         </h3>
                         <p className="text-xs text-slate-500 truncate">{room.description}</p>
                       </div>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-500 text-white px-2.5 py-1 text-[11px] font-extrabold font-mono-num shrink-0">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-500 text-white px-2.5 py-1 text-[11px] font-semibold font-mono-num shrink-0">
                         <Headphones className="w-3 h-3" />
                         <span>{liveCount}</span>
                       </span>
@@ -1350,14 +1350,14 @@ export const LobbyPage: React.FC = () => {
 
             {/* 2. Followed Agencies Directly Underneath */}
             <section className="space-y-2.5">
-              <h2 className="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-1.5">
+              <h2 className="text-sm sm:text-base font-semibold text-slate-900 flex items-center gap-1.5">
                 <Heart className="w-4 h-4 text-rose-500" />
                 <span>الوكالات التي أتابعها ({myFollowedRooms.length})</span>
               </h2>
 
               {myFollowedRooms.length === 0 ? (
                 <div className="light-card rounded-3xl p-6 text-center space-y-2">
-                  <p className="text-xs sm:text-sm font-bold text-slate-600">
+                  <p className="text-xs sm:text-sm font-semibold text-slate-600">
                     لم تتابع أي وكالة بعد.
                   </p>
                   <p className="text-[11px] text-slate-400">
@@ -1382,7 +1382,7 @@ export const LobbyPage: React.FC = () => {
                         className="w-20 h-20 rounded-2xl object-cover shrink-0 border border-slate-200 bg-slate-900"
                       />
                       <div className="flex-1 min-w-0 space-y-1">
-                        <h3 className="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+                        <h3 className="text-sm sm:text-base font-semibold text-slate-900 truncate">
                           <span className="inline-flex items-center gap-1">
                             <span>{getCountryFlag(userMeta[room.hostId]?.country)}</span>
                             {room.title}
@@ -1395,11 +1395,11 @@ export const LobbyPage: React.FC = () => {
                           </span>
                         </h3>
                         <p className="text-xs text-slate-500 truncate">{room.description}</p>
-                        <p className="text-[11px] text-emerald-700 font-bold">
+                        <p className="text-[11px] text-emerald-700 font-semibold">
                           المضيف: {room.hostName}
                         </p>
                       </div>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-500 text-white px-2.5 py-1 text-[11px] font-extrabold font-mono-num shrink-0">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-500 text-white px-2.5 py-1 text-[11px] font-semibold font-mono-num shrink-0">
                         <Headphones className="w-3 h-3" />
                         <span>{liveCount}</span>
                       </span>
@@ -1418,7 +1418,7 @@ export const LobbyPage: React.FC = () => {
           type="button"
           onClick={() => void handleGoToAgencyChat()}
           disabled={openingMyRoom}
-          className="emerald-btn rounded-full px-3 py-1.5 text-xs shadow-lg font-extrabold flex items-center gap-2 cursor-pointer disabled:opacity-70"
+          className="emerald-btn rounded-full px-3 py-1.5 text-xs shadow-lg font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-70"
         >
           <MicIcon className="w-4 h-4" />
           <span>{openingMyRoom ? 'جارٍ التحقق...' : 'غرفتي / وكالتي'}</span>
@@ -1439,7 +1439,7 @@ export const LobbyPage: React.FC = () => {
           >
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h3 id="lobby-my-room-choice-title" className="text-lg font-extrabold">
+                <h3 id="lobby-my-room-choice-title" className="text-lg font-semibold">
                   اختر وجهتك
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
@@ -1476,7 +1476,7 @@ export const LobbyPage: React.FC = () => {
                     <Icon className="w-5 h-5" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-extrabold text-slate-900">{label}</span>
+                    <span className="block text-sm font-semibold text-slate-900">{label}</span>
                     <span className="block text-xs text-slate-500 truncate mt-1">
                       {targetRoom?.title ||
                         (roomKey === 'personalRoom'
@@ -1503,7 +1503,7 @@ export const LobbyPage: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <h3 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-emerald-600" />
                 <span>إنشاء غرفتي الخاصة</span>
               </h3>
@@ -1525,7 +1525,7 @@ export const LobbyPage: React.FC = () => {
 
             <form onSubmit={handleCreateRoom} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   عنوان الغرفة
                 </label>
                 <input
@@ -1540,7 +1540,7 @@ export const LobbyPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     التصنيف
                   </label>
                   <select
@@ -1556,7 +1556,7 @@ export const LobbyPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     عدد مقاعد المايك
                   </label>
                   <select
@@ -1573,7 +1573,7 @@ export const LobbyPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   وصف مختصر
                 </label>
                 <textarea
@@ -1586,14 +1586,14 @@ export const LobbyPage: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="block text-xs font-bold text-slate-700">
+                <label className="block text-xs font-semibold text-slate-700">
                   خصوصية الغرفة
                 </label>
                 <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100">
                   <button
                     type="button"
                     onClick={() => setNewPrivate(false)}
-                    className={`min-h-[38px] rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition ${
+                    className={`min-h-[38px] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition ${
                       !newPrivate ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600'
                     }`}
                   >
@@ -1603,7 +1603,7 @@ export const LobbyPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setNewPrivate(true)}
-                    className={`min-h-[38px] rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition ${
+                    className={`min-h-[38px] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition ${
                       newPrivate ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600'
                     }`}
                   >
@@ -1615,7 +1615,7 @@ export const LobbyPage: React.FC = () => {
 
               {newPrivate && (
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     الرمز السري للغرفة (PIN)
                   </label>
                   <input
@@ -1643,7 +1643,7 @@ export const LobbyPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={requestMicPermission}
-                  className="text-xs font-extrabold text-emerald-600 hover:underline whitespace-nowrap cursor-pointer"
+                  className="text-xs font-semibold text-emerald-600 hover:underline whitespace-nowrap cursor-pointer"
                 >
                   {micPermission === 'granted' ? 'مُفعّل ✓' : 'تفعيل المايك'}
                 </button>
@@ -1671,7 +1671,7 @@ export const LobbyPage: React.FC = () => {
             className="w-full max-w-sm rounded-3xl bg-white border border-slate-200 p-6 space-y-4 shadow-2xl text-slate-900"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-base font-extrabold text-slate-900">
+            <h3 className="text-base font-semibold text-slate-900">
               {passwordPromptType === 'agency'
                 ? 'أدخل الرمز السري للوكالة'
                 : 'وكالة محمية برمز سري (PIN)'}
@@ -1717,7 +1717,7 @@ export const LobbyPage: React.FC = () => {
 
       {agencyToastVisible && (
         <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-[70] pointer-events-none">
-          <div className="rounded-full bg-slate-900/95 text-white border border-white/15 px-4 py-2.5 text-xs font-extrabold shadow-xl whitespace-nowrap">
+          <div className="rounded-full bg-slate-900/95 text-white border border-white/15 px-4 py-2.5 text-xs font-semibold shadow-xl whitespace-nowrap">
             {myRoomEntryError || 'تعذّر التحقق من الغرف والوكالة.'}
           </div>
         </div>
@@ -1726,7 +1726,7 @@ export const LobbyPage: React.FC = () => {
       {/* Double-back exit warning toast on Home Page */}
       {exitToastVisible && (
         <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-[70] pointer-events-none">
-          <div className="rounded-full bg-slate-900/95 text-white border border-white/15 px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-xl whitespace-nowrap">
+          <div className="rounded-full bg-slate-900/95 text-white border border-white/15 px-5 py-2.5 text-xs sm:text-sm font-semibold shadow-xl whitespace-nowrap">
             اضغط مرة أخرى للخروج من التطبيق
           </div>
         </div>

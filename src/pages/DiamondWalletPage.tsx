@@ -126,21 +126,21 @@ export const DiamondWalletPage: React.FC = () => {
         {/* Hero Diamond Wallet Banner */}
         <section className="rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#122645] to-[#064E3B] p-5 sm:p-6 text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-sky-400/20 border border-sky-300/40 px-3 py-1 text-[11px] font-bold text-sky-200">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-sky-400/20 border border-sky-300/40 px-3 py-1 text-[11px] font-semibold text-sky-200">
               <Gem className="w-3.5 h-3.5" />
               <span>محفظة الألماس المستقلة · أرباحك المباشرة</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-extrabold">إدارة وسحب الألماس</h1>
+            <h1 className="text-xl sm:text-2xl font-semibold">إدارة وسحب الألماس</h1>
             <p className="text-xs text-slate-300">
               حوّل الألماس المستلم من الهدايا والرسائل الخاصة إلى كوينز أو اسحبه مباشرة عبر شبكة USDT (TRC20).
             </p>
           </div>
 
           <div className="rounded-2xl bg-white/10 border border-white/15 px-5 py-3.5 text-center shrink-0">
-            <span className="block text-[11px] text-sky-200 font-bold">رصيد الألماس الفعلي</span>
+            <span className="block text-[11px] text-sky-200 font-semibold">رصيد الألماس الفعلي</span>
             <div className="flex items-center justify-center gap-2 mt-1">
               <Gem className="w-6 h-6 text-sky-300" />
-              <span className="text-2xl sm:text-3xl font-black font-mono-num">
+              <span className="text-2xl sm:text-3xl font-semibold font-mono-num">
                 {diamondsLocked ? 'مقفل' : user.diamonds.toLocaleString('en-US')}
               </span>
             </div>
@@ -149,7 +149,7 @@ export const DiamondWalletPage: React.FC = () => {
 
         {feedback && (
           <div
-            className={`rounded-2xl px-4 py-3 text-xs font-bold border ${
+            className={`rounded-2xl px-4 py-3 text-xs font-semibold border ${
               feedback.type === 'ok'
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                 : 'bg-rose-50 border-rose-200 text-rose-700'
@@ -165,7 +165,7 @@ export const DiamondWalletPage: React.FC = () => {
         {/* Convert Diamonds -> Coins */}
         <section className="light-card rounded-3xl p-5 space-y-4">
           <div>
-            <h2 className="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <h2 className="text-sm sm:text-base font-semibold text-slate-900 flex items-center gap-2">
               <ArrowLeftRight className="w-4 h-4 text-emerald-600" />
               <span>تحويل الألماس إلى كوينز</span>
             </h2>
@@ -175,7 +175,7 @@ export const DiamondWalletPage: React.FC = () => {
           </div>
 
           {diamondsLocked ? (
-            <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs font-bold text-amber-900 flex items-center gap-2">
+            <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs font-semibold text-amber-900 flex items-center gap-2">
               <Lock className="w-4 h-4 text-amber-600 shrink-0" />
               <span>تحويل وسحب الألماس مقفل مؤقتاً لحين اعتماد البصمة الصوتية من الإدارة.</span>
             </div>
@@ -193,7 +193,7 @@ export const DiamondWalletPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={busy || user.diamonds < 1}
-                className="emerald-btn rounded-2xl px-6 py-2.5 text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5 shrink-0 disabled:opacity-50"
+                className="emerald-btn rounded-2xl px-6 py-2.5 text-xs font-semibold cursor-pointer flex items-center justify-center gap-1.5 shrink-0 disabled:opacity-50"
               >
                 <Coins className="w-4 h-4" />
                 <span>
@@ -210,7 +210,7 @@ export const DiamondWalletPage: React.FC = () => {
         <section className="light-card rounded-3xl p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <h2 className="text-sm sm:text-base font-semibold text-slate-900 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-sky-600" />
                 <span>سحب الألماس إلى USDT (TRC20)</span>
               </h2>
@@ -220,7 +220,7 @@ export const DiamondWalletPage: React.FC = () => {
               </p>
             </div>
             <span
-              className={`rounded-xl border px-3 py-1.5 text-[11px] font-extrabold ${
+              className={`rounded-xl border px-3 py-1.5 text-[11px] font-semibold ${
                 eligibility.eligible
                   ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
                   : 'bg-amber-50 border-amber-200 text-amber-800'
@@ -236,7 +236,7 @@ export const DiamondWalletPage: React.FC = () => {
             <form onSubmit={handleWithdraw} className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     كمية الألماس للسحب
                   </label>
                   <input
@@ -251,7 +251,7 @@ export const DiamondWalletPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     عنوان محفظتك (TRC20)
                   </label>
                   <input
@@ -267,7 +267,7 @@ export const DiamondWalletPage: React.FC = () => {
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
-                <span className="text-xs font-bold text-slate-600">
+                <span className="text-xs font-semibold text-slate-600">
                   المبلغ الصافي المستحق:{' '}
                   <strong className="text-emerald-700 font-mono-num text-sm">
                     {expectedUsdt.toFixed(2)} USDT
@@ -276,7 +276,7 @@ export const DiamondWalletPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={busy || !eligibility.eligible || user.diamonds < minDiamondsWithdraw}
-                  className="emerald-btn rounded-2xl px-5 py-2.5 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="emerald-btn rounded-2xl px-5 py-2.5 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>تقديم طلب سحب الألماس</span>
@@ -288,7 +288,7 @@ export const DiamondWalletPage: React.FC = () => {
 
         {/* Diamond Withdrawal & Earnings Ledger */}
         <section className="light-card rounded-3xl p-5 space-y-4">
-          <h3 className="text-sm font-extrabold text-slate-900">سجل أرباح وسحوبات الألماس</h3>
+          <h3 className="text-sm font-semibold text-slate-900">سجل أرباح وسحوبات الألماس</h3>
 
           {withdrawals.length > 0 && (
             <div className="space-y-2">
@@ -298,7 +298,7 @@ export const DiamondWalletPage: React.FC = () => {
                   className="rounded-2xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
                 >
                   <div>
-                    <p className="font-extrabold text-slate-900 font-mono-num">
+                    <p className="font-semibold text-slate-900 font-mono-num">
                       سحب {wd.amountUsdt} USDT ({wd.sourceAmount.toLocaleString('en-US')} 💎)
                     </p>
                     <p className="text-[10px] text-slate-500 font-mono-num" dir="ltr">
@@ -306,7 +306,7 @@ export const DiamondWalletPage: React.FC = () => {
                     </p>
                   </div>
                   <span
-                    className={`font-bold ${
+                    className={`font-semibold ${
                       wd.status === 'approved'
                         ? 'text-emerald-600'
                         : wd.status === 'rejected'
@@ -337,7 +337,7 @@ export const DiamondWalletPage: React.FC = () => {
                 <div key={tx.id} className="py-2.5 flex items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-slate-700">{tx.description}</span>
                   <span
-                    className={`font-mono-num font-extrabold shrink-0 ${
+                    className={`font-mono-num font-semibold shrink-0 ${
                       tx.amount >= 0 ? 'text-emerald-600' : 'text-rose-600'
                     }`}
                   >

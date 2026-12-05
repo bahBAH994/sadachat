@@ -50,7 +50,7 @@ export const BottomNav: React.FC = () => {
               </div>
               <span
                 className={`text-[11px] mt-0.5 leading-none ${
-                  isActive ? 'font-extrabold text-[#FCE9A6]' : 'font-semibold'
+                  isActive ? 'font-semibold text-[#FCE9A6]' : 'font-semibold'
                 }`}
               >
                 {item.label}

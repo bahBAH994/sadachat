@@ -667,7 +667,7 @@ const RoomWheelGame: React.FC<RoomWheelGameProps> = ({
       >
         <header className="flex items-center justify-between gap-3">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#FCE9A6]">
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-[#FCE9A6]">
               <WheelIcon className="h-5 w-5" />
               دولاب الإقصاء الجماعي
             </h2>
@@ -688,14 +688,14 @@ const RoomWheelGame: React.FC<RoomWheelGameProps> = ({
         </header>
 
         {notice && (
-          <p role="status" className="rounded-xl border border-[#F3D37A]/40 bg-[#D4AF37]/10 p-2 text-center text-sm font-bold text-[#FCE9A6]">
+          <p role="status" className="rounded-xl border border-[#F3D37A]/40 bg-[#D4AF37]/10 p-2 text-center text-sm font-semibold text-[#FCE9A6]">
             {notice}
           </p>
         )}
 
         {!round ? (
           <div className="space-y-3 rounded-2xl bg-black/25 p-3">
-            <p className="text-sm font-bold text-white">أنشئ جولة واختر قيمة الدخول</p>
+            <p className="text-sm font-semibold text-white">أنشئ جولة واختر قيمة الدخول</p>
             <div className="grid grid-cols-3 gap-2">
               {[200, 500, 1000].map((fee) => (
                 <button
@@ -704,7 +704,7 @@ const RoomWheelGame: React.FC<RoomWheelGameProps> = ({
                   disabled={busy}
                   onClick={() => setEntryFee(fee)}
                   aria-pressed={entryFee === fee}
-                  className={`rounded-xl border px-2 py-2 text-sm font-extrabold ${
+                  className={`rounded-xl border px-2 py-2 text-sm font-semibold ${
                     entryFee === fee
                       ? 'border-[#FCE9A6] bg-[#D4AF37] text-[#070913]'
                       : 'border-white/15 bg-white/5 text-white'
@@ -714,14 +714,14 @@ const RoomWheelGame: React.FC<RoomWheelGameProps> = ({
                 </button>
               ))}
             </div>
-            <div className="rounded-xl border border-[#FCE9A6]/30 bg-black/30 px-3 py-2 text-sm font-extrabold text-[#FCE9A6]">
+            <div className="rounded-xl border border-[#FCE9A6]/30 bg-black/30 px-3 py-2 text-sm font-semibold text-[#FCE9A6]">
               رسوم الدخول: {entryFee.toLocaleString('en-US')} كوينز
             </div>
             <button
               type="button"
               disabled={busy || !user || !economySettings}
               onClick={() => void handleCreateRound()}
-              className="gold-btn w-full rounded-xl py-2.5 text-sm font-extrabold disabled:opacity-50"
+              className="gold-btn w-full rounded-xl py-2.5 text-sm font-semibold disabled:opacity-50"
             >
               {busy
                 ? 'جارٍ إنشاء الجولة...'
@@ -887,7 +887,7 @@ const RoomWheelGame: React.FC<RoomWheelGameProps> = ({
                   round.players.length >= ROOM_WHEEL_MAX_PLAYERS
                 }
                 onClick={() => void handleJoinRound()}
-                className="gold-btn w-full rounded-xl py-2.5 text-sm font-extrabold disabled:opacity-50"
+                className="gold-btn w-full rounded-xl py-2.5 text-sm font-semibold disabled:opacity-50"
               >
                 {round.players.length >= ROOM_WHEEL_MAX_PLAYERS
                   ? 'اكتمل عدد المتنافسين'
@@ -901,7 +901,7 @@ const RoomWheelGame: React.FC<RoomWheelGameProps> = ({
                   type="button"
                   disabled={busy || round.players.length >= ROOM_WHEEL_MAX_PLAYERS}
                   onClick={() => void handleAddCompetitor()}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/40 bg-white/5 py-2 text-xs font-bold text-[#FCE9A6] disabled:opacity-45"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/40 bg-white/5 py-2 text-xs font-semibold text-[#FCE9A6] disabled:opacity-45"
                 >
                   <Plus className="h-4 w-4" />
                   + إضافة منافس للتجربة
@@ -914,7 +914,7 @@ const RoomWheelGame: React.FC<RoomWheelGameProps> = ({
                     round.players.length < 2
                   }
                   onClick={() => void handleStartRound()}
-                  className="w-full rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-700 py-2.5 text-sm font-extrabold text-white disabled:opacity-45"
+                  className="w-full rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-700 py-2.5 text-sm font-semibold text-white disabled:opacity-45"
                 >
                   {busy ? 'جارٍ بدء السحب...' : 'ابدأ السحب'}
                 </button>
@@ -922,7 +922,7 @@ const RoomWheelGame: React.FC<RoomWheelGameProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={() => void handleCancelRound()}
-                  className="w-full rounded-xl border border-rose-400/40 bg-rose-950/30 py-2 text-xs font-bold text-rose-200 disabled:opacity-45"
+                  className="w-full rounded-xl border border-rose-400/40 bg-rose-950/30 py-2 text-xs font-semibold text-rose-200 disabled:opacity-45"
                 >
                   إلغاء الجولة واسترداد الرسوم
                 </button>
@@ -930,12 +930,12 @@ const RoomWheelGame: React.FC<RoomWheelGameProps> = ({
             )}
 
             {round.status === 'spinning' && (
-              <p className="text-center text-sm font-extrabold text-[#FCE9A6]">
+              <p className="text-center text-sm font-semibold text-[#FCE9A6]">
                 {spinning ? 'يدور الدولاب...' : 'تتم الإقصاءات تلقائياً حتى يبقى فائز واحد'}
               </p>
             )}
             {round.status === 'finished' && round.winnerId && (
-              <p className="text-center text-sm font-extrabold text-emerald-300">
+              <p className="text-center text-sm font-semibold text-emerald-300">
                 انتهت الجولة — الفائز: {round.players.find((player) => player.userId === round.winnerId)?.displayName}
               </p>
             )}
@@ -1066,7 +1066,7 @@ const RoomChatInput = memo<RoomChatInputProps>(
         >
           <Send className="w-3.5 h-3.5" />
         </button>
-      </form>{showInlineEmojis && (<div className='fixed inset-x-0 bottom-0 h-[205px] z-[99] bg-[#101522] border-t border-amber-300/30 p-2.5 shadow-2xl flex flex-col'><div className='flex items-center justify-between pb-1.5 px-1'><span className='text-[11px] font-bold text-[#FCE9A6]'>Emojis</span><button type='button' onClick={() => setShowInlineEmojis(false)} className='px-2.5 py-0.5 rounded-lg bg-white/10 text-xs font-bold text-slate-200'>X</button></div><div className='flex-1 overflow-hidden'><div className='grid grid-cols-8 gap-2 text-2xl text-center'>{['\uD83D\uDE00','\uD83D\uDE02','\uD83E\uDD23','\uD83D\uDE0D','\uD83E\uDD70','\uD83D\uDE18','\uD83D\uDE0E','\uD83E\uDD73','\uD83E\uDD29','\uD83D\uDE2D','\uD83D\uDE31','\uD83D\uDE21','\uD83E\uDD7A','\uD83E\uDD17','\uD83E\uDD14','\uD83D\uDE34','\uD83D\uDD25','\u2764\uFE0F','\uD83D\uDC96','\uD83D\uDCAF','\uD83D\uDC4F','\uD83D\uDE4C','\uD83D\uDC4D','\uD83C\uDF39'].map((em) => (<button key={em} type='button' onClick={() => setChatText((c) => c + em)} className='py-1 rounded-xl hover:bg-white/10 active:scale-90 transition'>{em}</button>))}</div></div></div>)}</>
+      </form>{showInlineEmojis && (<div className='fixed inset-x-0 bottom-0 h-[205px] z-[99] bg-[#101522] border-t border-amber-300/30 p-2.5 shadow-2xl flex flex-col'><div className='flex items-center justify-between pb-1.5 px-1'><span className='text-[11px] font-semibold text-[#FCE9A6]'>Emojis</span><button type='button' onClick={() => setShowInlineEmojis(false)} className='px-2.5 py-0.5 rounded-lg bg-white/10 text-xs font-semibold text-slate-200'>X</button></div><div className='flex-1 overflow-hidden'><div className='grid grid-cols-8 gap-2 text-2xl text-center'>{['\uD83D\uDE00','\uD83D\uDE02','\uD83E\uDD23','\uD83D\uDE0D','\uD83E\uDD70','\uD83D\uDE18','\uD83D\uDE0E','\uD83E\uDD73','\uD83E\uDD29','\uD83D\uDE2D','\uD83D\uDE31','\uD83D\uDE21','\uD83E\uDD7A','\uD83E\uDD17','\uD83E\uDD14','\uD83D\uDE34','\uD83D\uDD25','\u2764\uFE0F','\uD83D\uDC96','\uD83D\uDCAF','\uD83D\uDC4F','\uD83D\uDE4C','\uD83D\uDC4D','\uD83C\uDF39'].map((em) => (<button key={em} type='button' onClick={() => setChatText((c) => c + em)} className='py-1 rounded-xl hover:bg-white/10 active:scale-90 transition'>{em}</button>))}</div></div></div>)}</>
     );
   }
 );
@@ -1226,7 +1226,7 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
                     className="drop-shadow-[0_8px_14px_rgba(0,0,0,0.9)]"
                   />
                   {(seatGiftReaction.quantity > 1 || seatGiftReaction.comboCount > 1) && (
-                    <span className="absolute -bottom-1 -right-2 rounded-full bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] px-1 text-[8px] font-mono-num font-black text-[#070913] shadow">
+                    <span className="absolute -bottom-1 -right-2 rounded-full bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] px-1 text-[8px] font-mono-num font-semibold text-[#070913] shadow">
                       ×{seatGiftReaction.comboCount > 1 ? seatGiftReaction.comboCount : seatGiftReaction.quantity}
                     </span>
                   )}
@@ -1257,7 +1257,7 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
                         value={seatEmoji.diceValue}
                         sizeClass="w-11 h-11 sm:w-12 sm:h-12"
                       />
-                      <span className="-mt-1.5 px-1.5 py-[1px] rounded-full bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] text-[#070913] text-[9px] font-mono-num font-black leading-tight shadow">
+                      <span className="-mt-1.5 px-1.5 py-[1px] rounded-full bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] text-[#070913] text-[9px] font-mono-num font-semibold leading-tight shadow">
                         {seatEmoji.diceValue}
                       </span>
                     </div>
@@ -1278,12 +1278,12 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
 
           {/* TOP 1 Crest Pill */}
           {false && isTop1 && !frameUrl && (
-            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 px-1.5 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-[#070913] text-[7px] font-extrabold leading-tight shadow z-10 whitespace-nowrap">
+            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 px-1.5 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-[#070913] text-[7px] font-semibold leading-tight shadow z-10 whitespace-nowrap">
               TOP1
             </span>
           )}
 
-          {/* Smart Top Diamond Badge (Floats above Avatar Frame when equipped) */}{/* Smart Top Diamond Badge (Floats above Avatar Frame when equipped) */}{seat.userId && (<span className={`absolute -bottom-1 -right-1 z-40 inline-flex items-center gap-0.5 rounded-full bg-black/90 border border-amber-300/60 px-1 py-0 text-[7.5px] font-mono-num font-extrabold text-[#FCE9A6] leading-tight shadow`}><span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span><DiamondIcon className="w-2 h-2" /></span>)}{/* Smart Top Diamond Badge (Floats above Avatar Frame when equipped) */}{seat.userId && (<span className={`absolute -bottom-1 -right-1 z-40 inline-flex items-center gap-0.5 rounded-full bg-black/90 border border-amber-300/60 px-1 py-0 text-[7.5px] font-mono-num font-extrabold text-[#FCE9A6] leading-tight shadow`}><span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span><DiamondIcon className="w-2 h-2" /></span>)}{/* Mic Muted Badge */}
+          {/* Smart Top Diamond Badge (Floats above Avatar Frame when equipped) */}{/* Smart Top Diamond Badge (Floats above Avatar Frame when equipped) */}{seat.userId && (<span className={`absolute -bottom-1 -right-1 z-40 inline-flex items-center gap-0.5 rounded-full bg-black/90 border border-amber-300/60 px-1 py-0 text-[7.5px] font-mono-num font-semibold text-[#FCE9A6] leading-tight shadow`}><span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span><DiamondIcon className="w-2 h-2" /></span>)}{/* Smart Top Diamond Badge (Floats above Avatar Frame when equipped) */}{seat.userId && (<span className={`absolute -bottom-1 -right-1 z-40 inline-flex items-center gap-0.5 rounded-full bg-black/90 border border-amber-300/60 px-1 py-0 text-[7.5px] font-mono-num font-semibold text-[#FCE9A6] leading-tight shadow`}><span>{formatCompactMetric(seat.receivedDiamonds || 0)}</span><DiamondIcon className="w-2 h-2" /></span>)}{/* Mic Muted Badge */}
           {seat.userId && seat.isMuted && (
             <span className="absolute -bottom-0.5 -left-0.5 w-4 h-4 rounded-full bg-rose-600 border border-[#0A0805] flex items-center justify-center text-white z-10">
               <MicOff className="w-2.5 h-2.5" />
@@ -1311,7 +1311,7 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
           )}
         </div>
         {cpLevel !== undefined && (
-          <span className="mt-1 inline-flex items-center gap-0.5 rounded-full border border-pink-200/50 bg-gradient-to-r from-pink-500/90 to-amber-400/90 px-1.5 py-0.5 text-[8px] font-black text-white shadow-[0_0_12px_rgba(244,114,182,0.65)]">
+          <span className="mt-1 inline-flex items-center gap-0.5 rounded-full border border-pink-200/50 bg-gradient-to-r from-pink-500/90 to-amber-400/90 px-1.5 py-0.5 text-[8px] font-semibold text-white shadow-[0_0_12px_rgba(244,114,182,0.65)]">
             💖 CP · Lv.{cpLevel}
           </span>
         )}
@@ -1350,7 +1350,7 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
     if (isJoinSystem) {
       return (
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-bold text-white shadow-sm ">
+          <span className="inline-flex items-center gap-1 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm ">
             <span>🔔</span>
             <span>{m.text}</span>
           </span>
@@ -1371,7 +1371,7 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
     if (m.type === 'entry') {
       if (resolvedVip === 'vip1' || m.text.includes('VIP 1')) {
         return (
-          <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm ">
+          <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm ">
             <VipTierBadge vipTier="vip1" compact />
             <span className="truncate">{m.text}</span>
           </div>
@@ -1379,7 +1379,7 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
       }
       if (resolvedVip === 'vip2' || m.text.includes('VIP 2')) {
         return (
-          <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm ">
+          <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm ">
             <VipTierBadge vipTier="vip2" compact />
             <span className="truncate">{m.text}</span>
           </div>
@@ -1387,14 +1387,14 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
       }
       if (resolvedVip === 'svip' || m.text.includes('الإمبراطور')) {
         return (
-          <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-black text-white shadow-sm ">
+          <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-semibold text-white shadow-sm ">
             <VipTierBadge vipTier="svip" compact />
             <VipUserName name={m.text} vipTier="svip" className="truncate" />
           </div>
         );
       }
       return (
-        <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm ">
+        <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm ">
           {resolvedVip !== 'none' && <VipTierBadge vipTier={resolvedVip} compact />}
           <span className="truncate">{m.text}</span>
         </div>
@@ -1403,7 +1403,7 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
 
     if (m.type === 'gift' || m.type === 'wheel') {
       return (
-        <div className="rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-bold text-white shadow-sm ">
+        <div className="rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm ">
           {m.text}
         </div>
       );
@@ -1412,11 +1412,11 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
     if (m.type === 'game') {
       return (
         <div className="w-full rounded-2xl border border-violet-300/35 bg-gradient-to-l from-violet-950/85 via-slate-950/80 to-fuchsia-950/65 px-3 py-2 shadow-[0_0_18px_rgba(139,92,246,.16)]">
-          <div className="mb-1 flex items-center gap-1.5 text-[9px] font-black uppercase tracking-wide text-violet-200">
+          <div className="mb-1 flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-wide text-violet-200">
             <span>🎮</span>
             <span>تحدي الغرفة</span>
           </div>
-          <p className="text-[11px] font-bold leading-relaxed text-white">{m.text}</p>
+          <p className="text-[11px] font-semibold leading-relaxed text-white">{m.text}</p>
         </div>
       );
     }
@@ -1454,7 +1454,7 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
           <div className="inline-flex flex-wrap items-center gap-1 ml-1.5">
             <VipTierBadge vipTier={resolvedVip} compact />
             <span
-              className={`inline-flex items-center rounded-md px-1.5 py-0.2 text-[9px] font-mono-num font-extrabold ${
+              className={`inline-flex items-center rounded-md px-1.5 py-0.2 text-[9px] font-mono-num font-semibold ${
                 m.isAdmin
                   ? 'bg-amber-400 text-[#070913]'
                   : resolvedLevel >= 15
@@ -1479,7 +1479,7 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
                   femaleVerifiedBadge: m.femaleVerifiedBadge,
                 })
               }
-              className="font-extrabold text-[#FCE9A6] hover:underline cursor-pointer"
+              className="font-semibold text-[#FCE9A6] hover:underline cursor-pointer"
             >
               <VipUserName name={`${m.displayName}:`} vipTier={resolvedVip} />
               <GenderBadge gender={senderGender} />
@@ -2825,13 +2825,13 @@ export const RoomPage: React.FC = () => {
       {!room ? (
         loading ? (
           <div className="flex-1 flex items-center justify-center p-6 text-center">
-            <div className="royal-glass rounded-3xl px-7 py-5 text-sm font-extrabold text-[#FCE9A6]">
+            <div className="royal-glass rounded-3xl px-7 py-5 text-sm font-semibold text-[#FCE9A6]">
               جارٍ دخول الغرفة الصوتية...
             </div>
           </div>
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-4">
-            <p className="text-rose-400 font-bold text-sm">
+            <p className="text-rose-400 font-semibold text-sm">
               {error || 'تعذّر فتح الغرفة الصوتية.'}
             </p>
             <button
@@ -2921,10 +2921,10 @@ export const RoomPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowAgencyInfo(true)}
-                  className="min-w-0 max-w-[115px] truncate whitespace-nowrap text-[11px] sm:text-sm font-extrabold text-white leading-tight text-right cursor-pointer hover:text-[#FCE9A6]"
+                  className="min-w-0 max-w-[115px] truncate whitespace-nowrap text-[11px] sm:text-sm font-semibold text-white leading-tight text-right cursor-pointer hover:text-[#FCE9A6]"
                   title={`معلومات ${isAgency ? 'الوكالة' : 'الغرفة'}`}
                 >
-                  <h1 className="max-w-[115px] truncate whitespace-nowrap text-[11px] sm:text-sm font-extrabold text-white leading-tight">
+                  <h1 className="max-w-[115px] truncate whitespace-nowrap text-[11px] sm:text-sm font-semibold text-white leading-tight">
                     <span className="inline-flex max-w-full items-center gap-1">
                       <span className="truncate">{room.title}</span>
                       {extras.agencyLockEnabled && (
@@ -2958,7 +2958,7 @@ export const RoomPage: React.FC = () => {
                   <Heart className={`w-3.5 h-3.5 ${isFollowingAgency ? 'fill-rose-400 text-rose-400' : ''}`} />
                 </button>
               </div>
-              <div className="inline-flex items-center gap-0.5 text-[10px] font-mono-num font-bold text-white leading-none">
+              <div className="inline-flex items-center gap-0.5 text-[10px] font-mono-num font-semibold text-white leading-none">
                 <span>ID: {AGENCY_ID}</span>
                 <button
                   type="button"
@@ -3007,7 +3007,7 @@ export const RoomPage: React.FC = () => {
                     aria-label={`فتح ملف الداعم ${gifter.displayName}، المركز ${rankIdx + 1}`}
                   >
                     <span
-                      className={`absolute -top-1 -right-1 z-20 w-3.5 h-3.5 rounded-full text-[8px] font-mono-num font-black flex items-center justify-center shadow ${badgeBg}`}
+                      className={`absolute -top-1 -right-1 z-20 w-3.5 h-3.5 rounded-full text-[8px] font-mono-num font-semibold flex items-center justify-center shadow ${badgeBg}`}
                     >
                       {rankIdx + 1}
                     </span>
@@ -3019,7 +3019,7 @@ export const RoomPage: React.FC = () => {
                       size="xs"
                     />
                     <span
-                      className={`-mt-1.5 relative z-10 px-1 rounded-full text-[8px] font-mono-num font-extrabold leading-tight shadow ${badgeBg}`}
+                      className={`-mt-1.5 relative z-10 px-1 rounded-full text-[8px] font-mono-num font-semibold leading-tight shadow ${badgeBg}`}
                     >
                       {formatCompactMetric(gifter.supportCoins, true)}
                     </span>
@@ -3034,7 +3034,7 @@ export const RoomPage: React.FC = () => {
                 setLeaderboardModalTab('presence');
                 setShowLeaderboardModal(true);
               }}
-              className={`flex items-center gap-0.5 border rounded-full px-1.5 sm:px-2 py-1 text-[10px] sm:text-[11px] font-mono-num font-bold text-white cursor-pointer ${
+              className={`flex items-center gap-0.5 border rounded-full px-1.5 sm:px-2 py-1 text-[10px] sm:text-[11px] font-mono-num font-semibold text-white cursor-pointer ${
                 backgroundIsLight
                   ? 'bg-slate-950/75 border-white/20'
                   : 'bg-white/15 border-white/15 drop-shadow-sm'
@@ -3093,7 +3093,7 @@ export const RoomPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowWheelModal(true)}
-              className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-rose-700/80 to-amber-700/80 border border-amber-300/50 px-2 py-1 text-[10px] font-extrabold text-white cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-rose-700/80 to-amber-700/80 border border-amber-300/50 px-2 py-1 text-[10px] font-semibold text-white cursor-pointer"
               title="دولاب الإقصاء الجماعي بالكوينز" style={{marginInline:"auto"}}
             >
               <WheelIcon className="w-3 h-3 text-amber-200" />
@@ -3110,7 +3110,7 @@ export const RoomPage: React.FC = () => {
                   next ? '🔇 تم كتم صوت الروم من جهازك' : '🔊 تم تشغيل صوت الروم على جهازك'
                 );
               }}
-              className={`inline-flex items-center gap-1 rounded-xl border px-2 py-1 text-[10px] font-extrabold cursor-pointer transition ${
+              className={`inline-flex items-center gap-1 rounded-xl border px-2 py-1 text-[10px] font-semibold cursor-pointer transition ${
                 roomAudioMuted
                   ? 'bg-rose-600/40 border-rose-400/75 text-rose-100 shadow-[0_0_10px_rgba(244,63,94,0.4)]'
                   : 'bg-black/45 border-white/20 text-slate-200 hover:border-[#D4AF37]/50'
@@ -3130,7 +3130,7 @@ export const RoomPage: React.FC = () => {
                 type="button"
                 disabled={clearingRoomChat}
                 onClick={() => void handleClearRoomChat()}
-                className="inline-flex items-center gap-1 rounded-xl bg-rose-950/60 border border-rose-400/50 px-2 py-1 text-[10px] font-extrabold text-rose-200 hover:bg-rose-900/70 cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-xl bg-rose-950/60 border border-rose-400/50 px-2 py-1 text-[10px] font-semibold text-rose-200 hover:bg-rose-900/70 cursor-pointer disabled:opacity-50"
                 title="مسح جميع رسائل الدردشة في الغرفة"
               >
                 <Trash2 className="w-3.5 h-3.5 text-rose-300" />
@@ -3145,7 +3145,7 @@ export const RoomPage: React.FC = () => {
           <section className="shrink-0 rounded-2xl border border-amber-300/35 bg-[#080B14]/90 px-3 py-2 shadow-lg">
             {activePkRound.status === 'active' ? (
               <>
-                <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] font-black">
+                <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] font-semibold">
                   <span className="truncate text-sky-200">
                     {room.seats.find((seat) => seat.userId === activePkRound.playerAId)?.displayName || 'المتسابق الأول'}
                     {' · '}{activePkRound.scoreA.toLocaleString('en-US')}
@@ -3179,7 +3179,7 @@ export const RoomPage: React.FC = () => {
                 </div>
               </>
             ) : (
-              <p className="text-center text-xs font-black text-amber-100">
+              <p className="text-center text-xs font-semibold text-amber-100">
                 {activePkRound.winnerId
                   ? `🏆 فاز ${room.seats.find((seat) => seat.userId === activePkRound.winnerId)?.displayName || 'المتسابق'} بجولة PK!`
                   : 'انتهت جولة PK بالتعادل'}
@@ -3188,7 +3188,7 @@ export const RoomPage: React.FC = () => {
           </section>
         ) : room.hostId === user?.id && (room.seats || []).filter((seat) => seat.userId).length >= 2 ? (
           <section className="shrink-0 flex flex-wrap items-center gap-2 rounded-2xl border border-amber-300/25 bg-black/45 p-2">
-            <span className="text-[10px] font-black text-amber-100">تحدي PK · دقيقتان</span>
+            <span className="text-[10px] font-semibold text-amber-100">تحدي PK · دقيقتان</span>
             <select
               aria-label="المتسابق الأول"
               value={pkPlayerAId}
@@ -3209,7 +3209,7 @@ export const RoomPage: React.FC = () => {
                 <option key={seat.userId!} value={seat.userId!}>{seat.displayName || 'متحدث'}</option>
               ))}
             </select>
-            <button type="button" disabled={startingPk || !pkPlayerAId || !pkPlayerBId} onClick={() => void handleStartPk()} className="min-h-8 rounded-lg bg-gradient-to-r from-rose-500 to-amber-400 px-3 text-[10px] font-black text-slate-950 disabled:opacity-50">
+            <button type="button" disabled={startingPk || !pkPlayerAId || !pkPlayerBId} onClick={() => void handleStartPk()} className="min-h-8 rounded-lg bg-gradient-to-r from-rose-500 to-amber-400 px-3 text-[10px] font-semibold text-slate-950 disabled:opacity-50">
               {startingPk ? 'جارٍ البدء...' : 'ابدأ الجولة'}
             </button>
           </section>
@@ -3225,8 +3225,8 @@ export const RoomPage: React.FC = () => {
               className="pointer-events-none fixed left-3 right-3 top-14 z-[45] mx-auto max-w-2xl rounded-2xl border border-white/30 bg-slate-950/85 px-4 py-2.5 text-center shadow-xl backdrop-blur-md"
               style={{ color: activeRoomBanner.color }}
             >
-              <span className="text-[10px] font-black opacity-80">{activeRoomBanner.displayName} · رسالة تهنئة</span>
-              <p className="mt-0.5 break-words text-sm font-black">{activeRoomBanner.message}</p>
+              <span className="text-[10px] font-semibold opacity-80">{activeRoomBanner.displayName} · رسالة تهنئة</span>
+              <p className="mt-0.5 break-words text-sm font-semibold">{activeRoomBanner.message}</p>
             </motion.div>
           )}
         </AnimatePresence>
@@ -3253,7 +3253,7 @@ export const RoomPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setChatFilter('all')}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border transition cursor-pointer ${
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold border transition cursor-pointer ${
                 chatFilter === 'all'
                   ? 'bg-[#D4AF37]/85 border-[#FCE9A6] text-[#070913]'
                   : 'bg-black/45 border-white/15 text-slate-300 hover:text-white'
@@ -3265,7 +3265,7 @@ export const RoomPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setChatFilter('chat')}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border transition cursor-pointer ${
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold border transition cursor-pointer ${
                 chatFilter === 'chat'
                   ? 'bg-[#D4AF37]/85 border-[#FCE9A6] text-[#070913]'
                   : 'bg-black/45 border-white/15 text-slate-300 hover:text-white'
@@ -3295,7 +3295,7 @@ export const RoomPage: React.FC = () => {
                 className="rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-xs leading-relaxed text-white shadow-sm "
               >
                 <div className="flex items-center justify-between gap-2 mb-0.5">
-                  <span className="font-extrabold text-[#FCE9A6]">إعلان الغرفة</span>
+                  <span className="font-semibold text-[#FCE9A6]">إعلان الغرفة</span>
                 </div>
                 <p className="text-[11px] font-semibold text-white whitespace-pre-line">
                   {room.description || 'أهلاً بكم في الغرفة الصوتية · نتمنى لكم أطيب الأوقات!'}
@@ -3343,7 +3343,7 @@ export const RoomPage: React.FC = () => {
               className="room-keyboard-hide mb-1.5 rounded-2xl bg-black/15 border border-[#F3D37A]/45 p-2.5 shadow-[0_0_24px_rgba(0,0,0,0.7)] shrink-0"
             >
               <div className="flex items-center justify-between px-1 mb-1.5">
-                <span className="text-[11px] font-extrabold text-[#FCE9A6]">
+                <span className="text-[11px] font-semibold text-[#FCE9A6]">
                   سمايلات الدردشة والمايك
                 </span>
                 <button
@@ -3354,14 +3354,14 @@ export const RoomPage: React.FC = () => {
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <div className="py-6 text-center text-[11px] font-bold text-slate-400">تم حذف السمايلات البدائية — هذه القائمة مخصصة لسمايلات GIF / WebP المتحركة من لوحة الإدارة.</div></motion.div>
+              <div className="py-6 text-center text-[11px] font-semibold text-slate-400">تم حذف السمايلات البدائية — هذه القائمة مخصصة لسمايلات GIF / WebP المتحركة من لوحة الإدارة.</div></motion.div>
           )}
         </AnimatePresence>
 
         {micRequest && canApproveMicRequests && (
           <div className="mb-1.5 rounded-2xl border border-[#D4AF37]/50 bg-[#15100A]/95 px-3 py-2 flex items-center justify-between gap-2 shrink-0">
             <div className="min-w-0">
-              <p className="text-[10px] font-extrabold text-[#FCE9A6] truncate">
+              <p className="text-[10px] font-semibold text-[#FCE9A6] truncate">
                 طلب صعود للمايك: {micRequest.displayName}
               </p>
             </div>
@@ -3377,7 +3377,7 @@ export const RoomPage: React.FC = () => {
             <button
                 type="button"
                 onClick={() => approveMicRequest(micRequest)}
-                className="rounded-xl bg-emerald-600/80 border border-emerald-300/70 px-3 py-1 text-[10px] font-extrabold text-white cursor-pointer"
+                className="rounded-xl bg-emerald-600/80 border border-emerald-300/70 px-3 py-1 text-[10px] font-semibold text-white cursor-pointer"
               >
                 موافقة
               </button>
@@ -3392,7 +3392,7 @@ export const RoomPage: React.FC = () => {
             <button
                 type="button"
                 onClick={() => denyMicRequest(micRequest)}
-                className="rounded-xl bg-rose-950/70 border border-rose-400/50 px-3 py-1 text-[10px] font-extrabold text-rose-200 cursor-pointer"
+                className="rounded-xl bg-rose-950/70 border border-rose-400/50 px-3 py-1 text-[10px] font-semibold text-rose-200 cursor-pointer"
               >
                 رفض
               </button>
@@ -3521,14 +3521,14 @@ export const RoomPage: React.FC = () => {
             <button
                 type="button"
                 onClick={() => void handleRequestMicAccess()}
-                className="rounded-full bg-[#D4AF37]/25 border border-[#D4AF37]/60 px-3 py-0.5 text-[10px] font-bold text-[#FCE9A6] cursor-pointer"
+                className="rounded-full bg-[#D4AF37]/25 border border-[#D4AF37]/60 px-3 py-0.5 text-[10px] font-semibold text-[#FCE9A6] cursor-pointer"
               >
                 تفعيل إذن المايكروفون
               </button>
               <button
                 type="button"
                 onClick={() => void handleManualSpeakToggle()}
-                className="rounded-full bg-white/10 border border-white/20 px-3 py-0.5 text-[10px] font-bold text-white cursor-pointer"
+                className="rounded-full bg-white/10 border border-white/20 px-3 py-0.5 text-[10px] font-semibold text-white cursor-pointer"
               >
                 {manualSpeakPulse ? 'إيقاف نبض الصوت' : 'تجربة نبض المتحدث'}
               </button>
@@ -3580,7 +3580,7 @@ export const RoomPage: React.FC = () => {
                       className="drop-shadow-[0_6px_16px_rgba(251,191,36,0.95)]"
                     />
                     {(fly.quantity > 1 || fly.comboCount > 1) && (
-                      <span className="absolute -bottom-1 -right-2 rounded-full bg-gradient-to-r from-[#FDE047] to-[#D4AF37] px-1.5 py-[1px] text-[9px] font-mono-num font-extrabold text-[#070913] shadow">
+                      <span className="absolute -bottom-1 -right-2 rounded-full bg-gradient-to-r from-[#FDE047] to-[#D4AF37] px-1.5 py-[1px] text-[9px] font-mono-num font-semibold text-[#070913] shadow">
                         ×{fly.quantity}
                       </span>
                     )}
@@ -3655,7 +3655,7 @@ export const RoomPage: React.FC = () => {
                       />
                       <div>
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <h4 className="text-sm font-extrabold text-white">
+                          <h4 className="text-sm font-semibold text-white">
                             <VipUserName
                               name={seatActionTarget.displayName || 'متحدث'}
                               vipTier={targetVip}
@@ -3696,7 +3696,7 @@ export const RoomPage: React.FC = () => {
                       void handleToggleMute();
                       setSeatActionTarget(null);
                     }}
-                    className="min-h-[44px] rounded-2xl bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[#FCE9A6] text-xs font-extrabold flex flex-col items-center justify-center gap-1 cursor-pointer"
+                    className="min-h-[44px] rounded-2xl bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[#FCE9A6] text-xs font-semibold flex flex-col items-center justify-center gap-1 cursor-pointer"
                   >
                     {seatActionTarget.isMuted ? (
                       <MicIcon className="w-4 h-4" />
@@ -3711,7 +3711,7 @@ export const RoomPage: React.FC = () => {
                       setSeatActionTarget(null);
                       setShowMusicModal(true);
                     }}
-                    className="min-h-[44px] rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold flex flex-col items-center justify-center gap-1 cursor-pointer"
+                    className="min-h-[44px] rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-semibold flex flex-col items-center justify-center gap-1 cursor-pointer"
                   >
                     <Music className="w-4 h-4" />
                     <span>موسيقى 🎵</span>
@@ -3723,7 +3723,7 @@ export const RoomPage: React.FC = () => {
                       setSeatActionTarget(null);
                       void handleSeatClick(idx);
                     }}
-                    className="min-h-[44px] rounded-2xl bg-rose-600/25 border border-rose-400/50 text-rose-200 text-xs font-extrabold flex flex-col items-center justify-center gap-1 cursor-pointer"
+                    className="min-h-[44px] rounded-2xl bg-rose-600/25 border border-rose-400/50 text-rose-200 text-xs font-semibold flex flex-col items-center justify-center gap-1 cursor-pointer"
                   >
                     <UserMinus className="w-4 h-4" />
                     <span>نزول</span>
@@ -3751,7 +3751,7 @@ export const RoomPage: React.FC = () => {
                       );
                       setSeatActionTarget(null);
                     }}
-                    className="min-h-[44px] rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs font-bold text-[#FCE9A6] cursor-pointer"
+                    className="min-h-[44px] rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs font-semibold text-[#FCE9A6] cursor-pointer"
                   >
                     {seatActionTarget.isMuted ? 'فك الكتم' : 'كتم'}
                   </button>
@@ -3768,7 +3768,7 @@ export const RoomPage: React.FC = () => {
                       );
                       setSeatActionTarget(null);
                     }}
-                    className="min-h-[44px] rounded-xl bg-white/10 text-xs font-bold text-slate-200 cursor-pointer"
+                    className="min-h-[44px] rounded-xl bg-white/10 text-xs font-semibold text-slate-200 cursor-pointer"
                   >
                     طرد
                   </button>
@@ -3786,7 +3786,7 @@ export const RoomPage: React.FC = () => {
                         );
                         setSeatActionTarget(null);
                       }}
-                      className="min-h-[44px] rounded-xl bg-rose-600/30 border border-rose-400/50 text-xs font-bold text-rose-200 cursor-pointer flex items-center justify-center gap-1"
+                      className="min-h-[44px] rounded-xl bg-rose-600/30 border border-rose-400/50 text-xs font-semibold text-rose-200 cursor-pointer flex items-center justify-center gap-1"
                     >
                       <Ban className="w-3.5 h-3.5" />
                       حظر
@@ -3807,7 +3807,7 @@ export const RoomPage: React.FC = () => {
                       femaleVerifiedBadge: target.femaleVerifiedBadge || null,
                     });
                   }}
-                  className="min-h-[40px] w-full rounded-xl bg-white/10 text-white text-xs font-bold cursor-pointer"
+                  className="min-h-[40px] w-full rounded-xl bg-white/10 text-white text-xs font-semibold cursor-pointer"
                 >
                   عرض الملف الشخصي
                 </button>
@@ -3874,7 +3874,7 @@ export const RoomPage: React.FC = () => {
                         setGiftRecipientId(nextRecipient || '');
                       }
                     }}
-                      className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-extrabold border cursor-pointer ${giftTab === t.id ? 'bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] border-[#FFF8DC] text-[#070913]' : 'bg-white/5 border-white/10 text-slate-300'}`}>
+                      className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold border cursor-pointer ${giftTab === t.id ? 'bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] border-[#FFF8DC] text-[#070913]' : 'bg-white/5 border-white/10 text-slate-300'}`}>
                       {t.label}
                     </button>
                   ))}
@@ -3882,12 +3882,12 @@ export const RoomPage: React.FC = () => {
                 <button type="button" onClick={() => setShowGiftDrawer(false)} className="w-7 h-7 rounded-full bg-white/10 text-slate-300 flex items-center justify-center cursor-pointer"><X className="w-4 h-4" /></button>
               </div>
               <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1">
-                <span className="text-[11px] font-bold text-[#FCE9A6] shrink-0">إلى:</span>
+                <span className="text-[11px] font-semibold text-[#FCE9A6] shrink-0">إلى:</span>
                 <button
                   type="button"
                   disabled={giftTab === 'cp'}
                   onClick={() => setGiftRecipientId('ALL_SEATED')}
-                  className={`flex flex-col items-center justify-center w-10 h-10 rounded-full border text-[10px] font-black shrink-0 cursor-pointer transition ${
+                  className={`flex flex-col items-center justify-center w-10 h-10 rounded-full border text-[10px] font-semibold shrink-0 cursor-pointer transition ${
                     giftTab === 'cp'
                       ? 'cursor-not-allowed opacity-35'
                       : giftRecipientId === 'ALL_SEATED'
@@ -3915,11 +3915,11 @@ export const RoomPage: React.FC = () => {
                       {(s.avatar || (s as any).avatarUrl || (s.userId === user?.id ? user?.avatar : "")) ? (
                         <img src={(s.avatar || (s as any).avatarUrl || (s.userId === user?.id ? user?.avatar : ""))} alt={s.displayName} className="w-full h-full rounded-full object-cover" />
                       ) : (
-                        <div className="w-full h-full rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold text-[#FCE9A6]">
+                        <div className="w-full h-full rounded-full bg-slate-800 flex items-center justify-center text-xs font-semibold text-[#FCE9A6]">
                           {(s.displayName || 'U').charAt(0)}
                         </div>
                       )}
-                      <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 px-1.5 rounded-full bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] text-[#070913] text-[8px] font-black leading-tight">
+                      <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 px-1.5 rounded-full bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] text-[#070913] text-[8px] font-semibold leading-tight">
                         {s.seatIndex + 1}
                       </span>
                     </button>
@@ -3930,7 +3930,7 @@ export const RoomPage: React.FC = () => {
                 {roomGifts.filter((g) => g.category === giftTab).map((g) => (
                   <button key={g.id} type="button" onClick={() => setSelectedGiftId(g.id)}
                     className={`relative flex flex-col items-center rounded-2xl p-2 border cursor-pointer ${selectedGiftId === g.id ? 'bg-gradient-to-b from-[#D4AF37]/30 to-[#070913] border-[#FCE9A6]' : 'bg-white/5 border-white/10'}`}>
-                    {g.category === 'lucky' && <span className="absolute top-1 right-1 rounded-full bg-emerald-500/90 px-1.5 text-[8px] font-black text-white">x500</span>}
+                    {g.category === 'lucky' && <span className="absolute top-1 right-1 rounded-full bg-emerald-500/90 px-1.5 text-[8px] font-semibold text-white">x500</span>}
                     <Fluent3DAsset
                       glyph={g.glyph}
                       imageUrl={g.imageUrl}
@@ -3938,13 +3938,13 @@ export const RoomPage: React.FC = () => {
                       sizeClass="w-11 h-11"
                       fallbackTextClass="text-3xl"
                     />
-                    <span className="text-[10px] font-extrabold text-white truncate w-full text-center">{g.name}</span>
-                    <span className="inline-flex items-center gap-0.5 text-[10px] font-mono-num font-bold text-[#FCE9A6]"><CoinIcon className="w-3 h-3" />{g.coins_cost.toLocaleString('en-US')}</span>
+                    <span className="text-[10px] font-semibold text-white truncate w-full text-center">{g.name}</span>
+                    <span className="inline-flex items-center gap-0.5 text-[10px] font-mono-num font-semibold text-[#FCE9A6]"><CoinIcon className="w-3 h-3" />{g.coins_cost.toLocaleString('en-US')}</span>
                   </button>
                 ))}
               </div>
               <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
-                <div className="flex items-center gap-1.5 text-xs font-mono-num font-extrabold text-[#FCE9A6]"><CoinIcon className="w-4 h-4" /><span>{(user?.coins ?? 0).toLocaleString('en-US')}</span></div>
+                <div className="flex items-center gap-1.5 text-xs font-mono-num font-semibold text-[#FCE9A6]"><CoinIcon className="w-4 h-4" /><span>{(user?.coins ?? 0).toLocaleString('en-US')}</span></div>
                 <div className="flex items-center gap-1.5">
                   <div className="relative">
                     <button
@@ -3952,7 +3952,7 @@ export const RoomPage: React.FC = () => {
                       aria-haspopup="menu"
                       aria-expanded={showGiftQtyOptions}
                       onClick={() => setShowGiftQtyOptions((open) => !open)}
-                      className="min-w-[58px] rounded-xl border border-[#FCE9A6]/70 bg-[#D4AF37]/25 px-2.5 py-1.5 text-[11px] font-mono-num font-extrabold text-[#FCE9A6] cursor-pointer"
+                      className="min-w-[58px] rounded-xl border border-[#FCE9A6]/70 bg-[#D4AF37]/25 px-2.5 py-1.5 text-[11px] font-mono-num font-semibold text-[#FCE9A6] cursor-pointer"
                     >
                       x{giftQty}⌃
                     </button>
@@ -3970,7 +3970,7 @@ export const RoomPage: React.FC = () => {
                               setGiftQty(quantity);
                               setShowGiftQtyOptions(false);
                             }}
-                            className={`rounded-lg px-3 py-1.5 text-left text-[11px] font-mono-num font-extrabold cursor-pointer ${
+                            className={`rounded-lg px-3 py-1.5 text-left text-[11px] font-mono-num font-semibold cursor-pointer ${
                               giftQty === quantity
                                 ? 'bg-[#D4AF37]/35 text-[#FCE9A6]'
                                 : 'text-slate-300 hover:bg-white/10'
@@ -3992,7 +3992,7 @@ export const RoomPage: React.FC = () => {
                       catch (err) { showToast(err instanceof Error ? err.message : 'تعذّر إرسال الهدية', 'error'); }
                       finally { setSendingGift(false); }
                     }}
-                    className="gold-btn px-5 py-2 rounded-full text-xs font-black cursor-pointer disabled:opacity-50">
+                    className="gold-btn px-5 py-2 rounded-full text-xs font-semibold cursor-pointer disabled:opacity-50">
                     {sendingGift ? 'جارٍ...' : 'إرسال 🎁'}
                   </button>
                 </div>
@@ -4017,7 +4017,7 @@ export const RoomPage: React.FC = () => {
               className="w-full max-w-sm space-y-3 rounded-3xl border border-fuchsia-300/35 bg-[#0B1020] p-5 text-white shadow-2xl"
             >
               <div>
-                <h2 className="font-black text-fuchsia-100">رسالة تهنئة عائمة</h2>
+                <h2 className="font-semibold text-fuchsia-100">رسالة تهنئة عائمة</h2>
                 <p className="mt-1 text-[11px] text-slate-400">تظهر للجميع أعلى الغرفة لمدة 10 ثوانٍ · 100 كوين</p>
               </div>
               <textarea
@@ -4053,10 +4053,10 @@ export const RoomPage: React.FC = () => {
                 <span className="text-[10px] text-slate-400">{bannerText.length}/120</span>
               </div>
               <div className="flex gap-2">
-                <button type="button" onClick={() => setShowBannerComposer(false)} className="min-h-11 flex-1 rounded-xl border border-white/10 text-xs font-bold text-slate-300">
+                <button type="button" onClick={() => setShowBannerComposer(false)} className="min-h-11 flex-1 rounded-xl border border-white/10 text-xs font-semibold text-slate-300">
                   إلغاء
                 </button>
-                <button type="submit" disabled={sendingBanner || !bannerText.trim()} className="min-h-11 flex-1 rounded-xl bg-fuchsia-300 text-xs font-black text-slate-950 disabled:opacity-50">
+                <button type="submit" disabled={sendingBanner || !bannerText.trim()} className="min-h-11 flex-1 rounded-xl bg-fuchsia-300 text-xs font-semibold text-slate-950 disabled:opacity-50">
                   {sendingBanner ? 'جارٍ الإرسال...' : 'إرسال · 100 كوين'}
                 </button>
               </div>
@@ -4144,7 +4144,7 @@ export const RoomPage: React.FC = () => {
                     )}
                   </div>
                   <div>
-                    <h3 className="text-base font-extrabold gold-gradient-text">
+                    <h3 className="text-base font-semibold gold-gradient-text">
                       {leaderboardModalTab === 'presence'
                         ? 'المتواجدون في الغرفة'
                         : leaderboardModalTab === 'supporters'
@@ -4174,7 +4174,7 @@ export const RoomPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setLeaderboardModalTab('supporters')}
-                    className={`min-h-[38px] rounded-xl px-1 text-[10px] sm:text-xs font-extrabold transition cursor-pointer ${
+                    className={`min-h-[38px] rounded-xl px-1 text-[10px] sm:text-xs font-semibold transition cursor-pointer ${
                       leaderboardModalTab === 'supporters'
                         ? 'bg-gradient-to-r from-[#D4AF37] to-[#B58922] text-[#070913]'
                         : 'text-slate-300 hover:text-white'
@@ -4188,7 +4188,7 @@ export const RoomPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setLeaderboardModalTab('heroes')}
-                    className={`min-h-[38px] rounded-xl px-1 text-[10px] sm:text-xs font-extrabold transition cursor-pointer ${
+                    className={`min-h-[38px] rounded-xl px-1 text-[10px] sm:text-xs font-semibold transition cursor-pointer ${
                       leaderboardModalTab === 'heroes'
                         ? 'bg-gradient-to-r from-[#D4AF37] to-[#B58922] text-[#070913]'
                         : 'text-slate-300 hover:text-white'
@@ -4239,11 +4239,11 @@ export const RoomPage: React.FC = () => {
                         <VipUserName
                           name={member.displayName}
                           vipTier={member.vipLevel}
-                          className="min-w-0 flex-1 truncate text-xs font-extrabold text-white"
+                          className="min-w-0 flex-1 truncate text-xs font-semibold text-white"
                         />
                         <GenderBadge gender={member.gender} />
                         <div className="flex shrink-0 items-center gap-1">
-                          <span className="rounded-md border border-sky-400/40 bg-sky-500/15 px-1.5 py-[1px] text-[9px] font-black leading-tight text-sky-200">
+                          <span className="rounded-md border border-sky-400/40 bg-sky-500/15 px-1.5 py-[1px] text-[9px] font-semibold leading-tight text-sky-200">
                             Lv.{member.level}
                           </span>
                           <VipTierBadge vipTier={member.vipLevel} compact />
@@ -4287,7 +4287,7 @@ export const RoomPage: React.FC = () => {
                             className="flex items-center gap-2.5 min-w-0 text-right cursor-pointer"
                           >
                             <span
-                              className={`min-w-[30px] h-6 px-1 rounded-full flex items-center justify-center text-[10px] font-mono-num font-black shrink-0 ${
+                              className={`min-w-[30px] h-6 px-1 rounded-full flex items-center justify-center text-[10px] font-mono-num font-semibold shrink-0 ${
                                 idx === 0
                                   ? 'bg-[#FDE047] text-[#070913]'
                                   : idx === 1
@@ -4311,7 +4311,7 @@ export const RoomPage: React.FC = () => {
                                 <VipUserName
                                   name={entry.displayName}
                                   vipTier={entryVip}
-                                  className="text-xs font-extrabold text-white truncate"
+                                  className="text-xs font-semibold text-white truncate"
                                 />
                                 <VipTierBadge vipTier={entryVip} compact />
                               </div>
@@ -4330,7 +4330,7 @@ export const RoomPage: React.FC = () => {
                           </button>
 
                           <div className="text-left shrink-0">
-                            <span className="block text-xs font-mono-num font-black text-[#FCE9A6]">
+                            <span className="block text-xs font-mono-num font-semibold text-[#FCE9A6]">
                               {(leaderboardModalTab === 'supporters'
                                 ? entry.supportCoins
                                 : entry.playCoins
@@ -4369,7 +4369,7 @@ export const RoomPage: React.FC = () => {
               aria-labelledby="agency-info-title"
             >
               <div className="flex items-center justify-between">
-                <h2 id="agency-info-title" className="text-lg font-extrabold gold-gradient-text">
+                <h2 id="agency-info-title" className="text-lg font-semibold gold-gradient-text">
                   معلومات {isAgency ? 'الوكالة' : 'الغرفة'}
                 </h2>
                 <button
@@ -4388,11 +4388,11 @@ export const RoomPage: React.FC = () => {
                   className="w-16 h-16 rounded-2xl object-cover border border-[#F3D37A]/60"
                 />
                 <div className="min-w-0">
-                  <h3 className="truncate text-base font-extrabold text-white">{room.title}</h3>
+                  <h3 className="truncate text-base font-semibold text-white">{room.title}</h3>
                   <button
                     type="button"
                     onClick={() => void handleCopyAgencyId()}
-                    className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-mono-num font-bold text-amber-100  cursor-pointer hover:bg-white/15"
+                    className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-mono-num font-semibold text-amber-100  cursor-pointer hover:bg-white/15"
                   >
                     <span>ID {isAgency ? 'الوكالة' : 'الغرفة'}: {AGENCY_ID}</span>
                     {agencyIdCopied ? (
@@ -4405,14 +4405,14 @@ export const RoomPage: React.FC = () => {
               </div>
               <div className="space-y-2 rounded-2xl border border-white/10 bg-black/25 p-3 text-sm">
                 <div>
-                  <p className="text-[10px] font-bold text-slate-400">الوصف</p>
+                  <p className="text-[10px] font-semibold text-slate-400">الوصف</p>
                   <p className="whitespace-pre-line text-slate-100">
                     {room.description || `لا يوجد وصف لـ${isAgency ? 'الوكالة' : 'الغرفة'}.`}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-slate-400">{isAgency ? 'الوكيل' : 'المضيف'}</p>
-                  <p className="font-bold text-[#FCE9A6]">{room.hostName || 'غير محدد'}</p>
+                  <p className="text-[10px] font-semibold text-slate-400">{isAgency ? 'الوكيل' : 'المضيف'}</p>
+                  <p className="font-semibold text-[#FCE9A6]">{room.hostName || 'غير محدد'}</p>
                 </div>
               </div>
             </motion.div>
@@ -4510,14 +4510,14 @@ export const RoomPage: React.FC = () => {
         <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-slate-950/85  p-4">
           <div className="w-full max-w-sm rounded-3xl border border-[#D4AF37]/35 bg-[#10131d] p-6 text-white shadow-2xl">
             {!agencyLockRoleChecked ? (
-              <p className="text-center text-sm font-bold text-amber-100">
+              <p className="text-center text-sm font-semibold text-amber-100">
                 جارٍ التحقق من صلاحيات دخول الوكالة...
               </p>
             ) : (
               <>
                 <div className="mb-4 flex items-center gap-2">
                   <Lock className="h-5 w-5 text-amber-300" />
-                  <h2 className="text-base font-extrabold text-[#FCE9A6]">
+                  <h2 className="text-base font-semibold text-[#FCE9A6]">
                     وكالة محمية برمز سري
                   </h2>
                 </div>
@@ -4546,7 +4546,7 @@ export const RoomPage: React.FC = () => {
                   />
                   <button
                     type="submit" onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); }}
-                    className="w-full rounded-xl bg-amber-400 px-4 py-3 text-sm font-extrabold text-slate-950 cursor-pointer"
+                    className="w-full rounded-xl bg-amber-400 px-4 py-3 text-sm font-semibold text-slate-950 cursor-pointer"
                   >
                     تحقق ودخول
                   </button>
@@ -4554,7 +4554,7 @@ export const RoomPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void handleLeaveLockedAgency()}
-                  className="mt-3 w-full rounded-xl border border-white/15 px-4 py-2.5 text-xs font-bold text-slate-300 cursor-pointer"
+                  className="mt-3 w-full rounded-xl border border-white/15 px-4 py-2.5 text-xs font-semibold text-slate-300 cursor-pointer"
                 >
                   العودة إلى القائمة
                 </button>

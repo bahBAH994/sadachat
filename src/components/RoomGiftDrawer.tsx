@@ -59,7 +59,7 @@ const GiftGridItem = memo<GiftGridItemProps>(({ gift, active, onSelect }) => {
     >
       {(isFeatured || isImperial || gift.category === 'lucky') && (
         <span
-          className={`absolute top-1.5 right-1.5 rounded-full px-1.5 py-[1px] text-[8px] font-extrabold tracking-tight ${
+          className={`absolute top-1.5 right-1.5 rounded-full px-1.5 py-[1px] text-[8px] font-semibold tracking-tight ${
             gift.category === 'lucky'
               ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/40'
               : isImperial
@@ -106,11 +106,11 @@ const GiftGridItem = memo<GiftGridItemProps>(({ gift, active, onSelect }) => {
         </div>
       </div>
 
-      <span className="w-full min-w-0 text-[10px] font-extrabold text-white break-words leading-tight">
+      <span className="w-full min-w-0 text-[10px] font-semibold text-white break-words leading-tight">
         {gift.name}
       </span>
 
-      <div className="mt-0.5 inline-flex items-center gap-1 text-[9px] font-mono-num font-extrabold text-[#FCE9A6]">
+      <div className="mt-0.5 inline-flex items-center gap-1 text-[9px] font-mono-num font-semibold text-[#FCE9A6]">
         <Coins className="w-3 h-3 text-[#FCE9A6]" aria-label="كوينز" />
         <span>{gift.coinsCost.toLocaleString('en-US')}</span>
       </div>
@@ -149,7 +149,7 @@ const RecipientSpeakerChip = memo<RecipientSpeakerChipProps>(
             className="w-full h-full rounded-full object-cover bg-[#14110B]"
           />
           <span
-            className={`absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full px-1.5 text-[8px] font-mono-num font-extrabold leading-tight shadow ${
+            className={`absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full px-1.5 text-[8px] font-mono-num font-semibold leading-tight shadow ${
               isSelected
                 ? 'bg-[#FCE9A6] text-[#070913]'
                 : 'bg-black/80 text-white border border-white/20'
@@ -164,7 +164,7 @@ const RecipientSpeakerChip = memo<RecipientSpeakerChipProps>(
           )}
         </div>
         <span
-          className={`text-[10px] font-bold max-w-[50px] truncate ${
+          className={`text-[10px] font-semibold max-w-[50px] truncate ${
             isSelected ? 'text-[#FCE9A6]' : 'text-slate-300'
           }`}
         >
@@ -310,7 +310,7 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
       {insufficientNotice && (
         <div
           role="alert"
-          className="fixed top-3 left-1/2 -translate-x-1/2 z-[70] w-[calc(100%-24px)] max-w-md rounded-2xl border border-rose-400/70 bg-rose-950/95 px-4 py-3 text-center text-sm font-extrabold text-rose-100 shadow-2xl"
+          className="fixed top-3 left-1/2 -translate-x-1/2 z-[70] w-[calc(100%-24px)] max-w-md rounded-2xl border border-rose-400/70 bg-rose-950/95 px-4 py-3 text-center text-sm font-semibold text-rose-100 shadow-2xl"
         >
           رصيد الكوينز غير كافٍ لإرسال هذه الهدية
         </div>
@@ -330,7 +330,7 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
               <Fluent3DAsset glyph="🎁" alt="الهدايا الملكية" sizeClass="w-7 h-7" priority />
             </div>
             <div>
-              <h3 className="text-sm sm:text-base font-extrabold gold-gradient-text leading-tight">
+              <h3 className="text-sm sm:text-base font-semibold gold-gradient-text leading-tight">
                 صندوق الهدايا الملكية 3D
               </h3>
               <div className="flex items-center gap-1 text-[11px] font-mono-num text-amber-200/90">
@@ -345,7 +345,7 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
               <button
                 type="button"
                 onClick={() => onOpenPM(singlePmTarget)}
-                className="inline-flex items-center gap-1 rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/15 px-2.5 py-1 text-[10px] font-extrabold text-[#FCE9A6] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/15 px-2.5 py-1 text-[10px] font-semibold text-[#FCE9A6] cursor-pointer"
               >
                 <MessageCircleHeart className="w-3.5 h-3.5" />
                 <span>رسالة خاصة</span>
@@ -365,7 +365,7 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
         {/* Horizontal Seated Speakers Recipient Bar + "الكل" Toggle */}
         <div className="px-4 py-1.5 bg-black/35 border-b border-white/10 shrink-0">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-bold text-amber-100/90">
+            <span className="text-[11px] font-semibold text-amber-100/90">
               اختر المُرسَل إليه ({selectedTargetIds.length}):
             </span>
             {seatedSpeakers.length > 1 && (
@@ -397,7 +397,7 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
                 )}
               </div>
               <span
-                className={`text-[10px] font-extrabold ${
+                className={`text-[10px] font-semibold ${
                   isAllSelected ? 'text-[#FCE9A6]' : 'text-slate-300'
                 }`}
               >
@@ -427,7 +427,7 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
                     referrerPolicy="no-referrer"
                     className="w-full h-full rounded-full object-cover bg-[#14110B]"
                   />
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-[#D4AF37] text-[#070913] px-1 text-[8px] font-extrabold leading-tight">
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-[#D4AF37] text-[#070913] px-1 text-[8px] font-semibold leading-tight">
                     مضيف
                   </span>
                   {selectedTargetIds.includes(room.hostId) && (
@@ -436,7 +436,7 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
                     </span>
                   )}
                 </div>
-                <span className="text-[10px] font-bold text-slate-200 max-w-[48px] truncate">
+                <span className="text-[10px] font-semibold text-slate-200 max-w-[48px] truncate">
                   {room.hostName}
                 </span>
               </button>
@@ -472,7 +472,7 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
                   const firstGift = giftsByTab[next][0];
                   setSelectedGiftId(firstGift?.id || '');
                 }}
-                className={`flex-1 min-h-[34px] rounded-xl text-[11px] font-extrabold transition cursor-pointer ${
+                className={`flex-1 min-h-[34px] rounded-xl text-[11px] font-semibold transition cursor-pointer ${
                   giftTab === t.id
                     ? 'bg-gradient-to-r from-[#FCE9A6] via-[#D4AF37] to-[#B58922] text-[#070913] shadow'
                     : 'text-slate-300 hover:text-white'
@@ -496,7 +496,7 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
                   onClick={() =>
                     setTierFilter(tf.id as 'all' | 'light' | 'medium' | 'royal')
                   }
-                  className={`px-2.5 py-1 rounded-lg text-[10px] font-extrabold whitespace-nowrap shrink-0 transition cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-[10px] font-semibold whitespace-nowrap shrink-0 transition cursor-pointer ${
                     tierFilter === tf.id
                       ? 'bg-[#D4AF37]/25 border border-[#FCE9A6]/70 text-[#FCE9A6]'
                       : 'bg-white/5 border border-white/10 text-slate-300 hover:text-white'
@@ -537,7 +537,7 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
                   key={qty}
                   type="button"
                   onClick={() => setQuantity(qty)}
-                  className={`min-w-[38px] h-8 px-1.5 rounded-full text-[10px] font-mono-num font-extrabold transition cursor-pointer shrink-0 ${
+                  className={`min-w-[38px] h-8 px-1.5 rounded-full text-[10px] font-mono-num font-semibold transition cursor-pointer shrink-0 ${
                     quantity === qty
                       ? 'bg-gradient-to-r from-[#FCE9A6] to-[#D4AF37] text-[#070913] shadow-[0_0_12px_rgba(243,211,122,0.55)]'
                       : 'bg-white/10 text-slate-200 hover:bg-white/15 border border-white/10'
@@ -550,7 +550,7 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
 
             <div className="text-left shrink-0">
               <div className="text-[9px] text-slate-400 leading-tight">الإجمالي</div>
-              <div className={`text-xs font-mono-num font-extrabold flex items-center gap-1 ${canAfford ? 'text-[#FCE9A6]' : 'text-rose-400'}`}>
+              <div className={`text-xs font-mono-num font-semibold flex items-center gap-1 ${canAfford ? 'text-[#FCE9A6]' : 'text-rose-400'}`}>
                 <Coins className="w-3 h-3" aria-label="كوينز" />
                 <span>{totalCost.toLocaleString('en-US')}</span>
               </div>
@@ -571,7 +571,7 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
                 }
                 void onSend(selectedGift.id, selectedTargetIds, quantity);
               }}
-              className="min-h-[38px] min-w-[82px] rounded-xl font-extrabold text-xs flex items-center justify-center gap-1.5 px-3 transition cursor-pointer bg-gradient-to-r from-[#FDE047] via-[#D4AF37] to-[#B45309] text-[#070913] shadow-[0_0_18px_rgba(243,211,122,0.5)] hover:brightness-105 active:scale-[0.99] disabled:opacity-50"
+              className="min-h-[38px] min-w-[82px] rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 px-3 transition cursor-pointer bg-gradient-to-r from-[#FDE047] via-[#D4AF37] to-[#B45309] text-[#070913] shadow-[0_0_18px_rgba(243,211,122,0.5)] hover:brightness-105 active:scale-[0.99] disabled:opacity-50"
             >
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>إرسال</span>

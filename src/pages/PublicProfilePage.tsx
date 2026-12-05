@@ -61,18 +61,18 @@ export const PublicProfilePage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-white px-3 text-sm font-bold text-slate-700 shadow-sm cursor-pointer"
+          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm cursor-pointer"
         >
           <ArrowRight className="w-4 h-4" />
           رجوع
         </button>
 
         {loading ? (
-          <div className="rounded-3xl bg-white p-8 text-center text-sm font-bold text-slate-500">
+          <div className="rounded-3xl bg-white p-8 text-center text-sm font-semibold text-slate-500">
             جارٍ تحميل الملف الشخصي...
           </div>
         ) : error || !profile ? (
-          <div className="rounded-3xl border border-rose-200 bg-white p-8 text-center text-sm font-bold text-rose-700">
+          <div className="rounded-3xl border border-rose-200 bg-white p-8 text-center text-sm font-semibold text-rose-700">
             {error || 'تعذّر تحميل الملف الشخصي.'}
           </div>
         ) : (
@@ -87,7 +87,7 @@ export const PublicProfilePage: React.FC = () => {
               />
               <div className="space-y-1">
                 <div className="flex items-center justify-center gap-1">
-                  <h1 className="text-xl font-extrabold">
+                  <h1 className="text-xl font-semibold">
                     <VipUserName name={profile.displayName} vipTier={profile.vipLevel} />
                   </h1>
                   <GenderBadge gender={profile.gender} />
@@ -105,12 +105,12 @@ export const PublicProfilePage: React.FC = () => {
             <div className="space-y-4 p-5">
               <CpRelationshipCard userId={profile.id} theme="light" />
               <div>
-                <h2 className="mb-1 text-xs font-extrabold text-slate-500">نبذة</h2>
+                <h2 className="mb-1 text-xs font-semibold text-slate-500">نبذة</h2>
                 <p className="whitespace-pre-wrap text-sm leading-7 text-slate-700">
                   {profile.bio || 'لا توجد نبذة شخصية.'}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2 text-xs font-bold text-slate-600">
+              <div className="flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
                 {profile.age && (
                   <span className="rounded-full bg-amber-50 px-3 py-1.5">{profile.age} سنة</span>
                 )}

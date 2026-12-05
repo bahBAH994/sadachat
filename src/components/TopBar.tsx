@@ -51,7 +51,7 @@ export const TopBar: React.FC = () => {
               referrerPolicy="no-referrer"
               className="w-8 h-8 rounded-xl object-cover border border-amber-300 shadow-sm"
             />
-            <span className="text-base font-extrabold text-slate-900">صَدَى - SADA</span>
+            <span className="text-base font-semibold text-slate-900">صَدَى - SADA</span>
           </Link>
         </div>
 
@@ -59,7 +59,7 @@ export const TopBar: React.FC = () => {
           <Link
             to="/wallet"
             title="رصيد الكوينز"
-            className="flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-extrabold text-amber-800 whitespace-nowrap shrink-0"
+            className="flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-semibold text-amber-800 whitespace-nowrap shrink-0"
           >
             <CoinIcon className="w-3.5 h-3.5 text-amber-500 shrink-0" />
             <span className="font-mono-num">{user.coins.toLocaleString('en-US')}</span>
@@ -68,7 +68,7 @@ export const TopBar: React.FC = () => {
           <Link
             to="/bag"
             title="محفظة الألماس والحقيبة"
-            className="flex items-center gap-1 rounded-full bg-sky-50 border border-sky-200 px-2.5 py-1 text-xs font-extrabold text-sky-800 whitespace-nowrap shrink-0"
+            className="flex items-center gap-1 rounded-full bg-sky-50 border border-sky-200 px-2.5 py-1 text-xs font-semibold text-sky-800 whitespace-nowrap shrink-0"
           >
             <DiamondIcon className="w-3.5 h-3.5 text-sky-500 shrink-0" />
             <span className="font-mono-num">{user.diamonds.toLocaleString('en-US')}</span>
@@ -76,7 +76,7 @@ export const TopBar: React.FC = () => {
 
           <Link
             to="/profile"
-            className="flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 pl-2.5 pr-1 py-0.5 text-xs font-extrabold text-emerald-700 whitespace-nowrap shrink-0"
+            className="flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 pl-2.5 pr-1 py-0.5 text-xs font-semibold text-emerald-700 whitespace-nowrap shrink-0"
           >
             <AvatarWithFrame
               src={user.avatarUrl}
@@ -97,7 +97,7 @@ export const TopBar: React.FC = () => {
           {isSuperAdminUser(user) && (
             <Link
               to="/admin"
-              className="flex items-center gap-1 rounded-full bg-slate-900 text-[#FCE9A6] px-2.5 py-1 text-xs font-bold whitespace-nowrap shrink-0"
+              className="flex items-center gap-1 rounded-full bg-slate-900 text-[#FCE9A6] px-2.5 py-1 text-xs font-semibold whitespace-nowrap shrink-0"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
               <span className="hidden md:inline">الإدارة</span>

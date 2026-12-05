@@ -420,13 +420,13 @@ export const WalletPage: React.FC = () => {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-3 space-y-4 shrink-0">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl sm:text-3xl font-extrabold gold-gradient-text">
+          <h1 className="flex items-center gap-2 text-2xl sm:text-3xl font-semibold gold-gradient-text">
             <WalletIcon className="h-7 w-7" />
             الشحن VIP
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 mt-1">
             اختر وسيلة الدفع المناسبة: USDT أو شام كاش
-          </p><button type="button" onClick={() => setShowAgentsModal(true)} className="mt-2.5 w-full rounded-2xl border border-[#D4AF37]/55 bg-gradient-to-r from-[#231B0B] via-[#3A2B10] to-[#231B0B] px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-extrabold text-[#FCE9A6] shadow-lg cursor-pointer"><span>وكلاء الشحن المعتمدون / طلب وكالة شحن (500$)</span><span className="rounded-lg bg-[#D4AF37]/20 px-2 py-0.5 text-[11px]">فتح</span></button>
+          </p><button type="button" onClick={() => setShowAgentsModal(true)} className="mt-2.5 w-full rounded-2xl border border-[#D4AF37]/55 bg-gradient-to-r from-[#231B0B] via-[#3A2B10] to-[#231B0B] px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-semibold text-[#FCE9A6] shadow-lg cursor-pointer"><span>وكلاء الشحن المعتمدون / طلب وكالة شحن (500$)</span><span className="rounded-lg bg-[#D4AF37]/20 px-2 py-0.5 text-[11px]">فتح</span></button>
         </div>
 
         <div className="w-full sm:w-[420px] grid grid-cols-1 gap-2.5 p-1 rounded-2xl bg-[#070913]/85 border border-[#D4AF37]/25">
@@ -440,7 +440,7 @@ export const WalletPage: React.FC = () => {
               key={item.id}
               type="button"
               onClick={() => handleTabChange(item.id as WalletTab)}
-              className={`w-full min-h-[44px] rounded-xl px-2 py-2 text-xs font-bold cursor-pointer transition ${
+              className={`w-full min-h-[44px] rounded-xl px-2 py-2 text-xs font-semibold cursor-pointer transition ${
                 tab === item.id
                   ? 'bg-gradient-to-r from-[#D4AF37] to-[#B58922] text-[#070913]'
                   : 'text-slate-300 hover:text-white'
@@ -475,7 +475,7 @@ export const WalletPage: React.FC = () => {
         <div className="flex-1 space-y-2">
           <div className="flex items-center gap-2 text-[#F3D37A]">
             <ArrowLeftRight className="w-5 h-5" />
-            <h2 className="text-sm font-bold">تحويل الألماس إلى كوينز</h2>
+            <h2 className="text-sm font-semibold">تحويل الألماس إلى كوينز</h2>
           </div>
           <label className="block text-xs text-slate-300">
             كمية الألماس المراد تحويلها
@@ -514,9 +514,9 @@ export const WalletPage: React.FC = () => {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-[#FCE9A6]">
                     <QrCode className="w-5 h-5 text-[#D4AF37]" />
-                    <h2 className="text-base font-extrabold">محفظة الإدارة الدائمة (TRC20)</h2>
+                    <h2 className="text-base font-semibold">محفظة الإدارة الدائمة (TRC20)</h2>
                   </div>
-                  <span className="text-[11px] font-bold text-emerald-300 font-mono-num">
+                  <span className="text-[11px] font-semibold text-emerald-300 font-mono-num">
                     USDT · TRC20 حصراً
                   </span>
                 </div>
@@ -533,7 +533,7 @@ export const WalletPage: React.FC = () => {
                   </div>
                   <p className="text-[11px] text-amber-200 text-center">
                     امسح الباركود أو انسخ العنوان أدناه — تأكد من اختيار شبكة{' '}
-                    <span className="font-bold text-white">TRON (TRC20)</span> حصراً
+                    <span className="font-semibold text-white">TRON (TRC20)</span> حصراً
                   </p>
                   <div className="w-full flex items-center gap-2 rounded-xl bg-[#0D1226] border border-[#D4AF37]/30 p-2.5">
                     <code
@@ -545,7 +545,7 @@ export const WalletPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleCopyAddress}
-                      className="gold-btn min-h-[38px] rounded-lg px-3 text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
+                      className="gold-btn min-h-[38px] rounded-lg px-3 text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer"
                     >
                       {copiedAddr ? (
                         <>
@@ -565,7 +565,7 @@ export const WalletPage: React.FC = () => {
 
               {/* Temporary Visual Rewards Tiers */}
               <div className="space-y-2.5 pt-2 border-t border-[#D4AF37]/15">
-                <h3 className="text-xs font-extrabold text-[#F3D37A] flex items-center gap-1.5">
+                <h3 className="text-xs font-semibold text-[#F3D37A] flex items-center gap-1.5">
                   <Award className="w-4 h-4" />
                   <span>مكافآت الإطارات والدخوليات التلقائية حسب الشحن</span>
                 </h3>
@@ -584,7 +584,7 @@ export const WalletPage: React.FC = () => {
                           key={tier.id}
                           className={`rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 ${rowStyle}`}
                         >
-                          <span className="font-bold text-white font-mono-num">
+                          <span className="font-semibold text-white font-mono-num">
                             شحن من {tier.minUsdt}$
                           </span>
                           <span className="text-[#FCE9A6] font-semibold text-left">
@@ -607,7 +607,7 @@ export const WalletPage: React.FC = () => {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-[#FCE9A6]">
                     <WalletIcon className="w-5 h-5" />
-                    <h2 className="text-base font-extrabold">توثيق حوالة الشحن (USDT TRC20)</h2>
+                    <h2 className="text-base font-semibold">توثيق حوالة الشحن (USDT TRC20)</h2>
                   </div>
                   <span className="text-xs font-mono-num text-slate-300">
                     1 USDT = {usdtToCoinsRate.toLocaleString('en-US')} Coins
@@ -626,7 +626,7 @@ export const WalletPage: React.FC = () => {
                         key={val}
                         type="button"
                         onClick={() => setDepositUsdt(String(val))}
-                        className={`min-h-[42px] rounded-xl text-xs font-mono-num font-bold border transition cursor-pointer ${
+                        className={`min-h-[42px] rounded-xl text-xs font-mono-num font-semibold border transition cursor-pointer ${
                           Number(depositUsdt) === val
                             ? 'bg-[#D4AF37] text-[#070913] border-[#FCE9A6]'
                             : 'bg-[#070913]/80 border-[#D4AF37]/25 text-[#FCE9A6] hover:border-[#D4AF37]'
@@ -659,7 +659,7 @@ export const WalletPage: React.FC = () => {
                 <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#070913]/75 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
                     <span className="text-slate-400">إجمالي الكوينز المستحقة:</span>
-                    <p className="text-base font-extrabold font-mono-num text-[#FCE9A6] mt-0.5">
+                    <p className="text-base font-semibold font-mono-num text-[#FCE9A6] mt-0.5">
                       {expectedCoins.total.toLocaleString('en-US')} كوينز
                       {expectedCoins.bonus > 0 && (
                         <span className="text-emerald-300 text-xs mr-1.5">
@@ -670,7 +670,7 @@ export const WalletPage: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-slate-400">الهدية البصرية التلقائية:</span>
-                    <p className="text-sm font-bold text-amber-200 mt-0.5">
+                    <p className="text-sm font-semibold text-amber-200 mt-0.5">
                       {matchedTier
                         ? matchedTier.label
                         : 'لم تصل بعد إلى شريحة المكافأة التالية'}
@@ -712,7 +712,7 @@ export const WalletPage: React.FC = () => {
                       className="min-h-[92px] rounded-2xl border border-dashed border-[#D4AF37]/40 bg-[#070913]/65 hover:bg-[#D4AF37]/5 flex flex-col items-center justify-center gap-1.5 cursor-pointer p-4 text-center transition"
                     >
                       <ImagePlus className="w-6 h-6 text-[#D4AF37]" />
-                      <span className="text-xs font-bold text-[#FCE9A6]">
+                      <span className="text-xs font-semibold text-[#FCE9A6]">
                         اضغط لرفع صورة إثبات الحوالة
                       </span>
                       <span className="text-[11px] text-slate-400">
@@ -730,7 +730,7 @@ export const WalletPage: React.FC = () => {
                           className="w-16 h-16 rounded-xl object-cover border border-white/15 shrink-0"
                         />
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-emerald-300">
+                          <p className="text-xs font-semibold text-emerald-300">
                             تم إرفاق صورة الإثبات بنجاح ✓
                           </p>
                           <p className="text-[11px] text-slate-400 truncate">
@@ -757,7 +757,7 @@ export const WalletPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={busyId === 'usdt_deposit'}
-                className="gold-btn w-full min-h-[46px] rounded-xl py-2.5 text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="gold-btn w-full min-h-[46px] rounded-xl py-2.5 text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
                 <span>
@@ -778,7 +778,7 @@ export const WalletPage: React.FC = () => {
           <section className="royal-glass rounded-3xl p-5 sm:p-6 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
+                <h2 className="text-lg font-semibold text-white flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-[#D4AF37]" />
                   <span>سحب الأرباح إلى USDT (TRC20 حصراً)</span>
                 </h2>
@@ -787,7 +787,7 @@ export const WalletPage: React.FC = () => {
                 </p>
               </div>
               <span
-                className={`text-xs font-bold px-3.5 py-2 rounded-xl border whitespace-nowrap ${
+                className={`text-xs font-semibold px-3.5 py-2 rounded-xl border whitespace-nowrap ${
                   eligibility.eligible
                     ? 'border-emerald-500/40 bg-emerald-950/50 text-emerald-200'
                     : 'border-amber-500/40 bg-amber-950/40 text-amber-200'
@@ -822,7 +822,7 @@ export const WalletPage: React.FC = () => {
                           String(eligibility.minUsdt * eligibility.diamondsPerUsdt)
                         );
                       }}
-                      className={`min-h-[46px] rounded-xl text-xs font-bold border transition cursor-pointer flex items-center justify-center gap-2 ${
+                      className={`min-h-[46px] rounded-xl text-xs font-semibold border transition cursor-pointer flex items-center justify-center gap-2 ${
                         withdrawCurrency === 'diamonds'
                           ? 'bg-sky-500/20 border-sky-400 text-sky-100'
                           : 'bg-[#070913]/80 border-white/10 text-slate-300'
@@ -878,7 +878,7 @@ export const WalletPage: React.FC = () => {
 
                 <div className="rounded-2xl border border-[#D4AF37]/30 bg-[#070913]/75 px-4 py-3 flex items-center justify-between text-xs sm:text-sm">
                   <span className="text-slate-300">المبلغ الصافي المُرسل إليك:</span>
-                  <span className="text-lg font-extrabold font-mono-num text-emerald-300">
+                  <span className="text-lg font-semibold font-mono-num text-emerald-300">
                     {expectedWithdrawUsdt.toFixed(2)} USDT
                   </span>
                 </div>
@@ -886,7 +886,7 @@ export const WalletPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={!eligibility.eligible || busyId === 'usdt_withdraw'}
-                  className="gold-btn w-full min-h-[46px] rounded-xl py-2.5 text-sm font-extrabold cursor-pointer disabled:opacity-50"
+                  className="gold-btn w-full min-h-[46px] rounded-xl py-2.5 text-sm font-semibold cursor-pointer disabled:opacity-50"
                 >
                   {busyId === 'usdt_withdraw'
                     ? 'جارٍ تسجيل الطلب...'
@@ -902,7 +902,7 @@ export const WalletPage: React.FC = () => {
         <section className="royal-glass rounded-3xl p-5 sm:p-6 space-y-5">
           <div className="flex items-center gap-2 text-[#FCE9A6]">
             <QrCode className="w-5 h-5 text-[#D4AF37]" />
-            <h2 className="text-base font-extrabold">شحن عبر شام كاش</h2>
+            <h2 className="text-base font-semibold">شحن عبر شام كاش</h2>
           </div>
           {adminShamCashAddress ? (
             <div className="flex flex-col items-center gap-3 rounded-2xl bg-[#070913]/85 border border-[#D4AF37]/30 p-4">
@@ -928,7 +928,7 @@ export const WalletPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void handleCopyShamCashAddress()}
-                  className="gold-btn min-h-[38px] rounded-lg px-3 text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
+                  className="gold-btn min-h-[38px] rounded-lg px-3 text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer"
                 >
                   {copiedShamCashAddress ? (
                     <>
@@ -996,7 +996,7 @@ export const WalletPage: React.FC = () => {
             <button
               type="submit"
               disabled={busyId === 'sham_cash_deposit' || !adminShamCashAddress}
-              className="gold-btn w-full min-h-[46px] rounded-xl py-2.5 text-sm font-extrabold cursor-pointer disabled:opacity-50"
+              className="gold-btn w-full min-h-[46px] rounded-xl py-2.5 text-sm font-semibold cursor-pointer disabled:opacity-50"
             >
               {busyId === 'sham_cash_deposit' ? 'جارٍ إرسال الطلب...' : 'إرسال طلب الشحن للإدارة'}
             </button>
@@ -1006,7 +1006,7 @@ export const WalletPage: React.FC = () => {
       {tab === 'sham_cash_withdraw' && (
         <section className="royal-glass rounded-3xl p-5 sm:p-6 space-y-5">
           <div>
-            <h2 className="text-base font-extrabold text-[#FCE9A6]">سحب عبر شام كاش</h2>
+            <h2 className="text-base font-semibold text-[#FCE9A6]">سحب عبر شام كاش</h2>
             <p className="text-xs text-slate-300 mt-1">
               أرسل المبلغ المطلوب ورقم حساب شام كاش لاستلامه، وسيُراجع الطلب من الإدارة.
             </p>
@@ -1058,7 +1058,7 @@ export const WalletPage: React.FC = () => {
             <button
               type="submit"
               disabled={busyId === 'sham_cash_withdraw'}
-              className="gold-btn w-full min-h-[46px] rounded-xl py-2.5 text-sm font-extrabold cursor-pointer disabled:opacity-50"
+              className="gold-btn w-full min-h-[46px] rounded-xl py-2.5 text-sm font-semibold cursor-pointer disabled:opacity-50"
             >
               {busyId === 'sham_cash_withdraw' ? 'جارٍ إرسال الطلب...' : 'إرسال طلب السحب للإدارة'}
             </button>
@@ -1067,6 +1067,6 @@ export const WalletPage: React.FC = () => {
       )}
         </div>
       </div>
-    {showAgentsModal && (<div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setShowAgentsModal(false)}><div className="w-full max-w-md rounded-3xl bg-[#101522] border border-[#D4AF37]/40 p-4 space-y-3 text-right" onClick={(e) => e.stopPropagation()}><div className="flex items-center justify-between border-b border-white/10 pb-2"><h3 className="text-sm font-extrabold text-[#FCE9A6]">وكلاء الشحن المعتمدون</h3><button type="button" onClick={() => setShowAgentsModal(false)} className="text-xs text-slate-400 px-2 py-1">إغلاق</button></div><div className="grid grid-cols-1 gap-2"><button type="button" onClick={() => setAgentSubTab("list")} className={agentSubTab === "list" ? "py-2 rounded-xl text-xs font-extrabold gold-btn text-[#070913]" : "py-2 rounded-xl text-xs font-extrabold bg-white/5 text-slate-300"}>وكلاء الشحن المعتمدون</button><button type="button" onClick={() => setAgentSubTab("apply")} className={agentSubTab === "apply" ? "py-2 rounded-xl text-xs font-extrabold gold-btn text-[#070913]" : "py-2 rounded-xl text-xs font-extrabold bg-white/5 text-slate-300"}>تقديم طلب وكالة شحن</button></div>{agentSubTab === "list" ? (<div className="rounded-2xl bg-[#070913]/85 border border-[#D4AF37]/25 p-3 flex items-center justify-between text-xs"><span className="font-extrabold text-[#FCE9A6]">الوكيل الرسمي المعتمد - الإدارة العليا</span><a href="/messages" className="gold-btn rounded-xl px-3 py-1.5 text-[11px] font-extrabold">مراسلة</a></div>) : (<form onSubmit={async (e) => { e.preventDefault(); if (!user) return; const { error: agErr } = await supabase.from("sada_usdt_deposits").insert({ id: "dep_" + Date.now(), user_id: user.id, user_email: user.email || "", user_display_name: user.displayName || "", amount_usdt: 500, coins_credited: 0, tx_hash: "RECHARGE_AGENT | " + agentName.trim() + " | " + agentContact.trim() + " | " + agentTx.trim(), status: "pending", created_at: new Date().toISOString() }); if (!agErr) { setAgentDone(true); setAgentName(""); setAgentContact(""); setAgentTx(""); } }} className="space-y-2 text-xs"><p className="rounded-xl bg-amber-500/10 border border-amber-300/30 p-2.5 text-[11px] text-amber-100">الشروط: إيداع 500$ USDT + الالتزام بالأسعار الرسمية والتسليم خلال 10 دقائق.</p>{agentDone && <p className="text-emerald-300 text-[11px] font-bold">تم إرسال طلب وكالة الشحن (500$) للإدارة بنجاح.</p>}<input required value={agentName} onChange={(e) => setAgentName(e.target.value)} placeholder="Full Name & City" className="w-full rounded-xl bg-[#070913] border border-white/15 px-3 py-2 text-white" /><input required value={agentContact} onChange={(e) => setAgentContact(e.target.value)} placeholder="WhatsApp / Telegram" className="w-full rounded-xl bg-[#070913] border border-white/15 px-3 py-2 text-white" /><input required value={agentTx} onChange={(e) => setAgentTx(e.target.value)} placeholder="500$ USDT TxID" className="w-full rounded-xl bg-[#070913] border border-white/15 px-3 py-2 text-white" /><button type="submit" className="gold-btn w-full py-2.5 rounded-xl text-xs font-extrabold">إرسال طلب الوكالة</button></form>)}</div></div>)}</div>
+    {showAgentsModal && (<div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setShowAgentsModal(false)}><div className="w-full max-w-md rounded-3xl bg-[#101522] border border-[#D4AF37]/40 p-4 space-y-3 text-right" onClick={(e) => e.stopPropagation()}><div className="flex items-center justify-between border-b border-white/10 pb-2"><h3 className="text-sm font-semibold text-[#FCE9A6]">وكلاء الشحن المعتمدون</h3><button type="button" onClick={() => setShowAgentsModal(false)} className="text-xs text-slate-400 px-2 py-1">إغلاق</button></div><div className="grid grid-cols-1 gap-2"><button type="button" onClick={() => setAgentSubTab("list")} className={agentSubTab === "list" ? "py-2 rounded-xl text-xs font-semibold gold-btn text-[#070913]" : "py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300"}>وكلاء الشحن المعتمدون</button><button type="button" onClick={() => setAgentSubTab("apply")} className={agentSubTab === "apply" ? "py-2 rounded-xl text-xs font-semibold gold-btn text-[#070913]" : "py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300"}>تقديم طلب وكالة شحن</button></div>{agentSubTab === "list" ? (<div className="rounded-2xl bg-[#070913]/85 border border-[#D4AF37]/25 p-3 flex items-center justify-between text-xs"><span className="font-semibold text-[#FCE9A6]">الوكيل الرسمي المعتمد - الإدارة العليا</span><a href="/messages" className="gold-btn rounded-xl px-3 py-1.5 text-[11px] font-semibold">مراسلة</a></div>) : (<form onSubmit={async (e) => { e.preventDefault(); if (!user) return; const { error: agErr } = await supabase.from("sada_usdt_deposits").insert({ id: "dep_" + Date.now(), user_id: user.id, user_email: user.email || "", user_display_name: user.displayName || "", amount_usdt: 500, coins_credited: 0, tx_hash: "RECHARGE_AGENT | " + agentName.trim() + " | " + agentContact.trim() + " | " + agentTx.trim(), status: "pending", created_at: new Date().toISOString() }); if (!agErr) { setAgentDone(true); setAgentName(""); setAgentContact(""); setAgentTx(""); } }} className="space-y-2 text-xs"><p className="rounded-xl bg-amber-500/10 border border-amber-300/30 p-2.5 text-[11px] text-amber-100">الشروط: إيداع 500$ USDT + الالتزام بالأسعار الرسمية والتسليم خلال 10 دقائق.</p>{agentDone && <p className="text-emerald-300 text-[11px] font-semibold">تم إرسال طلب وكالة الشحن (500$) للإدارة بنجاح.</p>}<input required value={agentName} onChange={(e) => setAgentName(e.target.value)} placeholder="Full Name & City" className="w-full rounded-xl bg-[#070913] border border-white/15 px-3 py-2 text-white" /><input required value={agentContact} onChange={(e) => setAgentContact(e.target.value)} placeholder="WhatsApp / Telegram" className="w-full rounded-xl bg-[#070913] border border-white/15 px-3 py-2 text-white" /><input required value={agentTx} onChange={(e) => setAgentTx(e.target.value)} placeholder="500$ USDT TxID" className="w-full rounded-xl bg-[#070913] border border-white/15 px-3 py-2 text-white" /><button type="submit" className="gold-btn w-full py-2.5 rounded-xl text-xs font-semibold">إرسال طلب الوكالة</button></form>)}</div></div>)}</div>
   );
 };

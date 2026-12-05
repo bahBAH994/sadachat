@@ -64,7 +64,7 @@ export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry })
             />
           )}
           <div className="absolute inset-x-0 bottom-[12%] flex justify-center px-4">
-            <div className="rounded-full border border-amber-200/60 bg-black/65 px-6 py-3 text-center text-sm font-black text-[#FFF7D6] shadow-[0_0_32px_rgba(251,191,36,0.5)] backdrop-blur-md sm:text-lg">
+            <div className="rounded-full border border-amber-200/60 bg-black/65 px-6 py-3 text-center text-sm font-semibold text-[#FFF7D6] shadow-[0_0_32px_rgba(251,191,36,0.5)] backdrop-blur-md sm:text-lg">
               انضم الملك {entry.displayName} إلى الغرفة
             </div>
           </div>
@@ -118,12 +118,12 @@ export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry })
               />
             </div>
 
-            <h2 className="text-lg sm:text-xl font-black leading-snug text-[#FFFBEB] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+            <h2 className="text-lg sm:text-xl font-semibold leading-snug text-[#FFFBEB] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
               👑 تشرف الغرفة بحضور الإمبراطور{' '}
               <VipUserName name={entry.displayName} vipTier="svip" className="inline-block" />!
             </h2>
 
-            <p className="mt-2 text-xs font-bold text-amber-200/90">
+            <p className="mt-2 text-xs font-semibold text-amber-200/90">
               ✨ دخولية الإمبراطور الألماسية الكاملة — حضور استثنائي في صَدَى ✨
             </p>
           </motion.div>
@@ -169,9 +169,9 @@ export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry })
             <div className="min-w-0 flex-1 relative z-10">
               <div className="flex items-center gap-1.5 mb-0.5">
                 <VipTierBadge vipTier="vip3" compact />
-                <span className="text-[10px] font-bold text-amber-200">✨ شرارات التتويج الملكي</span>
+                <span className="text-[10px] font-semibold text-amber-200">✨ شرارات التتويج الملكي</span>
               </div>
-              <p className="text-xs sm:text-sm font-extrabold text-[#FEF08A] truncate">
+              <p className="text-xs sm:text-sm font-semibold text-[#FEF08A] truncate">
                 👑 أطلّ الملك {entry.displayName} بهالة الذهب والأجنحة!
               </p>
             </div>
@@ -201,9 +201,9 @@ export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry })
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 mb-0.5">
                 <VipTierBadge vipTier="vip2" compact />
-                <span className="text-[10px] font-bold text-sky-200">⭐ بريق السماء الفضي</span>
+                <span className="text-[10px] font-semibold text-sky-200">⭐ بريق السماء الفضي</span>
               </div>
-              <p className="text-xs font-extrabold text-white truncate">
+              <p className="text-xs font-semibold text-white truncate">
                 🥈✨ انضم {entry.displayName} وسط تألق النجوم الفضية!
               </p>
             </div>
@@ -231,7 +231,7 @@ export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry })
               sizeClass="w-8 h-8"
               fallbackTextClass="text-2xl"
             />
-            <p className="text-xs font-extrabold text-[#FCE9A6] truncate">
+            <p className="text-xs font-semibold text-[#FCE9A6] truncate">
               دخولية ملكية: شرّف {entry.displayName} الوكالة!
             </p>
           </motion.div>

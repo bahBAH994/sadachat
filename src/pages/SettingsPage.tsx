@@ -130,15 +130,15 @@ export const SettingsPage: React.FC = () => {
             <ArrowRight className="h-5 w-5" />
           </button>
           <div>
-            <p className="text-xs font-bold text-[#D4AF37]">صَدَى · SADA v1.0</p>
-            <h1 className="text-xl font-black text-[#FCE9A6]">الإعدادات</h1>
+            <p className="text-xs font-semibold text-[#D4AF37]">صَدَى · SADA v1.0</p>
+            <h1 className="text-xl font-semibold text-[#FCE9A6]">الإعدادات</h1>
           </div>
         </header>
 
         {feedback && (
           <p
             role={feedback.type === 'err' ? 'alert' : 'status'}
-            className={`rounded-2xl border px-4 py-3 text-xs font-bold ${
+            className={`rounded-2xl border px-4 py-3 text-xs font-semibold ${
               feedback.type === 'ok'
                 ? 'border-emerald-500/30 bg-emerald-950/30 text-emerald-200'
                 : 'border-rose-500/30 bg-rose-950/30 text-rose-200'
@@ -153,7 +153,7 @@ export const SettingsPage: React.FC = () => {
             key={group.title}
             className="rounded-3xl border border-[#D4AF37]/20 bg-[#171A22] p-4 shadow-xl"
           >
-            <h2 className="mb-2 flex items-center gap-2 text-sm font-extrabold text-[#FCE9A6]">
+            <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#FCE9A6]">
               <span className="text-[#D4AF37]">{group.icon}</span>
               {group.title}
             </h2>
@@ -161,7 +161,7 @@ export const SettingsPage: React.FC = () => {
               {group.items.map((item) => (
                 <div key={item.key} className="flex items-center justify-between gap-4 py-3">
                   <div>
-                    <p className="text-sm font-bold text-white">{item.label}</p>
+                    <p className="text-sm font-semibold text-white">{item.label}</p>
                     <p className="mt-1 text-[11px] leading-5 text-slate-400">{item.description}</p>
                   </div>
                   <button
@@ -192,7 +192,7 @@ export const SettingsPage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('/messages')}
-          className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-[#D4AF37]/25 bg-[#171A22] px-4 text-right text-sm font-extrabold text-[#FCE9A6]"
+          className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-[#D4AF37]/25 bg-[#171A22] px-4 text-right text-sm font-semibold text-[#FCE9A6]"
         >
           <Headphones className="h-5 w-5 text-[#D4AF37]" />
           <span className="flex-1">الدعم الفني والمساعدة</span>

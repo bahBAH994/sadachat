@@ -96,7 +96,7 @@ export const CpRelationshipCard: React.FC<CpRelationshipCardProps> = ({
 
   if (loading) return null;
   if (error && (!link || !partner)) {
-    return <p role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-3 text-xs font-bold text-rose-700">{error}</p>;
+    return <p role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-700">{error}</p>;
   }
   if (!link || !partner) return null;
   const isDark = theme === 'dark';
@@ -112,7 +112,7 @@ export const CpRelationshipCard: React.FC<CpRelationshipCardProps> = ({
       }`}
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 className={`flex items-center gap-2 text-sm font-black ${isDark ? 'text-pink-100' : 'text-pink-800'}`}>
+        <h2 className={`flex items-center gap-2 text-sm font-semibold ${isDark ? 'text-pink-100' : 'text-pink-800'}`}>
           <Heart className="h-4 w-4 fill-current" />
           شريك الحياة / CP
         </h2>
@@ -121,7 +121,7 @@ export const CpRelationshipCard: React.FC<CpRelationshipCardProps> = ({
             type="button"
             disabled={busy}
             onClick={() => void handleDisconnect()}
-            className={`inline-flex min-h-8 items-center gap-1 rounded-xl border px-2.5 text-[11px] font-extrabold disabled:opacity-50 ${
+            className={`inline-flex min-h-8 items-center gap-1 rounded-xl border px-2.5 text-[11px] font-semibold disabled:opacity-50 ${
               isDark
                 ? 'border-rose-300/25 bg-rose-500/10 text-rose-200'
                 : 'border-rose-200 bg-white text-rose-700'
@@ -140,13 +140,13 @@ export const CpRelationshipCard: React.FC<CpRelationshipCardProps> = ({
           size="md"
         />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-extrabold">{partner.displayName}</p>
-          <p className={`mt-0.5 text-xs font-bold ${isDark ? 'text-pink-200/80' : 'text-pink-700'}`}>
+          <p className="truncate text-sm font-semibold">{partner.displayName}</p>
+          <p className={`mt-0.5 text-xs font-semibold ${isDark ? 'text-pink-200/80' : 'text-pink-700'}`}>
             💖 المستوى {level} · {Number(link.cp_points).toLocaleString('en-US')} نقطة
           </p>
         </div>
       </div>
-      {error && <p role="alert" className="mt-2 text-xs font-bold text-rose-500">{error}</p>}
+      {error && <p role="alert" className="mt-2 text-xs font-semibold text-rose-500">{error}</p>}
     </section>
   );
 };

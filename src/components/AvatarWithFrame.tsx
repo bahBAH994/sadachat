@@ -431,7 +431,7 @@ export const VipTierBadge: React.FC<{
 
   return (
     <span
-      className={`inline-flex items-center gap-0.5 rounded-md border px-1.5 py-[1px] text-[9px] font-black tracking-wide leading-tight shrink-0 ${cfg.badgeBgClass} ${cfg.badgeTextClass} ${className}`}
+      className={`inline-flex items-center gap-0.5 rounded-md border px-1.5 py-[1px] text-[9px] font-semibold tracking-wide leading-tight shrink-0 ${cfg.badgeBgClass} ${cfg.badgeTextClass} ${className}`}
     >
       <span>{cfg.badgeGlyph}</span>
       <span>{compact ? cfg.shortLabel : cfg.label}</span>

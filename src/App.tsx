@@ -98,7 +98,7 @@ const NetworkStatusBanner: React.FC = () => {
       className="fixed inset-x-0 top-0 z-[160] flex justify-center px-3 pt-2 pointer-events-none"
       aria-live="polite"
     >
-      <div className="rounded-full border border-amber-200/50 bg-slate-950/90 px-4 py-2 text-xs font-extrabold text-amber-100 shadow-lg shadow-black/30 backdrop-blur-md">
+      <div className="rounded-full border border-amber-200/50 bg-slate-950/90 px-4 py-2 text-xs font-semibold text-amber-100 shadow-lg shadow-black/30 backdrop-blur-md">
         لا يوجد اتصال بالإنترنت
       </div>
     </div>
@@ -130,7 +130,7 @@ class AppErrorBoundary extends Component<
       return (
         <div className="h-full bg-[#F5F6FA] flex flex-col items-center justify-center p-6 text-center space-y-4">
           <div className="light-card rounded-3xl p-6 max-w-md w-full space-y-3">
-            <h2 className="text-base font-extrabold text-slate-900">
+            <h2 className="text-base font-semibold text-slate-900">
               حدث خطأ غير متوقع في العرض
             </h2>
             <p className="text-xs text-slate-600">
@@ -153,7 +153,7 @@ class AppErrorBoundary extends Component<
                 this.setState({ hasError: false, error: null });
                 window.location.href = '/';
               }}
-              className="emerald-btn w-full min-h-[42px] rounded-2xl text-sm font-extrabold cursor-pointer"
+              className="emerald-btn w-full min-h-[42px] rounded-2xl text-sm font-semibold cursor-pointer"
             >
               العودة للرئيسية
             </button>
@@ -162,7 +162,7 @@ class AppErrorBoundary extends Component<
               dir="ltr"
               className="rounded-xl bg-rose-50 border border-rose-300 p-3 text-left text-[11px] text-rose-800 max-h-48 overflow-auto select-text"
             >
-              <p className="font-bold text-rose-900 break-words">
+              <p className="font-semibold text-rose-900 break-words">
                 {this.state.error?.message || 'Unknown error'}
               </p>
               {this.state.error?.stack && (
@@ -228,7 +228,7 @@ const LoginRoute: React.FC = () => {
   if (loading) {
     return (
       <div className="h-full bg-[#0b0e17] flex items-center justify-center">
-        <div className="light-card rounded-2xl px-6 py-4 text-sm font-extrabold text-emerald-700">
+        <div className="light-card rounded-2xl px-6 py-4 text-sm font-semibold text-emerald-700">
           جارٍ التحقق من الجلسة...
         </div>
       </div>
@@ -370,7 +370,7 @@ const AuthenticatedAppShell: React.FC = () => {
   if (loading && !user) {
     return (
       <div className="h-full bg-[#0b0e17] flex items-center justify-center">
-        <div className="light-card rounded-2xl px-6 py-4 text-sm font-extrabold text-emerald-700">
+        <div className="light-card rounded-2xl px-6 py-4 text-sm font-semibold text-emerald-700">
           جارٍ تجهيز الوكالة الصوتية...
         </div>
       </div>
@@ -470,21 +470,21 @@ const AuthenticatedAppShell: React.FC = () => {
             aria-labelledby="exit-app-title"
             className="w-full max-w-sm rounded-3xl border border-amber-200 bg-white p-6 text-center shadow-2xl"
           >
-            <h2 id="exit-app-title" className="text-lg font-extrabold text-slate-900">
+            <h2 id="exit-app-title" className="text-lg font-semibold text-slate-900">
               هل تريد الخروج من التطبيق؟
             </h2>
             <div className="mt-5 grid grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={handleConfirmAppExit}
-                className="min-h-11 rounded-xl bg-rose-600 px-4 text-sm font-extrabold text-white hover:bg-rose-700"
+                className="min-h-11 rounded-xl bg-rose-600 px-4 text-sm font-semibold text-white hover:bg-rose-700"
               >
                 نعم
               </button>
               <button
                 type="button"
                 onClick={() => setShowExitConfirm(false)}
-                className="min-h-11 rounded-xl bg-emerald-700 px-4 text-sm font-extrabold text-white hover:bg-emerald-800"
+                className="min-h-11 rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800"
               >
                 لا
               </button>

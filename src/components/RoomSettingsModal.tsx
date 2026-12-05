@@ -347,7 +347,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
               <Settings className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold gold-gradient-text">
+              <h3 className="text-base font-semibold gold-gradient-text">
                 إعدادات الغرفة الصوتية
               </h3>
               <p className="text-[11px] text-slate-400">
@@ -373,7 +373,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
           <button
             type="button"
             onClick={() => setTab('agency')}
-            className={`min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold transition cursor-pointer ${
+            className={`min-h-[44px] rounded-xl text-[11px] sm:text-xs font-semibold transition cursor-pointer ${
               tab === 'agency'
                 ? 'bg-gradient-to-r from-[#D4AF37] to-[#B58922] text-[#070913]'
                 : 'text-slate-300 hover:text-white'
@@ -384,7 +384,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
           <button
             type="button"
             onClick={() => setTab('members')}
-            className={`min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold transition cursor-pointer ${
+            className={`min-h-[44px] rounded-xl text-[11px] sm:text-xs font-semibold transition cursor-pointer ${
               tab === 'members'
                 ? 'bg-gradient-to-r from-[#D4AF37] to-[#B58922] text-[#070913]'
                 : 'text-slate-300 hover:text-white'
@@ -397,7 +397,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
             <button
               type="button"
               onClick={() => setTab('logs')}
-              className={`min-h-[44px] rounded-xl text-[11px] sm:text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1 ${
+              className={`min-h-[44px] rounded-xl text-[11px] sm:text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1 ${
                 tab === 'logs'
                   ? 'bg-gradient-to-r from-[#D4AF37] to-[#B58922] text-[#070913]'
                   : 'text-amber-200 hover:text-white'
@@ -410,7 +410,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
         </div>
 
         {feedback && (
-          <div className="rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-bold text-emerald-200">
+          <div className="rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-200">
             {feedback}
           </div>
         )}
@@ -419,7 +419,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
           <div className="space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-[#FCE9A6]">عنوان المسابقة</label>
+                <label className="text-[11px] font-semibold text-[#FCE9A6]">عنوان المسابقة</label>
                 <input
                   value={agencyContestTitle}
                   onChange={(e) => setAgencyContestTitle(e.target.value)}
@@ -427,7 +427,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-[#FCE9A6]">جائزة المسابقة</label>
+                <label className="text-[11px] font-semibold text-[#FCE9A6]">جائزة المسابقة</label>
                 <input
                   value={agencyContestPrize}
                   onChange={(e) => setAgencyContestPrize(e.target.value)}
@@ -440,7 +440,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
               {agencyQuizQuestions.map((item, qIndex) => (
                 <div key={qIndex} className="rounded-2xl border border-white/10 bg-[#070913]/75 p-3 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-extrabold text-[#FCE9A6]">السؤال {qIndex + 1}</span>
+                    <span className="text-[11px] font-semibold text-[#FCE9A6]">السؤال {qIndex + 1}</span>
                     <span className="text-[10px] font-mono-num text-slate-400">8 ثوانٍ</span>
                   </div>
                   <input
@@ -469,7 +469,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                               : q
                             )
                           )}
-                          className={`w-full bg-transparent text-[11px] text-white ${item.correctIndex === oIndex ? 'text-emerald-300 font-bold' : ''}`}
+                          className={`w-full bg-transparent text-[11px] text-white ${item.correctIndex === oIndex ? 'text-emerald-300 font-semibold' : ''}`}
                         />
                       </button>
                     ))}
@@ -501,7 +501,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                   setSaving(false);
                 }
               }}
-              className="gold-btn w-full min-h-[48px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="gold-btn w-full min-h-[48px] rounded-2xl text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <Trophy className="w-5 h-5" />
               GO — إطلاق المسابقة الآن
@@ -513,7 +513,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
               <div className="flex items-center gap-2">
                 <ClipboardList className="w-4 h-4 text-[#FCE9A6]" />
                 <div>
-                  <h4 className="text-xs font-extrabold text-[#FCE9A6]">
+                  <h4 className="text-xs font-semibold text-[#FCE9A6]">
                     سجل حركة المشرفين (خاص بالوكيل)
                   </h4>
                   <p className="text-[10px] text-slate-400">
@@ -521,7 +521,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                   </p>
                 </div>
               </div>
-              <span className="rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-2 py-0.5 text-[10px] font-mono-num font-bold text-[#FCE9A6]">
+              <span className="rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-2 py-0.5 text-[10px] font-mono-num font-semibold text-[#FCE9A6]">
                 {(extras.modLogs || []).length}
               </span>
             </div>
@@ -555,10 +555,10 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="text-xs font-extrabold text-white truncate">
+                          <span className="text-xs font-semibold text-white truncate">
                             {log.actorName}
                           </span>
-                          <span className="rounded-md bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-1.5 py-0.5 text-[9px] font-bold text-[#FCE9A6] shrink-0">
+                          <span className="rounded-md bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-1.5 py-0.5 text-[9px] font-semibold text-[#FCE9A6] shrink-0">
                             {log.actorRole}
                           </span>
                         </div>
@@ -567,9 +567,9 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-[11px] font-bold text-slate-200">{log.details}</p>
+                        <p className="text-[11px] font-semibold text-slate-200">{log.details}</p>
                         <span
-                          className={`rounded-full border px-2 py-0.5 text-[9px] font-extrabold shrink-0 ${badgeStyle}`}
+                          className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold shrink-0 ${badgeStyle}`}
                         >
                           {log.actionType === 'kick_room'
                             ? 'طرد'
@@ -612,7 +612,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-extrabold text-white">
+                    <p className="text-xs font-semibold text-white">
                       كتم صوت مؤثرات الهدايا والألعاب
                     </p>
                     <p className="text-[10px] text-slate-400">
@@ -625,7 +625,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                 <button
                   type="button"
                   onClick={() => onToggleEffectsMuted(!effectsMuted)}
-                  className={`min-h-[44px] px-3.5 rounded-xl text-xs font-extrabold shrink-0 transition cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 rounded-xl text-xs font-semibold shrink-0 transition cursor-pointer ${
                     effectsMuted
                       ? 'bg-rose-600 text-white shadow-[0_0_14px_rgba(225,29,72,0.4)]'
                       : 'bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 hover:bg-emerald-500/35'
@@ -638,7 +638,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
 
             {/* Active Mic Grid Size Selector */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-[#F3D37A] flex items-center gap-1.5">
+              <label className="text-xs font-semibold text-[#F3D37A] flex items-center gap-1.5">
                 <Mic className="w-3.5 h-3.5" />
                 <span>عدد المايكات النشطة (بحد أقصى 24)</span>
               </label>
@@ -649,7 +649,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                     type="button"
                     disabled={saving}
                     onClick={() => handleQuickSeatChange(cnt)}
-                    className={`min-h-[44px] rounded-xl text-xs font-mono-num font-extrabold border transition cursor-pointer ${
+                    className={`min-h-[44px] rounded-xl text-xs font-mono-num font-semibold border transition cursor-pointer ${
                       seatCount === cnt
                         ? 'bg-[#D4AF37] text-[#070913] border-[#FCE9A6]'
                         : 'bg-[#070913]/80 text-slate-300 border-[#D4AF37]/25 hover:border-[#D4AF37]/60'
@@ -673,7 +673,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                   <Mic className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-extrabold text-white">
+                  <p className="text-xs font-semibold text-white">
                     تفعيل إذن الصعود على المايك
                   </p>
                   <p className="text-[10px] text-slate-400">
@@ -688,7 +688,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                 disabled={saving}
                 aria-pressed={requireMicPermission}
                 onClick={() => void handleMicPermissionChange()}
-                className={`min-h-[42px] px-3.5 rounded-xl text-xs font-extrabold shrink-0 transition cursor-pointer disabled:opacity-50 ${
+                className={`min-h-[42px] px-3.5 rounded-xl text-xs font-semibold shrink-0 transition cursor-pointer disabled:opacity-50 ${
                   requireMicPermission
                     ? 'bg-amber-500 text-[#070913]'
                     : 'bg-emerald-500/25 border border-emerald-400/50 text-emerald-200'
@@ -706,7 +706,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                       <Lock className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-extrabold text-white">
+                      <p className="text-xs font-semibold text-white">
                         قفل {placeName} برمز سري
                       </p>
                       <p className="text-[10px] text-slate-400">
@@ -714,7 +714,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold text-amber-200">
+                  <span className="text-[10px] font-semibold text-amber-200">
                     {agencyLockEnabled ? 'مقفلة' : 'مفتوحة'}
                   </span>
                 </div>
@@ -738,7 +738,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                     type="button"
                     disabled={saving}
                     onClick={() => void handleAgencyLockPasswordSave()}
-                    className="flex-1 min-h-[42px] rounded-xl bg-amber-500 px-3 text-xs font-extrabold text-[#070913] cursor-pointer disabled:opacity-50"
+                    className="flex-1 min-h-[42px] rounded-xl bg-amber-500 px-3 text-xs font-semibold text-[#070913] cursor-pointer disabled:opacity-50"
                   >
                     {agencyLockEnabled ? 'حفظ الرمز' : 'تفعيل القفل'}
                   </button>
@@ -747,7 +747,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                       type="button"
                       disabled={saving}
                       onClick={() => void handleAgencyLockChange(false)}
-                      className="min-h-[42px] rounded-xl border border-white/20 bg-white/10 px-3 text-xs font-extrabold text-white cursor-pointer disabled:opacity-50"
+                      className="min-h-[42px] rounded-xl border border-white/20 bg-white/10 px-3 text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
                     >
                       إيقاف القفل
                     </button>
@@ -758,7 +758,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
 
             {/* Agency Title */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-300">اسم الوكالة</label>
+              <label className="text-xs font-semibold text-slate-300">اسم الوكالة</label>
               <input
                 type="text"
                 value={titleInput}
@@ -769,7 +769,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
 
             {/* Welcome Announcement */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#F3D37A] flex items-center gap-1.5">
+              <label className="text-xs font-semibold text-[#F3D37A] flex items-center gap-1.5">
                 <Megaphone className="w-3.5 h-3.5" />
                 <span>إعلان الوكالة الترحيبي (يظهر أعلى الدردشة)</span>
               </label>
@@ -785,11 +785,11 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
             {/* Change Agency Avatar */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[#F3D37A] flex items-center gap-1.5">
+                <label className="text-xs font-semibold text-[#F3D37A] flex items-center gap-1.5">
                   <ImagePlus className="w-3.5 h-3.5" />
                   <span>تغيير صورة شعار/غلاف الوكالة</span>
                 </label>
-                <label className="inline-flex items-center gap-1.5 rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/50 px-2.5 py-1 text-[11px] font-bold text-[#FCE9A6] cursor-pointer hover:bg-[#D4AF37]/30">
+                <label className="inline-flex items-center gap-1.5 rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/50 px-2.5 py-1 text-[11px] font-semibold text-[#FCE9A6] cursor-pointer hover:bg-[#D4AF37]/30">
                   <Upload className="w-3 h-3" />
                   <span>رفع من الهاتف</span>
                   <input
@@ -829,11 +829,11 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
             {/* Change Room Background */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[#F3D37A] flex items-center gap-1.5">
+                <label className="text-xs font-semibold text-[#F3D37A] flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>خلفية الغرفة الداخلية</span>
                 </label>
-                <label className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-1 text-[11px] font-bold text-emerald-200 cursor-pointer hover:bg-emerald-500/30">
+                <label className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-1 text-[11px] font-semibold text-emerald-200 cursor-pointer hover:bg-emerald-500/30">
                   <Upload className="w-3 h-3" />
                   <span>خلفية من الهاتف</span>
                   <input
@@ -875,7 +875,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                       } ${bg.previewClass}`}
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <p className="text-xs font-extrabold text-[#FCE9A6] truncate">{bg.name}</p>
+                        <p className="text-xs font-semibold text-[#FCE9A6] truncate">{bg.name}</p>
                         {locked && <Lock className="w-3 h-3 text-amber-300 shrink-0" />}
                       </div>
                       <p className="text-[10px] text-slate-300 truncate">
@@ -891,7 +891,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                 <button
                   type="button"
                   onClick={onOpenStore}
-                  className="min-h-[44px] w-full rounded-xl border border-amber-300/35 bg-amber-500/10 px-3 text-xs font-extrabold text-[#FCE9A6] cursor-pointer active:scale-95"
+                  className="min-h-[44px] w-full rounded-xl border border-amber-300/35 bg-amber-500/10 px-3 text-xs font-semibold text-[#FCE9A6] cursor-pointer active:scale-95"
                 >
                   <Store className="ml-1 inline h-4 w-4" />
                   شراء خلفيات الغرفة من المتجر
@@ -902,7 +902,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
             <button
               type="submit"
               disabled={saving}
-              className="w-full gold-btn min-h-[44px] rounded-2xl text-sm font-extrabold cursor-pointer disabled:opacity-50"
+              className="w-full gold-btn min-h-[44px] rounded-2xl text-sm font-semibold cursor-pointer disabled:opacity-50"
             >
               {saving ? 'جارٍ الحفظ...' : 'حفظ وتطبيق الإعدادات للجميع'}
             </button>
@@ -914,7 +914,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
               <button
                 type="button"
                 onClick={() => onAdminAction({ type: 'mute_all' })}
-                className="min-h-[44px] rounded-2xl bg-amber-500/20 border border-amber-400/50 text-[#FCE9A6] text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer hover:bg-amber-500/30"
+                className="min-h-[44px] rounded-2xl bg-amber-500/20 border border-amber-400/50 text-[#FCE9A6] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer hover:bg-amber-500/30"
               >
                 <MicOff className="w-4 h-4" />
                 <span>كتم المايك للجميع</span>
@@ -922,7 +922,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
               <button
                 type="button"
                 onClick={() => onAdminAction({ type: 'clear_all' })}
-                className="min-h-[44px] rounded-2xl bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer hover:bg-rose-500/30"
+                className="min-h-[44px] rounded-2xl bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer hover:bg-rose-500/30"
               >
                 <UserMinus className="w-4 h-4" />
                 <span>إنزال الجميع من المايكات</span>
@@ -931,7 +931,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
 
             {/* Members & Speakers Management */}
             <div className="space-y-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#F3D37A]">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#F3D37A]">
                 <Users className="w-3.5 h-3.5" />
                 <span>الأعضاء المتواجدون داخل {placeName}</span>
               </div>
@@ -966,7 +966,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                               <VipUserName
                                 name={m.displayName}
                                 vipTier={m.vipLevel}
-                                className="text-xs font-bold text-white truncate"
+                                className="text-xs font-semibold text-white truncate"
                               />
                               <VipTierBadge vipTier={m.vipLevel} compact />
                             </div>
@@ -997,7 +997,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                                       isMuted: !isMuted,
                                     })
                                   }
-                                  className="px-2 py-1 rounded-lg bg-white/10 hover:bg-amber-500/30 text-[10px] font-bold text-[#FCE9A6] cursor-pointer"
+                                  className="px-2 py-1 rounded-lg bg-white/10 hover:bg-amber-500/30 text-[10px] font-semibold text-[#FCE9A6] cursor-pointer"
                                   title={isMuted ? 'فك الكتم' : 'كتم'}
                                 >
                                   {isMuted ? 'فك كتم' : 'كتم'}
@@ -1011,7 +1011,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                                         targetUserId: m.userId,
                                       })
                                     }
-                                    className="px-2 py-1 rounded-lg bg-white/10 hover:bg-rose-500/30 text-[10px] font-bold text-slate-200 cursor-pointer"
+                                    className="px-2 py-1 rounded-lg bg-white/10 hover:bg-rose-500/30 text-[10px] font-semibold text-slate-200 cursor-pointer"
                                   >
                                     إنزال
                                   </button>
@@ -1028,7 +1028,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                                     targetName: m.displayName,
                                   })
                                 }
-                                className={`px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer flex items-center gap-0.5 ${
+                                className={`px-2 py-1 rounded-lg text-[10px] font-semibold cursor-pointer flex items-center gap-0.5 ${
                                   isDeputy
                                     ? 'bg-[#D4AF37] text-[#070913]'
                                     : 'bg-white/10 text-amber-200'
@@ -1047,7 +1047,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                                   targetName: m.displayName,
                                 })
                               }
-                              className={`px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer flex items-center gap-0.5 ${
+                              className={`px-2 py-1 rounded-lg text-[10px] font-semibold cursor-pointer flex items-center gap-0.5 ${
                                 isMod
                                   ? 'bg-emerald-500 text-white'
                                   : 'bg-white/10 text-emerald-200'
@@ -1065,7 +1065,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                                   targetName: m.displayName,
                                 })
                               }
-                              className="px-2 py-1 rounded-lg bg-rose-600/30 hover:bg-rose-600/50 text-[10px] font-bold text-rose-200 cursor-pointer flex items-center gap-0.5"
+                              className="px-2 py-1 rounded-lg bg-rose-600/30 hover:bg-rose-600/50 text-[10px] font-semibold text-rose-200 cursor-pointer flex items-center gap-0.5"
                             >
                               <UserMinus className="w-3 h-3" />
                               <span>طرد 3 أيام</span>
@@ -1080,7 +1080,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                                     targetName: m.displayName,
                                   })
                                 }
-                                className="px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 text-[10px] font-bold text-rose-200 cursor-pointer flex items-center gap-0.5"
+                                className="px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 text-[10px] font-semibold text-rose-200 cursor-pointer flex items-center gap-0.5"
                               >
                                 <Ban className="w-3 h-3" />
                                 <span>حظر دائم</span>
@@ -1097,7 +1097,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
 
             {isAgencyOwner && extras.kickedUserIds.length > 0 && (
               <div className="pt-2 border-t border-white/10 space-y-1.5">
-                <p className="text-[11px] font-bold text-rose-300">
+                <p className="text-[11px] font-semibold text-rose-300">
                   المطرودون ({extras.kickedUserIds.length})
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -1108,7 +1108,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                       onClick={() =>
                         onAdminAction({ type: 'unban_room', targetUserId: uid })
                       }
-                      className="rounded-xl bg-rose-950/60 border border-rose-500/40 px-2.5 py-1 text-[10px] font-bold text-rose-200 hover:bg-emerald-900/50 hover:text-emerald-200 cursor-pointer"
+                      className="rounded-xl bg-rose-950/60 border border-rose-500/40 px-2.5 py-1 text-[10px] font-semibold text-rose-200 hover:bg-emerald-900/50 hover:text-emerald-200 cursor-pointer"
                     >
                       فك الطرد: {extras.kickedUserNames?.[uid] || uid.slice(-5)} ↺
                     </button>

@@ -580,7 +580,7 @@ export const ProfilePage: React.FC = () => {
                 setIsHost(Boolean(user.isHost));
                 setShowEditModal(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white/5 hover:bg-white/10 px-3 py-1.5 font-bold text-[#FCE9A6] border border-amber-300/20 cursor-pointer transition"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/5 hover:bg-white/10 px-3 py-1.5 font-semibold text-[#FCE9A6] border border-amber-300/20 cursor-pointer transition"
             >
               <SettingsIcon className="w-3.5 h-3.5" />
               <span>تعديل الحساب</span>
@@ -591,7 +591,7 @@ export const ProfilePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('/admin')}
-                  className="inline-flex items-center gap-1 rounded-full bg-amber-400/10 border border-amber-300/25 px-3 py-1 text-[11px] font-bold text-[#FCE9A6] cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full bg-amber-400/10 border border-amber-300/25 px-3 py-1 text-[11px] font-semibold text-[#FCE9A6] cursor-pointer"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>الإدارة العليا</span>
@@ -633,7 +633,7 @@ export const ProfilePage: React.FC = () => {
 
               <div className="min-w-0 space-y-1.5">
                 <div className="flex items-center flex-wrap gap-1.5">
-                  <h1 className="text-xl sm:text-2xl font-extrabold text-white truncate">
+                  <h1 className="text-xl sm:text-2xl font-semibold text-white truncate">
                     <VipUserName name={user.displayName} vipTier={vipInfo.key} />
                   </h1>
                   <GenderBadge gender={user.gender} />
@@ -649,7 +649,7 @@ export const ProfilePage: React.FC = () => {
                             .getElementById('female-voice-verification-card')
                             ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         }}
-                        className="inline-flex items-center gap-1 rounded-full bg-amber-400/10 hover:bg-amber-400/15 border border-amber-300/25 px-2.5 py-0.5 text-[11px] font-extrabold text-[#FCE9A6] cursor-pointer transition"
+                        className="inline-flex items-center gap-1 rounded-full bg-amber-400/10 hover:bg-amber-400/15 border border-amber-300/25 px-2.5 py-0.5 text-[11px] font-semibold text-[#FCE9A6] cursor-pointer transition"
                       >
                         <MicIcon className="w-3 h-3 text-pink-200" />
                         <span>توثيق الحساب</span>
@@ -675,7 +675,7 @@ export const ProfilePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigate('/my-level')}
-                    className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#6B4E11] via-[#D4AF37] to-[#FCE9A6] border border-amber-100/70 px-2.5 py-0.5 text-[11px] font-extrabold text-[#17120A] font-mono-num shadow-[0_0_14px_rgba(212,175,55,0.2)] cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#6B4E11] via-[#D4AF37] to-[#FCE9A6] border border-amber-100/70 px-2.5 py-0.5 text-[11px] font-semibold text-[#17120A] font-mono-num shadow-[0_0_14px_rgba(212,175,55,0.2)] cursor-pointer"
                   >
                     <CrownIcon className="w-3 h-3 text-[#D4AF37]" />
                     <span>Lv.{giftLevels.sendLevel}</span>
@@ -684,7 +684,7 @@ export const ProfilePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigate('/my-level')}
-                    className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-slate-700 to-slate-500 border border-slate-300/50 px-2.5 py-0.5 text-[11px] font-extrabold text-white font-mono-num cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-slate-700 to-slate-500 border border-slate-300/50 px-2.5 py-0.5 text-[11px] font-semibold text-white font-mono-num cursor-pointer"
                   >
                     <GiftIcon className="w-3 h-3 text-[#D4AF37]" />
                     <span>Lv.{giftLevels.receiveLevel}</span>
@@ -699,7 +699,7 @@ export const ProfilePage: React.FC = () => {
           {/* Pending Avatar Explicit Save / Cancel Bar */}
           {pendingAvatarUrl && (
             <div className="rounded-2xl bg-amber-400/10 border border-amber-300/25 p-3 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold text-[#FCE9A6]">
+              <span className="text-xs font-semibold text-[#FCE9A6]">
                 معاينة الصورة الجديدة جاهزة — اضغط "حفظ التعديلات" لاعتمادها على حسابك والمايكات:
               </span>
               <div className="flex items-center gap-2">
@@ -707,7 +707,7 @@ export const ProfilePage: React.FC = () => {
                   type="button"
                   disabled={savingPendingAvatar}
                   onClick={handleConfirmPendingAvatar}
-                  className="gold-btn rounded-xl px-4 py-1.5 text-xs font-extrabold cursor-pointer flex items-center gap-1.5"
+                  className="gold-btn rounded-xl px-4 py-1.5 text-xs font-semibold cursor-pointer flex items-center gap-1.5"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{savingPendingAvatar ? 'جارٍ الحفظ...' : 'حفظ التعديلات'}</span>
@@ -715,7 +715,7 @@ export const ProfilePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleCancelPendingAvatar}
-                  className="rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 px-3 py-1.5 text-xs font-bold text-slate-200 cursor-pointer"
+                  className="rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 px-3 py-1.5 text-xs font-semibold text-slate-200 cursor-pointer"
                 >
                   إلغاء
                 </button>
@@ -731,7 +731,7 @@ export const ProfilePage: React.FC = () => {
                 onClick={() => handleOpenSocialModal('friends')}
                 className="space-y-0.5 rounded-xl py-1 hover:bg-white/5 transition cursor-pointer"
               >
-                <span className="block text-base sm:text-lg font-extrabold font-mono-num">
+                <span className="block text-base sm:text-lg font-semibold font-mono-num">
                   {socialCounts.friends}
                 </span>
                 <span className="block text-[11px] text-slate-400">الأصدقاء</span>
@@ -741,7 +741,7 @@ export const ProfilePage: React.FC = () => {
                 onClick={() => handleOpenSocialModal('followers')}
                 className="space-y-0.5 rounded-xl py-1 hover:bg-white/5 transition cursor-pointer"
               >
-                <span className="block text-base sm:text-lg font-extrabold font-mono-num">
+                <span className="block text-base sm:text-lg font-semibold font-mono-num">
                   {socialCounts.followers}
                 </span>
                 <span className="block text-[11px] text-slate-400">المتابِعون</span>
@@ -751,7 +751,7 @@ export const ProfilePage: React.FC = () => {
                 onClick={() => handleOpenSocialModal('following')}
                 className="space-y-0.5 rounded-xl py-1 hover:bg-white/5 transition cursor-pointer"
               >
-                <span className="block text-base sm:text-lg font-extrabold font-mono-num">
+                <span className="block text-base sm:text-lg font-semibold font-mono-num">
                   {socialCounts.following}
                 </span>
                 <span className="block text-[11px] text-slate-400">أتابع</span>
@@ -761,7 +761,7 @@ export const ProfilePage: React.FC = () => {
                 onClick={() => handleOpenSocialModal('visitors')}
                 className="space-y-0.5 rounded-xl py-1 hover:bg-white/5 transition cursor-pointer"
               >
-                <span className="block text-base sm:text-lg font-extrabold font-mono-num">
+                <span className="block text-base sm:text-lg font-semibold font-mono-num">
                   {socialCounts.visitors}
                 </span>
                 <span className="block text-[11px] text-slate-400">زائر</span>
@@ -776,32 +776,32 @@ export const ProfilePage: React.FC = () => {
         <section className="rounded-2xl bg-[#141927] border border-white/10 px-2 py-2 grid grid-cols-4 gap-2 text-center">
           <button type="button" onClick={() => navigate('/my-level')} className="flex flex-col items-center gap-1 cursor-pointer">
             <div className="w-10 h-10 rounded-2xl bg-amber-400/10 border border-amber-300/25 flex items-center justify-center text-[#FCE9A6]"><CrownIcon className="w-5 h-5" /></div>
-            <span className="text-[11px] font-extrabold text-slate-200">مستواي</span>
+            <span className="text-[11px] font-semibold text-slate-200">مستواي</span>
           </button>
           <button type="button" onClick={() => navigate('/store')} className="flex flex-col items-center gap-1 cursor-pointer">
             <div className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#FCE9A6]"><PartyIcon className="w-5 h-5" /></div>
-            <span className="text-[11px] font-extrabold text-slate-200">المتجر</span>
+            <span className="text-[11px] font-semibold text-slate-200">المتجر</span>
           </button>
           <button type="button" onClick={() => navigate('/bag')} className="flex flex-col items-center gap-1 cursor-pointer">
             <div className="w-10 h-10 rounded-2xl bg-amber-400/10 border border-amber-300/25 flex items-center justify-center text-[#FCE9A6]"><svg viewBox="0 0 24 24" className="w-5 h-5" fill="none"><defs><linearGradient id="bagGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#FEF08A"/><stop offset="50%" stopColor="#F59E0B"/><stop offset="100%" stopColor="#B45309"/></linearGradient></defs><path d="M8 7V6a4 4 0 0 1 8 0v1" stroke="#FEF08A" strokeWidth="2" strokeLinecap="round"/><rect x="3" y="7" width="18" height="14" rx="4" fill="url(#bagGold)"/><path d="M3 12h18" stroke="#78350F" strokeWidth="1.5" strokeOpacity="0.45"/><rect x="10" y="10.5" width="4" height="3" rx="1" fill="#FFFBEB"/></svg></div>
-            <span className="text-[11px] font-extrabold text-slate-200">الحقيبة</span>
+            <span className="text-[11px] font-semibold text-slate-200">الحقيبة</span>
           </button>
           <button type="button" onClick={() => setShowGiftHistoryModal(true)} className="flex flex-col items-center gap-1 cursor-pointer">
             <div className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-200"><GiftIcon className="w-5 h-5 text-[#FCE9A6]" /></div>
-            <span className="text-[11px] font-extrabold text-slate-200">سجل الهدايا</span>
+            <span className="text-[11px] font-semibold text-slate-200">سجل الهدايا</span>
           </button>
         </section>
         <section className="relative grid grid-cols-2 rounded-3xl border border-amber-300/20 bg-gradient-to-br from-[#171522] to-[#101522] p-3 shadow-lg">
           <div className="flex flex-col items-center justify-center gap-1 border-e border-amber-300/20 text-center">
-            <span className="text-[11px] font-bold text-slate-400">رصيد الكوينز</span>
-            <span className="flex items-center justify-center gap-2 text-xl font-black font-mono-num text-[#FCE9A6]">
+            <span className="text-[11px] font-semibold text-slate-400">رصيد الكوينز</span>
+            <span className="flex items-center justify-center gap-2 text-xl font-semibold font-mono-num text-[#FCE9A6]">
               <CoinIcon className="h-5 w-5 text-[#D4AF37]" />
               {user.coins.toLocaleString('en-US')}
             </span>
           </div>
           <div className="flex flex-col items-center justify-center gap-1 text-center">
-            <span className="text-[11px] font-bold text-slate-400">رصيد الألماس</span>
-            <span className="flex items-center justify-center gap-2 text-xl font-black font-mono-num text-white">
+            <span className="text-[11px] font-semibold text-slate-400">رصيد الألماس</span>
+            <span className="flex items-center justify-center gap-2 text-xl font-semibold font-mono-num text-white">
               <DiamondIcon className="h-5 w-5 text-[#D4AF37]" />
               {user.diamonds.toLocaleString('en-US')}
             </span>
@@ -809,7 +809,7 @@ export const ProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/wallet')}
-            className="gold-btn absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-lg font-black"
+            className="gold-btn absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-lg font-semibold"
             aria-label="الشحن VIP"
             title="الشحن VIP"
           >
@@ -823,16 +823,16 @@ export const ProfilePage: React.FC = () => {
         className="mx-auto w-full max-w-3xl shrink-0 border-y border-amber-300/20 bg-gradient-to-r from-[#171522] via-[#201A0D] to-[#101522] px-4 py-1.5"
       >
         <div className="mb-2 flex items-center justify-between">
-          <span className="text-xs font-black text-[#FCE9A6]">عضوية VIP الملكية</span>
+          <span className="text-xs font-semibold text-[#FCE9A6]">عضوية VIP الملكية</span>
           <CrownIcon className="h-4 w-4 text-[#D4AF37]" />
         </div>
-        <div className="flex items-center gap-2 overflow-x-auto pb-0.5 text-centerererererer">{[["VIP 1","100,000"],["VIP 2","200,000"],["VIP 3","300,000"],["SVIP","500,000"],["SVIP 1","600,000"],["SVIP 2","800,000"],["SVIP 3","1,000,000"]].map(([l,a])=>(<div key={l} className="shrink-0 min-w-[78px] rounded-xl border border-[#D4AF37]/25 bg-black/25 px-2.5 py-1"><span className="block text-[10px] font-black text-[#FCE9A6]">{l}</span><span className="block text-[9px] font-mono-num text-slate-300">{a}</span></div>))}</div></section>
+        <div className="flex items-center gap-2 overflow-x-auto pb-0.5 text-centerererererer">{[["VIP 1","100,000"],["VIP 2","200,000"],["VIP 3","300,000"],["SVIP","500,000"],["SVIP 1","600,000"],["SVIP 2","800,000"],["SVIP 3","1,000,000"]].map(([l,a])=>(<div key={l} className="shrink-0 min-w-[78px] rounded-xl border border-[#D4AF37]/25 bg-black/25 px-2.5 py-1"><span className="block text-[10px] font-semibold text-[#FCE9A6]">{l}</span><span className="block text-[9px] font-mono-num text-slate-300">{a}</span></div>))}</div></section>
 
       <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y">
       <div className="max-w-3xl mx-auto px-4 pt-2 pb-4 space-y-2.5">
         {feedback && (
           <div
-            className={`rounded-2xl px-4 py-1.5 text-xs font-bold border ${
+            className={`rounded-2xl px-4 py-1.5 text-xs font-semibold border ${
               feedback.type === 'ok'
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                 : 'bg-rose-50 border-rose-200 text-rose-700'
@@ -851,14 +851,14 @@ export const ProfilePage: React.FC = () => {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-sm font-extrabold text-[#FCE9A6]">
+                  <h2 className="text-sm font-semibold text-[#FCE9A6]">
                     مستوى الـ VIP التلقائي
                   </h2>
                   <VipTierBadge vipTier={vipInfo.key} />
                 </div>
                 <p className="text-[11px] text-slate-300 mt-0.5">
                   {vipInfo.arabicTitle} · رصيد التأهل:{' '}
-                  <span className="font-mono-num font-extrabold text-white">
+                  <span className="font-mono-num font-semibold text-white">
                     {vipInfo.score.toLocaleString('en-US')}
                   </span>{' '}
                   عملة
@@ -868,23 +868,23 @@ export const ProfilePage: React.FC = () => {
           </div>
 
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-[11px] font-bold">
+            <div className="flex items-center justify-between text-[11px] font-semibold">
               <span className="text-slate-300">
                 {vipInfo.nextTier ? (
                   <>
                     المتبقي للوصول إلى{' '}
-                    <span className="text-[#FCE9A6] font-extrabold">{vipInfo.nextTier.label}</span>:{' '}
-                    <span className="font-mono-num text-[#FCE9A6] font-extrabold">
+                    <span className="text-[#FCE9A6] font-semibold">{vipInfo.nextTier.label}</span>:{' '}
+                    <span className="font-mono-num text-[#FCE9A6] font-semibold">
                       {vipInfo.coinsToNext.toLocaleString('en-US')} عملة
                     </span>
                   </>
                 ) : (
-                  <span className="text-[#FCE9A6] font-extrabold">
+                  <span className="text-[#FCE9A6] font-semibold">
                     <CrownIcon className="inline h-4 w-4 align-[-3px]" /> لقد وصلت إلى القمة — SVIP الإمبراطوري!
                   </span>
                 )}
               </span>
-              <span className="font-mono-num text-[#FCE9A6] font-black">
+              <span className="font-mono-num text-[#FCE9A6] font-semibold">
                 {vipInfo.progressPct}%
               </span>
             </div>
@@ -913,7 +913,7 @@ export const ProfilePage: React.FC = () => {
             onClick={() => navigate('/agency?tab=my-agency')}
             className="h-[88px] rounded-2xl bg-amber-400/10 hover:bg-amber-400/15 border border-amber-300/20 p-4 flex items-center justify-between cursor-pointer transition"
           >
-            <span className="text-sm font-extrabold text-[#FCE9A6]">
+            <span className="text-sm font-semibold text-[#FCE9A6]">
               {canViewMyAgency ? 'وكالتي' : 'إنشاء وكالة رسمية'}
             </span>
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-900 to-amber-500 flex items-center justify-center text-[#FCE9A6]">
@@ -926,7 +926,7 @@ export const ProfilePage: React.FC = () => {
             onClick={() => navigate('/agency?tab=host-center')}
             className="h-[88px] rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 p-4 flex items-center justify-between cursor-pointer transition"
           >
-            <span className="text-sm font-extrabold text-slate-100">مركز المضيف</span>
+            <span className="text-sm font-semibold text-slate-100">مركز المضيف</span>
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#32280F] to-[#9A6D18] flex items-center justify-center text-[#FCE9A6]">
               <MicIcon className="w-5 h-5" />
             </div>
@@ -938,8 +938,8 @@ export const ProfilePage: React.FC = () => {
             className="h-[88px] rounded-2xl bg-amber-400/10 hover:bg-amber-400/15 border border-amber-300/20 p-4 flex items-center justify-between cursor-pointer transition"
           >
             <div className="text-right">
-              <span className="block text-sm font-extrabold text-[#FCE9A6]">مهام المضيف</span>
-              <span className="block whitespace-nowrap text-xs font-bold text-amber-200 font-mono-num">
+              <span className="block text-sm font-semibold text-[#FCE9A6]">مهام المضيف</span>
+              <span className="block whitespace-nowrap text-xs font-semibold text-amber-200 font-mono-num">
                 السلسلة: {taskProgress.streakDays}/15 يوم
               </span>
             </div>
@@ -955,7 +955,7 @@ export const ProfilePage: React.FC = () => {
               !canViewMyAgency ? 'col-span-2' : ''
             } h-[88px] rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 p-4 flex items-center justify-between cursor-pointer transition`}
           >
-            <span className="text-sm font-extrabold text-slate-100">دعوة الأصدقاء</span>
+            <span className="text-sm font-semibold text-slate-100">دعوة الأصدقاء</span>
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#32280F] to-[#9A6D18] flex items-center justify-center text-[#FCE9A6]">
               <GiftIcon className="w-5 h-5" />
             </div>
@@ -963,7 +963,7 @@ export const ProfilePage: React.FC = () => {
 
         </section>
 
-        {showGiftHistoryModal && (<div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setShowGiftHistoryModal(false)}><div className="w-full max-w-md rounded-3xl bg-[#101522] border border-[#D4AF37]/40 p-4 space-y-3 text-right" onClick={(e) => e.stopPropagation()}><div className="flex items-center justify-between border-b border-white/10 pb-2"><h3 className="text-sm font-extrabold text-[#FCE9A6]">سجل الهدايا المستلمة</h3><button type="button" onClick={() => setShowGiftHistoryModal(false)} className="text-xs text-slate-400 px-2 py-1">إغلاق</button></div><div className="rounded-2xl bg-[#070913]/85 border border-sky-400/25 p-3 flex items-center justify-between text-xs"><span className="text-slate-300">إجمالي رصيد الألماس المكتسب من الهدايا:</span><span className="font-extrabold text-sky-300 font-mono-num">{(user?.diamonds || 0).toLocaleString("en-US")}</span></div><p className="text-[11px] text-slate-400 text-center py-2">تظهر هنا جميع الهدايا التي يرسلها لك الداعمون داخل الغرف والوكالات والمحادثات الخاصة.</p></div></div>)}{/* Bottom Utility Row */}
+        {showGiftHistoryModal && (<div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setShowGiftHistoryModal(false)}><div className="w-full max-w-md rounded-3xl bg-[#101522] border border-[#D4AF37]/40 p-4 space-y-3 text-right" onClick={(e) => e.stopPropagation()}><div className="flex items-center justify-between border-b border-white/10 pb-2"><h3 className="text-sm font-semibold text-[#FCE9A6]">سجل الهدايا المستلمة</h3><button type="button" onClick={() => setShowGiftHistoryModal(false)} className="text-xs text-slate-400 px-2 py-1">إغلاق</button></div><div className="rounded-2xl bg-[#070913]/85 border border-sky-400/25 p-3 flex items-center justify-between text-xs"><span className="text-slate-300">إجمالي رصيد الألماس المكتسب من الهدايا:</span><span className="font-semibold text-sky-300 font-mono-num">{(user?.diamonds || 0).toLocaleString("en-US")}</span></div><p className="text-[11px] text-slate-400 text-center py-2">تظهر هنا جميع الهدايا التي يرسلها لك الداعمون داخل الغرف والوكالات والمحادثات الخاصة.</p></div></div>)}{/* Bottom Utility Row */}
         <section className="rounded-3xl bg-gradient-to-br from-[#171522] to-[#101522] border border-amber-300/20 p-4 grid grid-cols-3 divide-x divide-x-reverse divide-amber-300/20 text-center">
           <button
             type="button"
@@ -971,7 +971,7 @@ export const ProfilePage: React.FC = () => {
             className="flex flex-col items-center gap-1.5 text-slate-300 hover:text-[#FCE9A6] cursor-pointer transition"
           >
             <SettingsIcon className="w-5 h-5 text-[#D4AF37]" />
-            <span className="text-xs font-bold">الإعدادات</span>
+            <span className="text-xs font-semibold">الإعدادات</span>
           </button>
 
           <button
@@ -982,7 +982,7 @@ export const ProfilePage: React.FC = () => {
             className="flex flex-col items-center gap-1.5 text-[#FCE9A6] hover:text-white cursor-pointer transition"
           >
             <CrownIcon className="w-5 h-5 text-[#D4AF37]" />
-            <span className="text-xs font-bold">الشحن VIP</span>
+            <span className="text-xs font-semibold">الشحن VIP</span>
           </button>
 
           <button
@@ -991,7 +991,7 @@ export const ProfilePage: React.FC = () => {
             className="flex flex-col items-center gap-1.5 text-rose-400 hover:text-rose-300 cursor-pointer transition"
           >
             <LogOut className="w-5 h-5" />
-            <span className="text-xs font-bold">خروج</span>
+            <span className="text-xs font-semibold">خروج</span>
           </button>
         </section>
 
@@ -1010,21 +1010,21 @@ export const ProfilePage: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-sm rounded-3xl bg-white border border-slate-200 p-6 text-center shadow-2xl text-slate-900"
           >
-            <h2 id="logout-confirm-title" className="text-lg font-extrabold">
+            <h2 id="logout-confirm-title" className="text-lg font-semibold">
               هل تود الخروج من الحساب؟
             </h2>
             <div className="mt-6 grid grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={handleLogout}
-                className="rounded-2xl bg-rose-600 hover:bg-rose-700 px-4 py-1.5 text-sm font-extrabold text-white cursor-pointer transition"
+                className="rounded-2xl bg-rose-600 hover:bg-rose-700 px-4 py-1.5 text-sm font-semibold text-white cursor-pointer transition"
               >
                 نعم
               </button>
               <button
                 type="button"
                 onClick={() => setShowLogoutConfirm(false)}
-                className="rounded-2xl bg-slate-200 hover:bg-slate-300 px-4 py-1.5 text-sm font-extrabold text-slate-700 cursor-pointer transition"
+                className="rounded-2xl bg-slate-200 hover:bg-slate-300 px-4 py-1.5 text-sm font-semibold text-slate-700 cursor-pointer transition"
               >
                 لا
               </button>
@@ -1046,7 +1046,7 @@ export const ProfilePage: React.FC = () => {
             <div className="px-5 py-2 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Users className="w-5 h-5 text-emerald-600" />
-                <h2 className="text-sm sm:text-base font-extrabold">
+                <h2 className="text-sm sm:text-base font-semibold">
                   {SOCIAL_MODAL_TITLES[socialModalKind]}
                 </h2>
               </div>
@@ -1089,7 +1089,7 @@ export const ProfilePage: React.FC = () => {
                       />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <p className="text-xs sm:text-sm font-extrabold text-slate-900 truncate">
+                          <p className="text-xs sm:text-sm font-semibold text-slate-900 truncate">
                             <VipUserName name={person.displayName} vipTier={getUserVipTierInfo(person).key} />
                           </p>
                           <GenderBadge gender={person.gender} />
@@ -1107,7 +1107,7 @@ export const ProfilePage: React.FC = () => {
                         setSocialModalKind(null);
                         navigate(`/messages?to=${person.id}`);
                       }}
-                      className="rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 text-[11px] font-extrabold text-emerald-700 cursor-pointer flex items-center gap-1 shrink-0"
+                      className="rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 text-[11px] font-semibold text-emerald-700 cursor-pointer flex items-center gap-1 shrink-0"
                     >
                       <MessageCircleHeart className="w-3.5 h-3.5" />
                       <span>مراسلة</span>
@@ -1136,7 +1136,7 @@ export const ProfilePage: React.FC = () => {
                   <CalendarCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-base sm:text-lg font-black">مهام المضيف اليومية (15 يوماً)</h2>
+                  <h2 className="text-base sm:text-lg font-semibold">مهام المضيف اليومية (15 يوماً)</h2>
                   <p className="text-[11px] text-slate-400">
                     سجّل دخولك يومياً دون انقطاع لفتح الإطار والدخولية المجانية!
                   </p>
@@ -1154,10 +1154,10 @@ export const ProfilePage: React.FC = () => {
             {/* Streak Progress Header */}
             <div className="rounded-2xl bg-gradient-to-r from-[#1A1720] to-[#3A2A0C] border border-amber-300/20 p-4 text-white flex items-center justify-between gap-3">
               <div>
-                <span className="text-[11px] text-[#FCE9A6] font-bold">سلسلة المواظبة الحالية</span>
+                <span className="text-[11px] text-[#FCE9A6] font-semibold">سلسلة المواظبة الحالية</span>
                 <div className="flex items-center gap-1.5 mt-0.5">
                   <Flame className="w-6 h-6 text-[#D4AF37]" />
-                  <span className="text-2xl font-black font-mono-num">
+                  <span className="text-2xl font-semibold font-mono-num">
                     {taskProgress.streakDays} / 15 يوم
                   </span>
                 </div>
@@ -1167,7 +1167,7 @@ export const ProfilePage: React.FC = () => {
                 type="button"
                 disabled={checkedInToday || taskBusy}
                 onClick={handleDailyCheckIn}
-                className={`min-h-[42px] rounded-2xl px-4 text-xs font-extrabold cursor-pointer transition ${
+                className={`min-h-[42px] rounded-2xl px-4 text-xs font-semibold cursor-pointer transition ${
                   checkedInToday
                     ? 'bg-white/10 text-[#FCE9A6] border border-amber-300/30'
                     : 'gold-btn'
@@ -1194,12 +1194,12 @@ export const ProfilePage: React.FC = () => {
                         : 'bg-white/5 border-white/10 text-slate-400'
                     }`}
                   >
-                    <span className="block text-[10px] font-bold">يوم {dayNum}</span>
+                    <span className="block text-[10px] font-semibold">يوم {dayNum}</span>
                     <span className="block text-base mt-0.5">
                       {done ? '✅' : isMilestone ? <CrownIcon className="inline h-4 w-4 text-[#FCE9A6]" /> : '⭐'}
                     </span>
                     {isMilestone && (
-                      <span className="mt-1 inline-block rounded-full bg-gradient-to-r from-[#9A6D18] to-[#FCE9A6] px-2 py-0.5 text-[8px] font-black text-[#17120A]">
+                      <span className="mt-1 inline-block rounded-full bg-gradient-to-r from-[#9A6D18] to-[#FCE9A6] px-2 py-0.5 text-[8px] font-semibold text-[#17120A]">
                         VIP
                       </span>
                     )}
@@ -1212,7 +1212,7 @@ export const ProfilePage: React.FC = () => {
             <div className="space-y-3">
               <div className="rounded-2xl border border-amber-300/20 bg-amber-400/5 p-4 flex items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-xs sm:text-sm font-black text-[#FCE9A6]">
+                  <h3 className="text-xs sm:text-sm font-semibold text-[#FCE9A6]">
                     <CrownIcon className="inline h-4 w-4 align-[-3px] text-[#D4AF37]" /> مكافأة VIP لليوم 7: إطار مهام المضيف (7 أيام)
                   </h3>
                   <p className="text-[11px] text-slate-300 mt-0.5">
@@ -1223,7 +1223,7 @@ export const ProfilePage: React.FC = () => {
                   type="button"
                   disabled={taskBusy || taskProgress.claimedDay7 || taskProgress.streakDays < 7}
                   onClick={() => handleClaimMilestone(7)}
-                  className={`min-h-[38px] rounded-xl px-3.5 text-xs font-extrabold shrink-0 cursor-pointer ${
+                  className={`min-h-[38px] rounded-xl px-3.5 text-xs font-semibold shrink-0 cursor-pointer ${
                     taskProgress.claimedDay7
                       ? 'bg-white/10 text-[#FCE9A6]'
                       : taskProgress.streakDays >= 7
@@ -1241,7 +1241,7 @@ export const ProfilePage: React.FC = () => {
 
               <div className="rounded-2xl border border-amber-300/25 bg-amber-400/5 p-4 flex items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-xs sm:text-sm font-black text-[#FCE9A6]">
+                  <h3 className="text-xs sm:text-sm font-semibold text-[#FCE9A6]">
                     <CrownIcon className="inline h-4 w-4 align-[-3px] text-[#D4AF37]" /> مكافأة VIP لليوم 15: دخولية مهام المضيف الملكية (7 أيام)
                   </h3>
                   <p className="text-[11px] text-slate-300 mt-0.5">
@@ -1252,7 +1252,7 @@ export const ProfilePage: React.FC = () => {
                   type="button"
                   disabled={taskBusy || taskProgress.claimedDay15 || taskProgress.streakDays < 15}
                   onClick={() => handleClaimMilestone(15)}
-                  className={`min-h-[38px] rounded-xl px-3.5 text-xs font-extrabold shrink-0 cursor-pointer ${
+                  className={`min-h-[38px] rounded-xl px-3.5 text-xs font-semibold shrink-0 cursor-pointer ${
                     taskProgress.claimedDay15
                       ? 'bg-white/10 text-[#FCE9A6]'
                       : taskProgress.streakDays >= 15
@@ -1284,7 +1284,7 @@ export const ProfilePage: React.FC = () => {
             className="w-full max-w-lg max-h-[90vh] overflow-y-auto no-scrollbar rounded-3xl bg-white border border-slate-200 p-6 space-y-2.5 shadow-2xl text-slate-900"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-extrabold text-slate-900">تعديل الملف الشخصي</h2>
+              <h2 className="text-lg font-semibold text-slate-900">تعديل الملف الشخصي</h2>
               <button
                 type="button"
                 onClick={() => setShowEditModal(false)}
@@ -1295,14 +1295,14 @@ export const ProfilePage: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-slate-700">
+              <label className="block text-xs font-semibold text-slate-700">
                 الصورة الشخصية (اختر رمزاً أو ارفع صورة — تُحفظ فقط عند الضغط على حفظ التعديلات)
               </label>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50 px-3.5 py-2 text-xs font-extrabold text-amber-800 flex items-center gap-1.5 cursor-pointer hover:bg-amber-100 transition"
+                  className="rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-800 flex items-center gap-1.5 cursor-pointer hover:bg-amber-100 transition"
                 >
                   <Camera className="w-4 h-4 text-amber-600" />
                   <span>رفع صورة / GIF من المعرض</span>
@@ -1329,7 +1329,7 @@ export const ProfilePage: React.FC = () => {
                 ))}
               </div>
               {avatarUrl !== user.avatarUrl && (
-                <p className="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
+                <p className="text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>تم اختيار صورة جديدة للمعاينة — اضغط "حفظ التعديلات" لتثبيتها.</span>
                 </p>
@@ -1337,7 +1337,7 @@ export const ProfilePage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
                 الاسم الظاهر
               </label>
               <input
@@ -1351,7 +1351,7 @@ export const ProfilePage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
                 النبذة التعريفية
               </label>
               <textarea
@@ -1365,14 +1365,14 @@ export const ProfilePage: React.FC = () => {
             {!canViewMyAgency ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     فئة الحساب
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setGender('male')}
-                      className={`min-h-[40px] rounded-xl text-xs font-bold border cursor-pointer ${
+                      className={`min-h-[40px] rounded-xl text-xs font-semibold border cursor-pointer ${
                         gender === 'male'
                           ? 'bg-emerald-50 border-emerald-500 text-emerald-800'
                           : 'bg-slate-50 border-slate-200 text-slate-600'
@@ -1383,7 +1383,7 @@ export const ProfilePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setGender('female')}
-                      className={`min-h-[40px] rounded-xl text-xs font-bold border cursor-pointer ${
+                      className={`min-h-[40px] rounded-xl text-xs font-semibold border cursor-pointer ${
                         gender === 'female'
                           ? 'bg-pink-50 border-pink-400 text-pink-800'
                           : 'bg-slate-50 border-slate-200 text-slate-600'
@@ -1395,13 +1395,13 @@ export const ProfilePage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     وضع المضيف
                   </label>
                   <button
                     type="button"
                     onClick={() => setIsHost((prev) => !prev)}
-                    className={`w-full min-h-[40px] rounded-xl text-xs font-bold border cursor-pointer px-3 ${
+                    className={`w-full min-h-[40px] rounded-xl text-xs font-semibold border cursor-pointer px-3 ${
                       isHost
                         ? 'bg-sky-50 border-sky-400 text-sky-800'
                         : 'bg-slate-50 border-slate-200 text-slate-600'
@@ -1412,7 +1412,7 @@ export const ProfilePage: React.FC = () => {
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-1.5 flex items-center gap-2 text-sm font-extrabold text-amber-900">
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-1.5 flex items-center gap-2 text-sm font-semibold text-amber-900">
                 <ShieldCheck className="w-5 h-5 text-amber-600" />
                 <span>{user.is_admin ? 'حساب الإدارة العامة' : 'حساب مالك وكالة'}</span>
               </div>
@@ -1444,7 +1444,7 @@ export const ProfilePage: React.FC = () => {
           >
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h3 id="my-room-choice-title" className="text-lg font-extrabold">
+                <h3 id="my-room-choice-title" className="text-lg font-semibold">
                   اختر وجهتك
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">لديك غرفة خاصة وغرفة وكالة نشطتان</p>
@@ -1477,7 +1477,7 @@ export const ProfilePage: React.FC = () => {
                     <Icon className="w-5 h-5" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-extrabold text-slate-900">{label}</span>
+                    <span className="block text-sm font-semibold text-slate-900">{label}</span>
                     <span className="block text-xs text-slate-500 truncate mt-1">
                       {targetRoom.title}
                     </span>
@@ -1503,7 +1503,7 @@ export const ProfilePage: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3">
-              <h3 id="create-my-room-title" className="text-lg font-extrabold">
+              <h3 id="create-my-room-title" className="text-lg font-semibold">
                 إنشاء غرفتي الخاصة
               </h3>
               <button
@@ -1521,7 +1521,7 @@ export const ProfilePage: React.FC = () => {
               </div>
             )}
             <form onSubmit={handleCreateMyRoom} className="space-y-3">
-              <label className="block text-xs font-bold text-slate-700">
+              <label className="block text-xs font-semibold text-slate-700">
                 عنوان الغرفة
                 <input
                   type="text"
@@ -1535,7 +1535,7 @@ export const ProfilePage: React.FC = () => {
                 />
               </label>
               <div className="grid grid-cols-2 gap-3">
-                <label className="block text-xs font-bold text-slate-700">
+                <label className="block text-xs font-semibold text-slate-700">
                   التصنيف
                   <select
                     value={myRoomCategory}
@@ -1550,7 +1550,7 @@ export const ProfilePage: React.FC = () => {
                     <option value="طرب">طرب</option>
                   </select>
                 </label>
-                <label className="block text-xs font-bold text-slate-700">
+                <label className="block text-xs font-semibold text-slate-700">
                   عدد مقاعد المايك
                   <select
                     value={myRoomSeats}
@@ -1564,7 +1564,7 @@ export const ProfilePage: React.FC = () => {
                   </select>
                 </label>
               </div>
-              <label className="block text-xs font-bold text-slate-700">
+              <label className="block text-xs font-semibold text-slate-700">
                 وصف مختصر
                 <textarea
                   rows={2}
@@ -1575,12 +1575,12 @@ export const ProfilePage: React.FC = () => {
                 />
               </label>
               <div className="space-y-2">
-                <span className="block text-xs font-bold text-slate-700">خصوصية الغرفة</span>
+                <span className="block text-xs font-semibold text-slate-700">خصوصية الغرفة</span>
                 <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100">
                   <button
                     type="button"
                     onClick={() => setMyRoomIsPrivate(false)}
-                    className={`min-h-[38px] rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition ${
+                    className={`min-h-[38px] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition ${
                       !myRoomIsPrivate
                         ? 'bg-white text-emerald-700 shadow-sm'
                         : 'text-slate-600'
@@ -1592,7 +1592,7 @@ export const ProfilePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setMyRoomIsPrivate(true)}
-                    className={`min-h-[38px] rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition ${
+                    className={`min-h-[38px] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition ${
                       myRoomIsPrivate
                         ? 'bg-white text-emerald-700 shadow-sm'
                         : 'text-slate-600'
@@ -1604,7 +1604,7 @@ export const ProfilePage: React.FC = () => {
                 </div>
               </div>
               {myRoomIsPrivate && (
-                <label className="block text-xs font-bold text-slate-700">
+                <label className="block text-xs font-semibold text-slate-700">
                   الرمز السري للغرفة (PIN)
                   <input
                     type="text"
@@ -1631,7 +1631,7 @@ export const ProfilePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void requestMyRoomMicPermission()}
-                  className="text-xs font-extrabold text-emerald-600 hover:underline whitespace-nowrap cursor-pointer"
+                  className="text-xs font-semibold text-emerald-600 hover:underline whitespace-nowrap cursor-pointer"
                 >
                   {myRoomMicPermission === 'granted' ? 'مُفعّل ✓' : 'تفعيل المايك'}
                 </button>

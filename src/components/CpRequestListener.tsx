@@ -126,7 +126,7 @@ export const CpRequestListener: React.FC = () => {
   if (!user) return null;
   if (!request) {
     return error ? (
-      <div role="alert" className="fixed inset-x-3 top-3 z-[190] mx-auto max-w-md rounded-xl border border-rose-300/50 bg-slate-950/95 px-4 py-3 text-xs font-bold text-rose-200 shadow-xl">
+      <div role="alert" className="fixed inset-x-3 top-3 z-[190] mx-auto max-w-md rounded-xl border border-rose-300/50 bg-slate-950/95 px-4 py-3 text-xs font-semibold text-rose-200 shadow-xl">
         تعذّر إكمال إجراء CP: {error}
         <button type="button" onClick={() => setError(null)} className="mr-3 underline">إغلاق</button>
       </div>
@@ -144,25 +144,25 @@ export const CpRequestListener: React.FC = () => {
         <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full border border-pink-200/50 bg-pink-400/15 text-3xl shadow-[0_0_24px_rgba(244,114,182,0.35)]">
           <Heart className="h-8 w-8 fill-pink-300 text-pink-200" />
         </div>
-        <h2 id="cp-request-title" className="text-lg font-black text-pink-100">
+        <h2 id="cp-request-title" className="text-lg font-semibold text-pink-100">
           طلب ارتباط CP من {sender?.displayName || '...'}
         </h2>
         <p className="mt-2 text-xs leading-6 text-slate-300">
           هل ترغب بقبول الارتباط؟ ستتراكم نقاط ومستويات CP مع تبادل هدايا CP.
         </p>
         {sender && (
-          <div className="mt-4 flex items-center justify-center gap-2 text-sm font-bold">
+          <div className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold">
             <AvatarWithFrame src={sender.avatarUrl} alt={sender.displayName} frameId={sender.frameId} size="sm" />
             <span>{sender.displayName}</span>
           </div>
         )}
-        {error && <p role="alert" className="mt-3 text-xs font-bold text-rose-300">{error}</p>}
+        {error && <p role="alert" className="mt-3 text-xs font-semibold text-rose-300">{error}</p>}
         <div className="mt-5 grid grid-cols-2 gap-2">
           <button
             type="button"
             disabled={busy || !sender}
             onClick={() => void handleResponse(true)}
-            className="min-h-11 rounded-2xl bg-gradient-to-r from-pink-300 via-rose-400 to-amber-300 px-3 text-xs font-black text-slate-950 shadow-lg disabled:opacity-50"
+            className="min-h-11 rounded-2xl bg-gradient-to-r from-pink-300 via-rose-400 to-amber-300 px-3 text-xs font-semibold text-slate-950 shadow-lg disabled:opacity-50"
           >
             {busy ? 'جارٍ التنفيذ...' : 'قبول الارتباط 💖'}
           </button>
@@ -170,7 +170,7 @@ export const CpRequestListener: React.FC = () => {
             type="button"
             disabled={busy}
             onClick={() => void handleResponse(false)}
-            className="min-h-11 rounded-2xl border border-white/15 bg-white/10 px-3 text-xs font-bold text-white disabled:opacity-50"
+            className="min-h-11 rounded-2xl border border-white/15 bg-white/10 px-3 text-xs font-semibold text-white disabled:opacity-50"
           >
             رفض
           </button>

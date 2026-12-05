@@ -60,7 +60,7 @@ export const RoomExitModal: React.FC<RoomExitModalProps> = ({
             referrerPolicy="no-referrer"
             className="w-16 h-16 rounded-2xl object-cover border-2 border-[#D4AF37]/70 shadow-[0_0_20px_rgba(212,175,55,0.4)]"
           />
-          <h3 className="text-base font-extrabold text-white truncate max-w-full">
+          <h3 className="text-base font-semibold text-white truncate max-w-full">
             {roomTitle || 'الغرفة'}
           </h3>
           <p className="text-xs text-slate-300 leading-relaxed">
@@ -78,7 +78,7 @@ export const RoomExitModal: React.FC<RoomExitModalProps> = ({
               e.stopPropagation();
               window.dispatchEvent(new Event('sada:minimize'));
             }}
-            className="min-h-[46px] rounded-2xl bg-gradient-to-r from-[#22E568] to-[#0FA958] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-[0_6px_18px_rgba(16,185,129,0.45)] cursor-pointer pointer-events-auto touch-manipulation active:scale-95 transition"
+            className="min-h-[46px] rounded-2xl bg-gradient-to-r from-[#22E568] to-[#0FA958] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-[0_6px_18px_rgba(16,185,129,0.45)] cursor-pointer pointer-events-auto touch-manipulation active:scale-95 transition"
           >
             <Minimize2 className="w-4 h-4" />
             <span>تصغير</span>
@@ -90,7 +90,7 @@ export const RoomExitModal: React.FC<RoomExitModalProps> = ({
               e.stopPropagation();
               window.dispatchEvent(new Event('sada:leave'));
             }}
-            className="min-h-[46px] rounded-2xl bg-rose-600/30 border border-rose-500/60 text-rose-100 hover:bg-rose-600/45 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer pointer-events-auto touch-manipulation active:scale-95 transition"
+            className="min-h-[46px] rounded-2xl bg-rose-600/30 border border-rose-500/60 text-rose-100 hover:bg-rose-600/45 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer pointer-events-auto touch-manipulation active:scale-95 transition"
           >
             <LogOut className="w-4 h-4" />
             <span>خروج من {placeName}</span>

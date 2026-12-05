@@ -108,7 +108,7 @@ export const AdminStoreManager: React.FC = () => {
   return (
     <section className="space-y-5">
       <header>
-        <h2 className="text-xl font-extrabold text-[#FCE9A6]">
+        <h2 className="text-xl font-semibold text-[#FCE9A6]">
           إدارة المتجر (الإطارات، الدخوليات، الخلفيات)
         </h2>
         <p className="mt-1 text-xs text-slate-400">
@@ -119,7 +119,7 @@ export const AdminStoreManager: React.FC = () => {
       {message && (
         <div
           role="status"
-          className={`rounded-xl border px-4 py-3 text-sm font-bold ${
+          className={`rounded-xl border px-4 py-3 text-sm font-semibold ${
             message.type === 'ok'
               ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
               : 'border-rose-500/30 bg-rose-500/10 text-rose-200'
@@ -133,7 +133,7 @@ export const AdminStoreManager: React.FC = () => {
         onSubmit={(event) => void handleAdd(event)}
         className="grid gap-3 rounded-3xl border border-[#D4AF37]/20 bg-[#0B0F20] p-4 sm:grid-cols-2"
       >
-        <label className="space-y-1 text-xs font-bold text-slate-300">
+        <label className="space-y-1 text-xs font-semibold text-slate-300">
           القسم
           <select
             value={category}
@@ -148,7 +148,7 @@ export const AdminStoreManager: React.FC = () => {
           </select>
         </label>
 
-        <label className="space-y-1 text-xs font-bold text-slate-300">
+        <label className="space-y-1 text-xs font-semibold text-slate-300">
           الاسم
           <input
             required
@@ -159,7 +159,7 @@ export const AdminStoreManager: React.FC = () => {
           />
         </label>
 
-        <label className="space-y-1 text-xs font-bold text-slate-300">
+        <label className="space-y-1 text-xs font-semibold text-slate-300">
           السعر بالكوينز
           <input
             required
@@ -172,7 +172,7 @@ export const AdminStoreManager: React.FC = () => {
           />
         </label>
 
-        <label className="space-y-1 text-xs font-bold text-slate-300">
+        <label className="space-y-1 text-xs font-semibold text-slate-300">
           ملف صورة أو ملف متحرك
           <input
             id="admin-store-asset"
@@ -180,14 +180,14 @@ export const AdminStoreManager: React.FC = () => {
             type="file"
             accept="image/*,video/*"
             onChange={(event) => setFile(event.target.files?.[0] || null)}
-            className="block min-h-[42px] w-full rounded-xl border border-white/10 bg-[#141927] px-3 py-2 text-xs text-slate-300 file:me-3 file:rounded-lg file:border-0 file:bg-[#D4AF37] file:px-3 file:py-1 file:font-bold file:text-slate-950"
+            className="block min-h-[42px] w-full rounded-xl border border-white/10 bg-[#141927] px-3 py-2 text-xs text-slate-300 file:me-3 file:rounded-lg file:border-0 file:bg-[#D4AF37] file:px-3 file:py-1 file:font-semibold file:text-slate-950"
           />
         </label>
 
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#D4AF37] px-4 text-sm font-extrabold text-slate-950 disabled:opacity-60 sm:col-span-2"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#D4AF37] px-4 text-sm font-semibold text-slate-950 disabled:opacity-60 sm:col-span-2"
         >
           <Upload className="h-4 w-4" />
           {saving ? 'جارٍ رفع العنصر...' : 'إضافة إلى المتجر'}
@@ -195,7 +195,7 @@ export const AdminStoreManager: React.FC = () => {
       </form>
 
       <div className="space-y-3">
-        <h3 className="text-sm font-extrabold text-white">العناصر الحالية</h3>
+        <h3 className="text-sm font-semibold text-white">العناصر الحالية</h3>
         {loading ? (
           <div className="h-24 animate-pulse rounded-2xl bg-[#141927]" />
         ) : items.length === 0 ? (
@@ -224,7 +224,7 @@ export const AdminStoreManager: React.FC = () => {
                   />
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-extrabold text-white">{item.name}</p>
+                  <p className="truncate text-sm font-semibold text-white">{item.name}</p>
                   <p className="mt-1 text-[11px] text-slate-400">
                     {CATEGORIES.find((entry) => entry.value === item.category)?.label} ·{' '}
                     {item.priceCoins.toLocaleString('en-US')} كوينز
@@ -235,7 +235,7 @@ export const AdminStoreManager: React.FC = () => {
                   disabled={busyId === item.id}
                   onClick={() => void handleDelete(item)}
                   aria-label={`حذف ${item.name}`}
-                  className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-xl border border-rose-500/30 px-3 text-xs font-bold text-rose-200 disabled:opacity-60"
+                  className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-xl border border-rose-500/30 px-3 text-xs font-semibold text-rose-200 disabled:opacity-60"
                 >
                   <Trash2 className="h-4 w-4" />
                   حذف

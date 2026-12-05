@@ -400,7 +400,7 @@ export const InRoomSlot5x3Player: React.FC<InRoomSlot5x3PlayerProps> = ({
           {/* Real Supabase Coins Pill + Golden (+) Recharge Button */}
           <div className="h-7 rounded-full bg-black/65 border border-[#D4AF37]/55 pl-2 pr-0.5 flex items-center gap-1.5 shadow-inner">
             <Coins className="w-3.5 h-3.5 text-[#FACC15] shrink-0" />
-            <span className="text-[11px] font-mono-num font-extrabold text-white">
+            <span className="text-[11px] font-mono-num font-semibold text-white">
               {userCoins.toLocaleString('en-US')}
             </span>
             <button
@@ -419,7 +419,7 @@ export const InRoomSlot5x3Player: React.FC<InRoomSlot5x3PlayerProps> = ({
         <div className="flex items-center gap-1.5 min-w-0">
           <span
             dir="rtl"
-            className="text-xs sm:text-sm font-extrabold text-[#FCE9A6] drop-shadow truncate max-w-[130px]"
+            className="text-xs sm:text-sm font-semibold text-[#FCE9A6] drop-shadow truncate max-w-[130px]"
           >
             {theme.title}
           </span>
@@ -463,10 +463,10 @@ export const InRoomSlot5x3Player: React.FC<InRoomSlot5x3PlayerProps> = ({
           <div
             className={`px-5 py-0.5 rounded-t-xl border-2 border-b-0 ${theme.plaqueBorder} shadow-[0_-4px_16px_rgba(250,204,21,0.28)] flex flex-col items-center`}
           >
-            <span className="text-[10px] sm:text-[11px] font-black tracking-widest uppercase bg-gradient-to-b from-[#86EFAC] via-[#FDE047] to-[#D97706] bg-clip-text text-transparent drop-shadow">
+            <span className="text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase bg-gradient-to-b from-[#86EFAC] via-[#FDE047] to-[#D97706] bg-clip-text text-transparent drop-shadow">
               JACKPOT
             </span>
-            <span className="text-sm sm:text-base font-mono-num font-black text-[#FCE9A6] leading-tight -mt-0.5 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+            <span className="text-sm sm:text-base font-mono-num font-semibold text-[#FCE9A6] leading-tight -mt-0.5 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
               {jackpotPoolCoins.toLocaleString('en-US')}
             </span>
           </div>
@@ -475,7 +475,7 @@ export const InRoomSlot5x3Player: React.FC<InRoomSlot5x3PlayerProps> = ({
         {/* 5x3 Reel Cabinet with 3D Metallic Gold Frame, Chasing Perimeter Lights & Pullable 3D Lever */}
         <div dir="ltr" className="relative w-full max-w-md flex items-center justify-center gap-0.5">
           {/* Left Payline Badge "15" */}
-          <div className="hidden xs:flex -mr-1.5 z-20 w-5 h-6 rounded-l-md bg-gradient-to-b from-[#FDE047] via-[#B45309] to-[#451A03] border border-[#FEF08A]/80 items-center justify-center text-[10px] font-mono-num font-extrabold text-[#FFFBEB] shadow">
+          <div className="hidden xs:flex -mr-1.5 z-20 w-5 h-6 rounded-l-md bg-gradient-to-b from-[#FDE047] via-[#B45309] to-[#451A03] border border-[#FEF08A]/80 items-center justify-center text-[10px] font-mono-num font-semibold text-[#FFFBEB] shadow">
             15
           </div>
 
@@ -500,10 +500,10 @@ export const InRoomSlot5x3Player: React.FC<InRoomSlot5x3PlayerProps> = ({
                   <div className="rounded-2xl border-2 border-[#FEF08A] bg-gradient-to-r from-[#451A03]/95 via-[#B45309]/95 to-[#451A03]/95 px-4 py-2 flex items-center gap-2 shadow-[0_0_35px_rgba(250,204,21,0.9)] animate-bounce">
                     <Fluent3DAsset glyph="👑" alt="Jackpot" priority sizeClass="w-8 h-8" />
                     <div className="text-center">
-                      <span dir="ltr" className="block text-xs font-black tracking-widest text-[#FEF08A]">
+                      <span dir="ltr" className="block text-xs font-semibold tracking-widest text-[#FEF08A]">
                         JACKPOT! ×{lastResult.multiplier}
                       </span>
-                      <span className="block text-xs font-mono-num font-extrabold text-white">
+                      <span className="block text-xs font-mono-num font-semibold text-white">
                         +{lastResult.payout.toLocaleString('en-US')}
                       </span>
                     </div>
@@ -571,7 +571,7 @@ export const InRoomSlot5x3Player: React.FC<InRoomSlot5x3PlayerProps> = ({
                               <RoyalSlotSymbol3D symbol={sym} compact winning={isWin} />
                             </div>
                             {!colSpinning && strikeMult && (
-                              <span className="absolute bottom-0.5 right-0.5 rounded bg-black/85 border border-[#FCE9A6]/80 px-1 text-[8px] font-mono-num font-extrabold text-[#FCE9A6]">
+                              <span className="absolute bottom-0.5 right-0.5 rounded bg-black/85 border border-[#FCE9A6]/80 px-1 text-[8px] font-mono-num font-semibold text-[#FCE9A6]">
                                 ×{strikeMult}
                               </span>
                             )}
@@ -594,7 +594,7 @@ export const InRoomSlot5x3Player: React.FC<InRoomSlot5x3PlayerProps> = ({
           </div>
 
           {/* Right Payline Badge "15" */}
-          <div className="hidden xs:flex -ml-1.5 z-20 w-5 h-6 rounded-r-md bg-gradient-to-b from-[#FDE047] via-[#B45309] to-[#451A03] border border-[#FEF08A]/80 items-center justify-center text-[10px] font-mono-num font-extrabold text-[#FFFBEB] shadow">
+          <div className="hidden xs:flex -ml-1.5 z-20 w-5 h-6 rounded-r-md bg-gradient-to-b from-[#FDE047] via-[#B45309] to-[#451A03] border border-[#FEF08A]/80 items-center justify-center text-[10px] font-mono-num font-semibold text-[#FFFBEB] shadow">
             15
           </div>
 
@@ -613,7 +613,7 @@ export const InRoomSlot5x3Player: React.FC<InRoomSlot5x3PlayerProps> = ({
             <button
               type="button"
               onClick={onRecharge}
-              className="text-[10px] font-extrabold text-amber-200 bg-rose-950/80 border border-rose-400/50 rounded-full px-3 py-0.5 cursor-pointer"
+              className="text-[10px] font-semibold text-amber-200 bg-rose-950/80 border border-rose-400/50 rounded-full px-3 py-0.5 cursor-pointer"
             >
               {errorMsg}
             </button>
@@ -621,12 +621,12 @@ export const InRoomSlot5x3Player: React.FC<InRoomSlot5x3PlayerProps> = ({
             <button
               type="button"
               onClick={onRecharge}
-              className="text-[10px] font-extrabold text-[#FEF08A] bg-amber-950/80 border border-amber-400/50 rounded-full px-3 py-0.5 cursor-pointer"
+              className="text-[10px] font-semibold text-[#FEF08A] bg-amber-950/80 border border-amber-400/50 rounded-full px-3 py-0.5 cursor-pointer"
             >
               رصيدك ({userCoins.toLocaleString('en-US')}) أقل من الرهان — اضغط للشحن (+)
             </button>
           ) : lastResult && !isSpinning && lastResult.payout > 0 ? (
-            <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-300 bg-emerald-950/75 border border-emerald-400/50 rounded-full px-3 py-0.5">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300 bg-emerald-950/75 border border-emerald-400/50 rounded-full px-3 py-0.5">
               <Sparkles className="w-3 h-3 text-[#FDE047]" />
               <span>
                 {lastResult.jackpotHit ? 'جاكبوت ملكي!' : 'فوز رائع!'}{' '}
@@ -660,7 +660,7 @@ export const InRoomSlot5x3Player: React.FC<InRoomSlot5x3PlayerProps> = ({
         {/* 2. WIN Counter */}
         <div className="flex flex-col items-center justify-center min-w-[66px]">
           <span
-            className={`text-sm sm:text-base font-mono-num font-black leading-none ${
+            className={`text-sm sm:text-base font-mono-num font-semibold leading-none ${
               lastWin > 0
                 ? 'text-emerald-300 drop-shadow-[0_0_10px_rgba(52,211,153,0.85)]'
                 : 'text-[#FEF08A]'
@@ -668,7 +668,7 @@ export const InRoomSlot5x3Player: React.FC<InRoomSlot5x3PlayerProps> = ({
           >
             {lastWin.toLocaleString('en-US')}
           </span>
-          <span className="text-[10px] font-black tracking-wider text-amber-400 mt-0.5">
+          <span className="text-[10px] font-semibold tracking-wider text-amber-400 mt-0.5">
             WIN
           </span>
         </div>
@@ -687,7 +687,7 @@ export const InRoomSlot5x3Player: React.FC<InRoomSlot5x3PlayerProps> = ({
 
           <div className="h-8 px-2.5 rounded-full bg-[#120904]/90 border border-[#D4AF37]/55 flex items-center gap-1 shadow-inner">
             <Coins className="w-3.5 h-3.5 text-[#FACC15] shrink-0" />
-            <span className="text-xs font-mono-num font-extrabold text-white">
+            <span className="text-xs font-mono-num font-semibold text-white">
               {bet.toLocaleString('en-US')}
             </span>
           </div>
@@ -708,7 +708,7 @@ export const InRoomSlot5x3Player: React.FC<InRoomSlot5x3PlayerProps> = ({
           type="button"
           disabled={isSpinning || insufficientBalance}
           onClick={() => void handleSpin()}
-          className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-b from-[#84CC16] via-[#22C55E] to-[#15803D] border-[3px] border-[#ECFCCB] text-white font-black tracking-wide flex flex-col items-center justify-center shadow-[0_4px_20px_rgba(34,197,94,0.65),inset_0_2px_6px_rgba(255,255,255,0.45)] hover:brightness-110 active:scale-95 transition cursor-pointer disabled:opacity-40 disabled:grayscale disabled:cursor-not-allowed shrink-0"
+          className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-b from-[#84CC16] via-[#22C55E] to-[#15803D] border-[3px] border-[#ECFCCB] text-white font-semibold tracking-wide flex flex-col items-center justify-center shadow-[0_4px_20px_rgba(34,197,94,0.65),inset_0_2px_6px_rgba(255,255,255,0.45)] hover:brightness-110 active:scale-95 transition cursor-pointer disabled:opacity-40 disabled:grayscale disabled:cursor-not-allowed shrink-0"
           aria-label="تدوير"
         >
           <span className="text-xs sm:text-sm leading-none drop-shadow">

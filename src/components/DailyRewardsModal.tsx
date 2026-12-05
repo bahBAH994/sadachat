@@ -136,10 +136,10 @@ export const DailyRewardsModal: React.FC<DailyRewardsModalProps> = ({ open, onCl
         >
           <div className="mb-4 flex items-start justify-between gap-3">
             <div>
-              <span className="mb-1 inline-flex items-center gap-1 rounded-full border border-amber-300/25 bg-amber-300/10 px-2.5 py-1 text-[10px] font-extrabold text-amber-200">
+              <span className="mb-1 inline-flex items-center gap-1 rounded-full border border-amber-300/25 bg-amber-300/10 px-2.5 py-1 text-[10px] font-semibold text-amber-200">
                 <Sparkles className="h-3 w-3" /> هدايا صَدَى
               </span>
-              <h2 id="daily-rewards-title" className="text-xl font-black text-white">
+              <h2 id="daily-rewards-title" className="text-xl font-semibold text-white">
                 مكافآتك اليومية
               </h2>
               <p className="mt-1 text-xs text-slate-400">حضورك اليومي يصنع سلسلة مكافآت أجمل.</p>
@@ -152,7 +152,7 @@ export const DailyRewardsModal: React.FC<DailyRewardsModalProps> = ({ open, onCl
           <div className="rounded-3xl border border-amber-300/20 bg-gradient-to-br from-amber-300/15 via-[#151a29] to-fuchsia-500/10 p-4">
             <div className="mb-3 flex items-center justify-between">
               <div>
-                <p className="text-sm font-extrabold text-amber-100">سلسلة الحضور</p>
+                <p className="text-sm font-semibold text-amber-100">سلسلة الحضور</p>
                 <p className="mt-0.5 text-[11px] text-slate-400">اليوم {streak || 1} من 7</p>
               </div>
               <div className="grid h-11 w-11 place-items-center rounded-2xl bg-amber-300/15 text-2xl">🎁</div>
@@ -163,8 +163,8 @@ export const DailyRewardsModal: React.FC<DailyRewardsModalProps> = ({ open, onCl
                 const complete = day <= streak;
                 return (
                   <div key={day} className={`rounded-xl border px-1 py-2 text-center ${complete ? 'border-amber-200/50 bg-amber-200/15' : 'border-white/10 bg-black/20'}`}>
-                    <p className={`text-[9px] font-bold ${complete ? 'text-amber-100' : 'text-slate-500'}`}>يوم {day}</p>
-                    <p className="mt-1 text-xs font-black text-white">{day === 7 ? '👑' : `${day * 10}`}</p>
+                    <p className={`text-[9px] font-semibold ${complete ? 'text-amber-100' : 'text-slate-500'}`}>يوم {day}</p>
+                    <p className="mt-1 text-xs font-semibold text-white">{day === 7 ? '👑' : `${day * 10}`}</p>
                   </div>
                 );
               })}
@@ -174,7 +174,7 @@ export const DailyRewardsModal: React.FC<DailyRewardsModalProps> = ({ open, onCl
               type="button"
               disabled={loading || busy !== null || snapshot?.checked_in}
               onClick={() => void runAction('checkin', () => claimDailyCheckin(user!.id), 'تم استلام مكافأة الحضور اليومي.')}
-              className="gold-btn mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl text-sm font-black disabled:cursor-not-allowed disabled:opacity-50"
+              className="gold-btn mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
             >
               {snapshot?.checked_in ? <Check className="h-4 w-4" /> : <Gift className="h-4 w-4" />}
               {snapshot?.checked_in ? 'تم استلام مكافأة اليوم' : busy === 'checkin' ? 'جارٍ الاستلام...' : streak === 6 ? 'استلم دخولية اليوم السابع' : `استلم ${Math.max(1, streak + 1) * 10} كوينز`}
@@ -183,7 +183,7 @@ export const DailyRewardsModal: React.FC<DailyRewardsModalProps> = ({ open, onCl
 
           <div className="mt-4">
             <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-sm font-extrabold">مهام اليوم</h3>
+              <h3 className="text-sm font-semibold">مهام اليوم</h3>
               <span className="text-[10px] text-slate-500">مكافآت إضافية</span>
             </div>
             <div className="space-y-2">
@@ -199,14 +199,14 @@ export const DailyRewardsModal: React.FC<DailyRewardsModalProps> = ({ open, onCl
                   <div key={mission.key} className="flex items-center gap-3 rounded-2xl border border-white/8 bg-white/[0.035] p-3">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/5 text-xl">{mission.emoji}</span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-slate-100">{mission.title}</p>
+                      <p className="text-xs font-semibold text-slate-100">{mission.title}</p>
                       <p className="mt-0.5 text-[10px] text-slate-500">{progress} · {mission.reward} كوين</p>
                     </div>
                     <button
                       type="button"
                       disabled={!ready || claimed || busy !== null}
                       onClick={() => void runAction(mission.key, () => claimDailyMission(user!.id, mission.key), `أضيفت ${mission.reward} كوينز إلى رصيدك.`)}
-                      className={`min-w-[72px] rounded-xl px-2.5 py-2 text-[10px] font-extrabold ${claimed ? 'bg-emerald-500/15 text-emerald-300' : ready ? 'bg-amber-300 text-slate-950' : 'bg-white/5 text-slate-500'} disabled:cursor-not-allowed`}
+                      className={`min-w-[72px] rounded-xl px-2.5 py-2 text-[10px] font-semibold ${claimed ? 'bg-emerald-500/15 text-emerald-300' : ready ? 'bg-amber-300 text-slate-950' : 'bg-white/5 text-slate-500'} disabled:cursor-not-allowed`}
                     >
                       {claimed ? 'تم ✓' : busy === mission.key ? '...' : 'استلام'}
                     </button>
@@ -219,8 +219,8 @@ export const DailyRewardsModal: React.FC<DailyRewardsModalProps> = ({ open, onCl
           <div className="mt-4 rounded-3xl border border-sky-300/15 bg-gradient-to-l from-sky-500/10 to-white/[0.025] p-4">
             <div className="flex items-center gap-2">
               <Link2 className="h-4 w-4 text-sky-300" />
-              <h3 className="text-sm font-extrabold">ادعُ أصدقاءك</h3>
-              <span className="mr-auto rounded-full bg-emerald-400/10 px-2 py-1 text-[9px] font-bold text-emerald-300">50 كوين + 5% من أول شحن</span>
+              <h3 className="text-sm font-semibold">ادعُ أصدقاءك</h3>
+              <span className="mr-auto rounded-full bg-emerald-400/10 px-2 py-1 text-[9px] font-semibold text-emerald-300">50 كوين + 5% من أول شحن</span>
             </div>
             <p className="mt-1.5 text-[10px] text-slate-400">لكل صديق يسجّل بكودك مكافأة فورية، ونسبة من أول شحن مؤكد.</p>
             <div className="mt-3 flex gap-2">

@@ -1345,7 +1345,7 @@ export const AdminPage: React.FC = () => {
             <div className="min-w-0">
               <div className="flex items-center gap-2 text-[#FCE9A6]">
                 <ShieldCheck className="w-6 h-6 text-[#D4AF37] shrink-0" />
-                <h1 className="text-lg sm:text-2xl font-extrabold gold-gradient-text truncate">
+                <h1 className="text-lg sm:text-2xl font-semibold gold-gradient-text truncate">
                   لوحة التحكم العليا — صَدَى
                 </h1>
               </div>
@@ -1358,7 +1358,7 @@ export const AdminPage: React.FC = () => {
               type="button"
               disabled={refreshing}
               onClick={() => void loadOverview(true)}
-              className="min-h-[40px] rounded-xl bg-[#0B0F20] border border-[#D4AF37]/35 px-3 text-xs font-bold text-[#FCE9A6] hover:bg-[#D4AF37]/15 flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-60"
+              className="min-h-[40px] rounded-xl bg-[#0B0F20] border border-[#D4AF37]/35 px-3 text-xs font-semibold text-[#FCE9A6] hover:bg-[#D4AF37]/15 flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">تحديث البيانات</span>
@@ -1379,7 +1379,7 @@ export const AdminPage: React.FC = () => {
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
-                  className={`min-h-[42px] rounded-xl px-3.5 py-2 text-xs font-extrabold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition ${
+                  className={`min-h-[42px] rounded-xl px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer transition ${
                     active
                       ? 'bg-gradient-to-r from-[#D4AF37] to-[#B58922] text-[#070913] shadow-[0_0_16px_rgba(212,175,55,0.35)]'
                       : 'royal-glass text-slate-200 hover:text-white border border-white/10'
@@ -1388,7 +1388,7 @@ export const AdminPage: React.FC = () => {
                   <span>{t.label}</span>
                   {(t.badge || 0) > 0 && (
                     <span
-                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-mono-num font-black leading-none ${
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-mono-num font-semibold leading-none ${
                         active
                           ? 'bg-[#070913] text-[#FCE9A6]'
                           : 'bg-rose-500 text-white'
@@ -1417,7 +1417,7 @@ export const AdminPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setNotice(null)}
-              className="text-xs font-bold opacity-75 hover:opacity-100 cursor-pointer shrink-0"
+              className="text-xs font-semibold opacity-75 hover:opacity-100 cursor-pointer shrink-0"
             >
               إغلاق
             </button>
@@ -1447,7 +1447,7 @@ export const AdminPage: React.FC = () => {
                       <span>عدد المستخدمين</span>
                       <Users className="w-4 h-4 text-[#D4AF37]" />
                     </div>
-                    <div className="text-2xl sm:text-3xl font-extrabold font-mono-num text-white">
+                    <div className="text-2xl sm:text-3xl font-semibold font-mono-num text-white">
                       {data.stats.totalUsers.toLocaleString('en-US')}
                     </div>
                     <p className="text-[11px] text-[#FCE9A6]/80">إدارة الأعضاء والرتب ←</p>
@@ -1462,7 +1462,7 @@ export const AdminPage: React.FC = () => {
                       <span>الغرف النشطة</span>
                       <PartyIcon className="w-4 h-4" />
                     </div>
-                    <div className="text-2xl sm:text-3xl font-extrabold font-mono-num text-emerald-300">
+                    <div className="text-2xl sm:text-3xl font-semibold font-mono-num text-emerald-300">
                       {data.stats.activeRooms.toLocaleString('en-US')}
                     </div>
                     <p className="text-[11px] text-emerald-200/80">تثبيت وإدارة الغرف ←</p>
@@ -1477,7 +1477,7 @@ export const AdminPage: React.FC = () => {
                       <span>إجمالي العملات</span>
                       <CoinIcon className="w-4 h-4" />
                     </div>
-                    <div className="text-2xl sm:text-3xl font-extrabold font-mono-num text-[#FCE9A6]">
+                    <div className="text-2xl sm:text-3xl font-semibold font-mono-num text-[#FCE9A6]">
                       {data.stats.totalCoins.toLocaleString('en-US')}
                     </div>
                     <p className="text-[11px] text-slate-300">السيولة المتداولة بالأرصدة</p>
@@ -1496,7 +1496,7 @@ export const AdminPage: React.FC = () => {
                       <span>طلبات التوثيق المعلقة</span>
                       <MicIcon className="w-4 h-4" />
                     </div>
-                    <div className="text-2xl sm:text-3xl font-extrabold font-mono-num text-pink-200">
+                    <div className="text-2xl sm:text-3xl font-semibold font-mono-num text-pink-200">
                       {pendingVoiceCount.toLocaleString('en-US')}
                     </div>
                     <p className="text-[11px] text-pink-200/80">مراجعة التسجيلات الصوتية ←</p>
@@ -1512,7 +1512,7 @@ export const AdminPage: React.FC = () => {
                   >
                     <div className="text-right">
                       <span className="block text-xs text-slate-400">طلبات الدفع المعلقة</span>
-                      <span className="text-lg font-extrabold font-mono-num text-[#FCE9A6]">
+                      <span className="text-lg font-semibold font-mono-num text-[#FCE9A6]">
                         {pendingPaymentCount}
                       </span>
                     </div>
@@ -1526,7 +1526,7 @@ export const AdminPage: React.FC = () => {
                   >
                     <div className="text-right">
                       <span className="block text-xs text-slate-400">طلبات انضمام المضيفين</span>
-                      <span className="text-lg font-extrabold font-mono-num text-emerald-300">
+                      <span className="text-lg font-semibold font-mono-num text-emerald-300">
                         {pendingHostAppsCount}
                       </span>
                     </div>
@@ -1540,7 +1540,7 @@ export const AdminPage: React.FC = () => {
                   >
                     <div className="text-right">
                       <span className="block text-xs text-slate-400">هدايا الإدارة المخصصة</span>
-                      <span className="text-lg font-extrabold font-mono-num text-amber-200">
+                      <span className="text-lg font-semibold font-mono-num text-amber-200">
                         {data.settings.customGifts?.length || 0}
                       </span>
                     </div>
@@ -1554,7 +1554,7 @@ export const AdminPage: React.FC = () => {
                   >
                     <div className="text-right">
                       <span className="block text-xs text-slate-400">محاولات تعدد محظورة</span>
-                      <span className="text-lg font-extrabold font-mono-num text-rose-300">
+                      <span className="text-lg font-semibold font-mono-num text-rose-300">
                         {data.stats.blockedAttempts}
                       </span>
                     </div>
@@ -1566,10 +1566,10 @@ export const AdminPage: React.FC = () => {
                 <div className="royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div>
-                      <span className="text-xs text-[#F3D37A] font-bold">
+                      <span className="text-xs text-[#F3D37A] font-semibold">
                         مخزون جوائز التطبيق (دولاب حظ الدعوات)
                       </span>
-                      <p className="text-2xl sm:text-3xl font-extrabold font-mono-num text-emerald-300 mt-1">
+                      <p className="text-2xl sm:text-3xl font-semibold font-mono-num text-emerald-300 mt-1">
                         {(data.stats.appPrizePoolCoins ?? 0).toLocaleString('en-US')} كوينز
                       </p>
                       <p className="text-xs text-slate-400 mt-1">
@@ -1589,21 +1589,21 @@ export const AdminPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handlePrizePoolUpdate('add')}
-                        className="gold-btn min-h-[42px] rounded-xl px-4 text-xs font-bold cursor-pointer"
+                        className="gold-btn min-h-[42px] rounded-xl px-4 text-xs font-semibold cursor-pointer"
                       >
                         تعبئة المخزون (+)
                       </button>
                       <button
                         type="button"
                         onClick={() => handlePrizePoolUpdate('set')}
-                        className="min-h-[42px] rounded-xl px-4 text-xs font-bold bg-[#070913]/85 border border-[#D4AF37]/40 text-[#FCE9A6] hover:bg-[#D4AF37]/15 cursor-pointer"
+                        className="min-h-[42px] rounded-xl px-4 text-xs font-semibold bg-[#070913]/85 border border-[#D4AF37]/40 text-[#FCE9A6] hover:bg-[#D4AF37]/15 cursor-pointer"
                       >
                         تعيين الرصيد الدقيق
                       </button>
                       <button
                         type="button"
                         onClick={() => handlePrizePoolUpdate('add', 100000)}
-                        className="min-h-[42px] rounded-xl px-3.5 text-xs font-bold bg-emerald-950/60 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-900/60 cursor-pointer"
+                        className="min-h-[42px] rounded-xl px-3.5 text-xs font-semibold bg-emerald-950/60 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-900/60 cursor-pointer"
                       >
                         +100,000 سريع
                       </button>
@@ -1614,13 +1614,13 @@ export const AdminPage: React.FC = () => {
                 {/* Active Rooms Snapshot */}
                 <div className="royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-base font-extrabold text-[#F3D37A]">
+                    <h2 className="text-base font-semibold text-[#F3D37A]">
                       أبرز الغرف النشطة حالياً ({sortedActiveRooms.length})
                     </h2>
                     <button
                       type="button"
                       onClick={() => setTab('rooms_agencies')}
-                      className="text-xs font-bold text-[#FCE9A6] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#FCE9A6] hover:underline cursor-pointer"
                     >
                       عرض الكل والتثبيت ←
                     </button>
@@ -1640,9 +1640,9 @@ export const AdminPage: React.FC = () => {
                           >
                             <div className="min-w-0 space-y-0.5">
                               <div className="flex flex-wrap items-center gap-2">
-                                <p className="text-sm font-bold text-white truncate">{r.title}</p>
+                                <p className="text-sm font-semibold text-white truncate">{r.title}</p>
                                 {isPinned && (
-                                  <span className="rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/50 px-2 py-0.5 text-[10px] font-extrabold text-[#FCE9A6]">
+                                  <span className="rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/50 px-2 py-0.5 text-[10px] font-semibold text-[#FCE9A6]">
                                     مثبتة في حفلة 📌
                                   </span>
                                 )}
@@ -1656,7 +1656,7 @@ export const AdminPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => void handleTogglePinRoom(r, isPinned)}
-                                className={`min-h-[38px] rounded-xl px-3 text-xs font-bold border flex items-center gap-1.5 cursor-pointer ${
+                                className={`min-h-[38px] rounded-xl px-3 text-xs font-semibold border flex items-center gap-1.5 cursor-pointer ${
                                   isPinned
                                     ? 'bg-[#D4AF37] text-[#070913] border-[#FCE9A6]'
                                     : 'bg-white/5 border-[#D4AF37]/35 text-[#FCE9A6]'
@@ -1677,7 +1677,7 @@ export const AdminPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => void handleCloseRoom(r.id)}
-                                className="min-h-[38px] rounded-xl px-3 text-xs font-bold bg-rose-950/60 border border-rose-500/40 text-rose-200 hover:bg-rose-900/60 cursor-pointer flex items-center gap-1"
+                                className="min-h-[38px] rounded-xl px-3 text-xs font-semibold bg-rose-950/60 border border-rose-500/40 text-rose-200 hover:bg-rose-900/60 cursor-pointer flex items-center gap-1"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                                 <span>إغلاق</span>
@@ -1694,7 +1694,7 @@ export const AdminPage: React.FC = () => {
                   <div className="flex items-start gap-3">
                     <ShieldAlert className="w-5 h-5 mt-0.5 shrink-0 text-rose-300" />
                     <div className="space-y-1">
-                      <h2 className="text-base font-extrabold text-rose-200">
+                      <h2 className="text-base font-semibold text-rose-200">
                         منطقة التصفير الشامل
                       </h2>
                       <p className="text-xs leading-relaxed text-rose-100/80">
@@ -1706,7 +1706,7 @@ export const AdminPage: React.FC = () => {
                     </div>
                   </div>
                   <label className="block space-y-1.5">
-                    <span className="text-xs font-bold text-rose-100">
+                    <span className="text-xs font-semibold text-rose-100">
                       اكتب «تصفير شامل للتطبيق» لتفعيل الزر
                     </span>
                     <input
@@ -1723,7 +1723,7 @@ export const AdminPage: React.FC = () => {
                       resetPhrase.trim() !== 'تصفير شامل للتطبيق'
                     }
                     onClick={() => void handleApplicationReset()}
-                    className="min-h-[46px] rounded-xl bg-rose-700 px-5 text-sm font-extrabold text-white shadow-lg transition hover:bg-rose-600 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+                    className="min-h-[46px] rounded-xl bg-rose-700 px-5 text-sm font-semibold text-white shadow-lg transition hover:bg-rose-600 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {resettingApplication ? 'جارٍ تصفير البيانات...' : 'تصفير التطبيق'}
                   </button>
@@ -1752,7 +1752,7 @@ export const AdminPage: React.FC = () => {
                   <div className="flex items-center gap-2 text-[#FCE9A6]">
                     <MicIcon className="w-5 h-5" />
                     <div>
-                      <h2 className="text-base sm:text-lg font-extrabold">
+                      <h2 className="text-base sm:text-lg font-semibold">
                         طلبات التوثيق الصوتي للحسابات النسائية ({voiceRequestsToDisplay.length})
                       </h2>
                       <p className="text-xs text-slate-300">
@@ -1765,7 +1765,7 @@ export const AdminPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setVoiceFilter('pending')}
-                      className={`min-h-[38px] rounded-xl px-3.5 text-xs font-bold border cursor-pointer ${
+                      className={`min-h-[38px] rounded-xl px-3.5 text-xs font-semibold border cursor-pointer ${
                         voiceFilter === 'pending'
                           ? 'bg-pink-500 border-pink-300 text-white'
                           : 'bg-[#070913]/80 border-white/10 text-slate-300'
@@ -1776,7 +1776,7 @@ export const AdminPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setVoiceFilter('all')}
-                      className={`min-h-[38px] rounded-xl px-3.5 text-xs font-bold border cursor-pointer ${
+                      className={`min-h-[38px] rounded-xl px-3.5 text-xs font-semibold border cursor-pointer ${
                         voiceFilter === 'all'
                           ? 'bg-[#D4AF37] border-[#FCE9A6] text-[#070913]'
                           : 'bg-[#070913]/80 border-white/10 text-slate-300'
@@ -1802,7 +1802,7 @@ export const AdminPage: React.FC = () => {
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <h3 className="text-sm sm:text-base font-extrabold text-white truncate">
+                            <h3 className="text-sm sm:text-base font-semibold text-white truncate">
                               {reqItem.displayName}
                             </h3>
                             <p className="text-xs text-slate-300 truncate" dir="ltr">
@@ -1814,7 +1814,7 @@ export const AdminPage: React.FC = () => {
                           </div>
 
                           <span
-                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold shrink-0 border ${
+                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold shrink-0 border ${
                               reqItem.status === 'approved'
                                 ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200'
                                 : reqItem.status === 'rejected'
@@ -1844,7 +1844,7 @@ export const AdminPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => void handleApproveFemaleVoice(reqItem.id)}
-                                className="flex-1 sm:flex-initial min-h-[42px] rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/60 px-4 text-xs font-extrabold text-white cursor-pointer transition flex items-center justify-center gap-1.5"
+                                className="flex-1 sm:flex-initial min-h-[42px] rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/60 px-4 text-xs font-semibold text-white cursor-pointer transition flex items-center justify-center gap-1.5"
                               >
                                 <CheckCircle2 className="w-4 h-4" />
                                 <span>موافقة (منح الشارة)</span>
@@ -1852,7 +1852,7 @@ export const AdminPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => void handleRejectFemaleVoice(reqItem.id)}
-                                className="flex-1 sm:flex-initial min-h-[42px] rounded-xl bg-rose-700 hover:bg-rose-600 border border-rose-400/60 px-4 text-xs font-extrabold text-white cursor-pointer transition flex items-center justify-center gap-1.5"
+                                className="flex-1 sm:flex-initial min-h-[42px] rounded-xl bg-rose-700 hover:bg-rose-600 border border-rose-400/60 px-4 text-xs font-semibold text-white cursor-pointer transition flex items-center justify-center gap-1.5"
                               >
                                 <Ban className="w-4 h-4" />
                                 <span>رفض</span>
@@ -1876,7 +1876,7 @@ export const AdminPage: React.FC = () => {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-[#FCE9A6]">
                     <AgencyIcon className="w-5 h-5" />
-                    <h2 className="text-base sm:text-lg font-extrabold">
+                    <h2 className="text-base sm:text-lg font-semibold">
                       طلبات الوكالات ({pendingAgencyRequestCount} معلّق)
                     </h2>
                   </div>
@@ -1897,7 +1897,7 @@ export const AdminPage: React.FC = () => {
                         <article key={request.id} className="py-4 space-y-3">
                           <div className="flex items-start justify-between gap-3">
                             <div className="space-y-1.5">
-                              <h3 className="text-sm font-extrabold text-white">
+                              <h3 className="text-sm font-semibold text-white">
                                 {request.agencyName}
                               </h3>
                               <p className="text-xs leading-5 text-slate-300">
@@ -1905,7 +1905,7 @@ export const AdminPage: React.FC = () => {
                               </p>
                               <p className="text-xs text-slate-300">
                                 مقدّم الطلب:{' '}
-                                <span className="font-bold text-white">
+                                <span className="font-semibold text-white">
                                   {requestOwner?.displayName || 'مستخدم غير معروف'}
                                 </span>
                                 {' · '}
@@ -1915,13 +1915,13 @@ export const AdminPage: React.FC = () => {
                               </p>
                               <p className="text-xs text-slate-300">
                                 التواصل:{' '}
-                                <span className="font-bold text-white" dir="auto">
+                                <span className="font-semibold text-white" dir="auto">
                                   {request.whatsappOrContact}
                                 </span>
                               </p>
                             </div>
                             <span
-                              className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-extrabold ${
+                              className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
                                 request.status === 'pending'
                                   ? 'bg-amber-500/15 text-amber-200'
                                   : request.status === 'approved'
@@ -1944,7 +1944,7 @@ export const AdminPage: React.FC = () => {
                                 onClick={() =>
                                   void handleReviewAgencyRequest(request.id, 'approved')
                                 }
-                                className="min-h-[42px] rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/60 px-4 text-xs font-extrabold text-white disabled:opacity-50 cursor-pointer"
+                                className="min-h-[42px] rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/60 px-4 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer"
                               >
                                 {reviewingAgencyRequestId === request.id
                                   ? 'جارٍ التنفيذ...'
@@ -1956,7 +1956,7 @@ export const AdminPage: React.FC = () => {
                                 onClick={() =>
                                   void handleReviewAgencyRequest(request.id, 'rejected')
                                 }
-                                className="min-h-[42px] rounded-xl bg-rose-700 hover:bg-rose-600 border border-rose-400/60 px-4 text-xs font-extrabold text-white disabled:opacity-50 cursor-pointer"
+                                className="min-h-[42px] rounded-xl bg-rose-700 hover:bg-rose-600 border border-rose-400/60 px-4 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer"
                               >
                                 رفض الطلب
                               </button>
@@ -1978,7 +1978,7 @@ export const AdminPage: React.FC = () => {
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-[#FCE9A6]">
                       <AgencyIcon className="w-5 h-5" />
-                      <h2 className="text-base sm:text-lg font-extrabold">
+                      <h2 className="text-base sm:text-lg font-semibold">
                         طلبات تأسيس الوكالات ({pendingAgencyAppsCount})
                       </h2>
                     </div>
@@ -1996,20 +1996,20 @@ export const AdminPage: React.FC = () => {
                         .map((agency) => (
                           <article key={agency.id} className="py-4 space-y-3">
                             <div className="space-y-1.5">
-                              <h3 className="text-sm font-extrabold text-white">
+                              <h3 className="text-sm font-semibold text-white">
                                 {agency.name}
                               </h3>
                               <p className="text-xs leading-5 text-slate-300">
                                 {agency.description || 'لا يوجد وصف.'}
                               </p>
                               <p className="text-xs text-slate-300">
-                                صاحب الطلب: <span className="font-bold text-white">{agency.ownerName}</span>
+                                صاحب الطلب: <span className="font-semibold text-white">{agency.ownerName}</span>
                                 {' · '}
                                 <span className="font-mono-num text-[#FCE9A6]" dir="ltr">
                                   {agency.ownerId}
                                 </span>
                                 {' · الدولة: '}
-                                <span className="font-bold text-white">
+                                <span className="font-semibold text-white">
                                   {data?.settings.userMeta?.[agency.ownerId]?.country || 'غير محددة'}
                                 </span>
                               </p>
@@ -2021,7 +2021,7 @@ export const AdminPage: React.FC = () => {
                                 onClick={() =>
                                   void handleReviewAgencyApplication(agency.id, 'approved')
                                 }
-                                className="min-h-[42px] rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/60 px-4 text-xs font-extrabold text-white disabled:opacity-50 cursor-pointer"
+                                className="min-h-[42px] rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/60 px-4 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer"
                               >
                                 {reviewingAgencyId === agency.id
                                   ? 'جارٍ التنفيذ...'
@@ -2033,7 +2033,7 @@ export const AdminPage: React.FC = () => {
                                 onClick={() =>
                                   void handleReviewAgencyApplication(agency.id, 'rejected')
                                 }
-                                className="min-h-[42px] rounded-xl bg-rose-700 hover:bg-rose-600 border border-rose-400/60 px-4 text-xs font-extrabold text-white disabled:opacity-50 cursor-pointer"
+                                className="min-h-[42px] rounded-xl bg-rose-700 hover:bg-rose-600 border border-rose-400/60 px-4 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer"
                               >
                                 رفض الطلب ✕
                               </button>
@@ -2050,7 +2050,7 @@ export const AdminPage: React.FC = () => {
                     <div className="flex items-center gap-2 text-[#FCE9A6]">
                       <PartyIcon className="w-5 h-5" />
                       <div>
-                        <h2 className="text-base sm:text-lg font-extrabold">
+                        <h2 className="text-base sm:text-lg font-semibold">
                           الغرف النشطة حالياً ({sortedActiveRooms.length})
                         </h2>
                         <p className="text-xs text-slate-300">
@@ -2087,17 +2087,17 @@ export const AdminPage: React.FC = () => {
                               />
                               <div className="min-w-0 flex-1 space-y-1">
                                 <div className="flex flex-wrap items-center gap-1.5">
-                                  <h3 className="text-sm font-extrabold text-white truncate">
+                                  <h3 className="text-sm font-semibold text-white truncate">
                                     {r.title}
                                   </h3>
                                   {isPinned && (
-                                    <span className="rounded-lg bg-[#D4AF37] text-[#070913] px-2 py-0.5 text-[10px] font-black">
+                                    <span className="rounded-lg bg-[#D4AF37] text-[#070913] px-2 py-0.5 text-[10px] font-semibold">
                                       مثبتة في حفلة 📌
                                     </span>
                                   )}
                                 </div>
                                 <p className="text-xs text-slate-300 truncate">
-                                  المضيف: <span className="text-[#FCE9A6] font-bold">{r.hostName}</span> ·{' '}
+                                  المضيف: <span className="text-[#FCE9A6] font-semibold">{r.hostName}</span> ·{' '}
                                   <span className="text-slate-400">{r.category}</span>
                                 </p>
                                 <p className="text-[11px] font-mono-num text-slate-400">
@@ -2111,7 +2111,7 @@ export const AdminPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => void handleTogglePinRoom(r, isPinned)}
-                                className={`flex-1 min-h-[42px] rounded-xl px-3.5 text-xs font-extrabold border flex items-center justify-center gap-1.5 cursor-pointer transition ${
+                                className={`flex-1 min-h-[42px] rounded-xl px-3.5 text-xs font-semibold border flex items-center justify-center gap-1.5 cursor-pointer transition ${
                                   isPinned
                                     ? 'bg-[#D4AF37] text-[#070913] border-[#FCE9A6]'
                                     : 'bg-[#D4AF37]/15 text-[#FCE9A6] border-[#D4AF37]/45 hover:bg-[#D4AF37]/25'
@@ -2133,7 +2133,7 @@ export const AdminPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => void handleCloseRoom(r.id)}
-                                className="min-h-[42px] rounded-xl px-4 text-xs font-extrabold bg-rose-950/75 hover:bg-rose-900 border border-rose-500/45 text-rose-200 flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                                className="min-h-[42px] rounded-xl px-4 text-xs font-semibold bg-rose-950/75 hover:bg-rose-900 border border-rose-500/45 text-rose-200 flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
                               >
                                 <Trash2 className="w-4 h-4" />
                                 <span>إغلاق الغرفة</span>
@@ -2151,7 +2151,7 @@ export const AdminPage: React.FC = () => {
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-[#FCE9A6]">
                       <UserCheck className="w-5 h-5 text-emerald-300" />
-                      <h2 className="text-base font-bold">
+                      <h2 className="text-base font-semibold">
                         طلبات انضمام المضيفين للوكالات ({data.hostJoinApplications?.length || 0})
                       </h2>
                     </div>
@@ -2171,14 +2171,14 @@ export const AdminPage: React.FC = () => {
                         >
                           <div className="space-y-1 min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-sm font-extrabold text-white">
+                              <span className="text-sm font-semibold text-white">
                                 {app.displayName}
                               </span>
-                              <span className="text-xs font-bold text-[#FCE9A6]">
+                              <span className="text-xs font-semibold text-[#FCE9A6]">
                                 ← وكالة: {app.agencyName}
                               </span>
                               <span
-                                className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold border ${
+                                className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold border ${
                                   app.status === 'approved'
                                     ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200'
                                     : app.status === 'rejected'
@@ -2204,14 +2204,14 @@ export const AdminPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => void handleReviewHostApp(app.id, 'approved')}
-                                className="min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/60 px-4 py-1.5 text-xs font-extrabold text-white cursor-pointer"
+                                className="min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/60 px-4 py-1.5 text-xs font-semibold text-white cursor-pointer"
                               >
                                 قبول واعتماد كمضيف
                               </button>
                               <button
                                 type="button"
                                 onClick={() => void handleReviewHostApp(app.id, 'rejected')}
-                                className="min-h-[40px] rounded-xl bg-rose-700 hover:bg-rose-600 border border-rose-400/60 px-4 py-1.5 text-xs font-extrabold text-white cursor-pointer"
+                                className="min-h-[40px] rounded-xl bg-rose-700 hover:bg-rose-600 border border-rose-400/60 px-4 py-1.5 text-xs font-semibold text-white cursor-pointer"
                               >
                                 رفض
                               </button>
@@ -2229,7 +2229,7 @@ export const AdminPage: React.FC = () => {
                     <div className="flex items-center gap-2 text-[#F3D37A]">
                       <CoinIcon className="w-5 h-5" />
                       <div>
-                        <h2 className="text-base font-bold">
+                        <h2 className="text-base font-semibold">
                           كشف رواتب المضيفين المستحقة ({payrollMonth}) · {payrollRoster.length}
                         </h2>
                         <p className="text-xs text-slate-400 mt-1">
@@ -2256,13 +2256,13 @@ export const AdminPage: React.FC = () => {
                       <table className="w-full min-w-[1050px] text-right text-xs">
                         <thead className="bg-[#070913]/80 text-[#FCE9A6]">
                           <tr>
-                            <th className="px-3 py-3 font-bold">المستخدم / ID</th>
-                            <th className="px-3 py-3 font-bold">ألماس الشهر / التارغت</th>
-                            <th className="px-3 py-3 font-bold">الكوينز المشحونة هذا الشهر</th>
-                            <th className="px-3 py-3 font-bold">حد الصرف USDT</th>
-                            <th className="px-3 py-3 font-bold">الراتب المقترح</th>
-                            <th className="px-3 py-3 font-bold">عنوان TRC20</th>
-                            <th className="px-3 py-3 font-bold">إجراء الصرف</th>
+                            <th className="px-3 py-3 font-semibold">المستخدم / ID</th>
+                            <th className="px-3 py-3 font-semibold">ألماس الشهر / التارغت</th>
+                            <th className="px-3 py-3 font-semibold">الكوينز المشحونة هذا الشهر</th>
+                            <th className="px-3 py-3 font-semibold">حد الصرف USDT</th>
+                            <th className="px-3 py-3 font-semibold">الراتب المقترح</th>
+                            <th className="px-3 py-3 font-semibold">عنوان TRC20</th>
+                            <th className="px-3 py-3 font-semibold">إجراء الصرف</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[#D4AF37]/10">
@@ -2270,7 +2270,7 @@ export const AdminPage: React.FC = () => {
                             ({ member, monthlyDiamonds, targetDiamonds, chargedCoins, rechargeCapUsdt, salaryUsdt, payrollPaid, walletAddress }) => (
                               <tr key={member.id} className="text-slate-200">
                                 <td className="px-3 py-3">
-                                  <div className="font-bold text-white">{member.displayName}</div>
+                                  <div className="font-semibold text-white">{member.displayName}</div>
                                   <div
                                     className="mt-1 max-w-[190px] truncate font-mono-num text-[10px] text-slate-400"
                                     dir="ltr"
@@ -2321,7 +2321,7 @@ export const AdminPage: React.FC = () => {
                                     disabled={salaryUsdt <= 0 || payrollPaid}
                                     onClick={() => void handlePayHostPayroll(member, salaryUsdt)}
                                     title={payrollPaid ? 'تم تسجيل صرف راتب الشهر' : 'تأكيد التحويل الخارجي وتسجيله'}
-                                    className="rounded-xl border border-emerald-500/40 bg-emerald-700/80 px-3 py-2 text-[11px] font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
+                                    className="rounded-xl border border-emerald-500/40 bg-emerald-700/80 px-3 py-2 text-[11px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-45"
                                   >
                                     {payrollPaid ? 'تم الصرف ✓' : 'تأكيد الصرف'}
                                   </button>
@@ -2339,7 +2339,7 @@ export const AdminPage: React.FC = () => {
                 <section className="royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
                   <div className="flex items-center gap-2 text-[#F3D37A]">
                     <AgencyIcon className="w-5 h-5" />
-                    <h2 className="text-base font-bold">
+                    <h2 className="text-base font-semibold">
                       اعتماد الوكالات وتعديل نسب العمولة ({data.agencies.length})
                     </h2>
                   </div>
@@ -2393,14 +2393,14 @@ export const AdminPage: React.FC = () => {
                           >
                             <div className="space-y-1">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-sm font-extrabold text-white">
+                                <span className="text-sm font-semibold text-white">
                                   {ag.name}
                                 </span>
                                 <span className="text-xs font-mono-num text-[#FCE9A6]">
                                   ({ag.code})
                                 </span>
                                 <span
-                                  className={`text-[11px] font-bold ${
+                                  className={`text-[11px] font-semibold ${
                                     status === 'approved'
                                       ? 'text-emerald-300'
                                       : status === 'suspended'
@@ -2425,15 +2425,15 @@ export const AdminPage: React.FC = () => {
                                 المضيفين: {ag.totalHostDiamonds.toLocaleString('en-US')} <DiamondIcon className="inline h-3 w-3" /> · عمولة
                                 منصرفة: {ag.totalCommissionDiamonds.toLocaleString('en-US')} <DiamondIcon className="inline h-3 w-3" /> ·
                                 مستحق مقترح:{' '}
-                                <span className="text-emerald-300 font-bold">
+                                <span className="text-emerald-300 font-semibold">
                                   {suggestedPending.toLocaleString('en-US')} <DiamondIcon className="inline h-3 w-3" />
                                 </span>
                                 {' '}· ألماس المضيفين هذا الشهر:{' '}
-                                <span className="text-sky-200 font-bold">
+                                <span className="text-sky-200 font-semibold">
                                   {monthlyAgencyDiamonds.toLocaleString('en-US')} <DiamondIcon className="inline h-3 w-3" />
                                 </span>
                                 {' '}· عمولة الشهر:{' '}
-                                <span className="text-emerald-300 font-bold">
+                                <span className="text-emerald-300 font-semibold">
                                   {monthlyAgencyCommission.toLocaleString('en-US')} <DiamondIcon className="inline h-3 w-3" />
                                 </span>
                               </p>
@@ -2464,7 +2464,7 @@ export const AdminPage: React.FC = () => {
                                         Math.max(0, Math.min(50, Number(pctDraft) || 0)) / 100,
                                     })
                                   }
-                                  className="text-[11px] font-bold text-[#F3D37A] hover:text-white px-1.5 cursor-pointer"
+                                  className="text-[11px] font-semibold text-[#F3D37A] hover:text-white px-1.5 cursor-pointer"
                                 >
                                   حفظ
                                 </button>
@@ -2474,7 +2474,7 @@ export const AdminPage: React.FC = () => {
                                 type="button"
                                 disabled={monthlyAgencyCommission <= 0 || monthlyCommissionPaid}
                                 onClick={() => void handlePayoutAgencyCommission(ag.id)}
-                                className="rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-45 px-2.5 py-2 text-[11px] font-extrabold text-white cursor-pointer"
+                                className="rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-45 px-2.5 py-2 text-[11px] font-semibold text-white cursor-pointer"
                               >
                                 {monthlyCommissionPaid ? 'تم صرف عمولة الشهر ✓' : 'صرف عمولة الشهر'}
                               </button>
@@ -2485,7 +2485,7 @@ export const AdminPage: React.FC = () => {
                                   onClick={() =>
                                     void handleUpdateAgency(ag.id, { status: 'approved' })
                                   }
-                                  className="gold-btn min-h-[38px] rounded-xl px-3.5 text-xs font-bold cursor-pointer"
+                                  className="gold-btn min-h-[38px] rounded-xl px-3.5 text-xs font-semibold cursor-pointer"
                                 >
                                   إعادة تفعيل الوكالة
                                 </button>
@@ -2495,7 +2495,7 @@ export const AdminPage: React.FC = () => {
                                   onClick={() =>
                                     void handleUpdateAgency(ag.id, { status: 'suspended' })
                                   }
-                                  className="min-h-[38px] rounded-xl px-3.5 text-xs font-bold bg-rose-950/60 border border-rose-500/40 text-rose-200 cursor-pointer"
+                                  className="min-h-[38px] rounded-xl px-3.5 text-xs font-semibold bg-rose-950/60 border border-rose-500/40 text-rose-200 cursor-pointer"
                                 >
                                   تعليق الوكالة
                                 </button>
@@ -2509,7 +2509,7 @@ export const AdminPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => void handleDeleteAgency(ag.id, ag.name)}
-                                className="min-h-[38px] rounded-xl border border-rose-500/50 bg-rose-950/75 px-3.5 text-xs font-bold text-rose-100 hover:bg-rose-900"
+                                className="min-h-[38px] rounded-xl border border-rose-500/50 bg-rose-950/75 px-3.5 text-xs font-semibold text-rose-100 hover:bg-rose-900"
                               >
                                 <Trash2 className="ml-1 inline h-3.5 w-3.5" />
                                 حذف الوكالة نهائياً
@@ -2527,7 +2527,7 @@ export const AdminPage: React.FC = () => {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-2 text-[#F3D37A]">
                       <UserCheck className="w-5 h-5" />
-                      <h2 className="text-base font-bold">اعتماد المضيفين والوكلاء وتعيين الوكالة</h2>
+                      <h2 className="text-base font-semibold">اعتماد المضيفين والوكلاء وتعيين الوكالة</h2>
                     </div>
                     <input
                       type="text"
@@ -2545,7 +2545,7 @@ export const AdminPage: React.FC = () => {
                         className="py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3"
                       >
                         <div className="space-y-1">
-                          <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-white">
+                          <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-white">
                             <span>{u.displayName}</span>
                             {u.hostBadge && (
                               <span className="text-xs text-[#FCE9A6]">· {u.hostBadge}</span>
@@ -2589,14 +2589,14 @@ export const AdminPage: React.FC = () => {
                                 agencyId: hostAgencyDrafts[u.id] || null,
                               })
                             }
-                            className="min-h-[38px] rounded-xl px-3 text-xs font-bold bg-[#D4AF37]/18 border border-[#D4AF37]/40 text-[#FCE9A6] cursor-pointer disabled:opacity-45"
+                            className="min-h-[38px] rounded-xl px-3 text-xs font-semibold bg-[#D4AF37]/18 border border-[#D4AF37]/40 text-[#FCE9A6] cursor-pointer disabled:opacity-45"
                           >
                             ربط بالوكالة
                           </button>
                           <button
                             type="button"
                             onClick={() => void handleHostApproval(u.id, { isHost: !u.isHost })}
-                            className={`min-h-[38px] rounded-xl px-3 text-xs font-bold border cursor-pointer ${
+                            className={`min-h-[38px] rounded-xl px-3 text-xs font-semibold border cursor-pointer ${
                               u.isHost
                                 ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-200'
                                 : 'bg-white/5 border-white/15 text-slate-200'
@@ -2609,7 +2609,7 @@ export const AdminPage: React.FC = () => {
                             onClick={() =>
                               void handleHostApproval(u.id, { isAgent: !u.isAgent })
                             }
-                            className={`min-h-[38px] rounded-xl px-3 text-xs font-bold border cursor-pointer ${
+                            className={`min-h-[38px] rounded-xl px-3 text-xs font-semibold border cursor-pointer ${
                               u.isAgent
                                 ? 'bg-[#D4AF37] text-[#070913] border-[#FCE9A6]'
                                 : 'bg-white/5 border-[#D4AF37]/30 text-[#FCE9A6]'
@@ -2640,7 +2640,7 @@ export const AdminPage: React.FC = () => {
             {tab === 'usdt' && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <section className="royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
-                  <h2 className="text-base font-bold text-[#F3D37A]">
+                  <h2 className="text-base font-semibold text-[#F3D37A]">
                     طلبات الشحن ({data.usdtDeposits.length + shamCashDeposits.length})
                   </h2>
                   {data.usdtDeposits.length + shamCashDeposits.length === 0 ? (
@@ -2653,13 +2653,13 @@ export const AdminPage: React.FC = () => {
                         <div key={dep.id} className="py-4 space-y-2.5 text-xs">
                           <div className="flex items-start justify-between gap-3">
                             <div className="space-y-1 min-w-0">
-                              <p className="font-bold text-white text-sm">
+                              <p className="font-semibold text-white text-sm">
                                 {dep.userDisplayName} ·{' '}
                                 <span className="text-[#FCE9A6] font-mono-num">
                                   ${dep.amountUsdt} USDT
                                 </span>
                               </p>
-                              <span className="inline-flex rounded-full border border-sky-400/30 bg-sky-950/40 px-2 py-0.5 text-[10px] font-bold text-sky-200">
+                              <span className="inline-flex rounded-full border border-sky-400/30 bg-sky-950/40 px-2 py-0.5 text-[10px] font-semibold text-sky-200">
                                 USDT · TRC20
                               </span>
                               <p className="text-slate-300 font-mono-num">
@@ -2695,21 +2695,21 @@ export const AdminPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => void handleApproveDeposit(dep.id)}
-                                className="gold-btn min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer"
+                                className="gold-btn min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
                               >
                                 تأكيد الشحن ومنح المكافآت
                               </button>
                               <button
                                 type="button"
                                 onClick={() => void handleRejectDeposit(dep.id)}
-                                className="min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-bold bg-rose-950/60 border border-rose-500/40 text-rose-200 cursor-pointer"
+                                className="min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-rose-950/60 border border-rose-500/40 text-rose-200 cursor-pointer"
                               >
                                 رفض
                               </button>
                             </div>
                           ) : (
                             <p
-                              className={`font-bold ${
+                              className={`font-semibold ${
                                 dep.status === 'approved' ? 'text-emerald-300' : 'text-rose-300'
                               }`}
                             >
@@ -2721,14 +2721,14 @@ export const AdminPage: React.FC = () => {
                       {shamCashDeposits.map((request) => (
                         <div key={request.id} className="py-4 space-y-2.5 text-xs">
                           <div className="space-y-1">
-                            <p className="font-bold text-white text-sm">
+                            <p className="font-semibold text-white text-sm">
                               {request.userDisplayName} ·{' '}
                               <span className="text-[#FCE9A6] font-mono-num">
                                 {request.amount.toLocaleString('en-US')}{' '}
                                 {request.currency === 'USD' ? 'دولار' : 'ليرة سورية'}
                               </span>
                             </p>
-                            <span className="inline-flex rounded-full border border-emerald-400/30 bg-emerald-950/40 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
+                            <span className="inline-flex rounded-full border border-emerald-400/30 bg-emerald-950/40 px-2 py-0.5 text-[10px] font-semibold text-emerald-200">
                               شام كاش
                             </span>
                             <p className="text-[11px] text-slate-300">
@@ -2761,21 +2761,21 @@ export const AdminPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => void handleReviewShamCashRequest(request, 'approved')}
-                                className="gold-btn min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer"
+                                className="gold-btn min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
                               >
                                 {request.type === 'deposit' ? 'اعتماد الشحن وإضافة الرصيد' : 'تأكيد السحب وخصم الرصيد'}
                               </button>
                               <button
                                 type="button"
                                 onClick={() => void handleReviewShamCashRequest(request, 'rejected')}
-                                className="min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-bold bg-rose-950/60 border border-rose-500/40 text-rose-200 cursor-pointer"
+                                className="min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-rose-950/60 border border-rose-500/40 text-rose-200 cursor-pointer"
                               >
                                 رفض
                               </button>
                             </div>
                           ) : (
                             <p
-                              className={`font-bold ${
+                              className={`font-semibold ${
                                 request.status === 'approved'
                                   ? 'text-emerald-300'
                                   : 'text-rose-300'
@@ -2791,7 +2791,7 @@ export const AdminPage: React.FC = () => {
                 </section>
 
                 <section className="royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
-                  <h2 className="text-base font-bold text-[#F3D37A]">
+                  <h2 className="text-base font-semibold text-[#F3D37A]">
                     طلبات السحب ({data.usdtWithdrawals.length + shamCashWithdrawals.length})
                   </h2>
                   {data.usdtWithdrawals.length + shamCashWithdrawals.length === 0 ? (
@@ -2803,13 +2803,13 @@ export const AdminPage: React.FC = () => {
                       {data.usdtWithdrawals.map((wd) => (
                         <div key={wd.id} className="py-4 space-y-2.5 text-xs">
                           <div className="space-y-1">
-                            <p className="font-bold text-white text-sm">
+                            <p className="font-semibold text-white text-sm">
                               {wd.userDisplayName} ({wd.userRoleLabel}) ·{' '}
                               <span className="text-emerald-300 font-mono-num">
                                 {wd.amountUsdt} USDT
                               </span>
                             </p>
-                            <span className="inline-flex rounded-full border border-sky-400/30 bg-sky-950/40 px-2 py-0.5 text-[10px] font-bold text-sky-200">
+                            <span className="inline-flex rounded-full border border-sky-400/30 bg-sky-950/40 px-2 py-0.5 text-[10px] font-semibold text-sky-200">
                               USDT · TRC20
                             </span>
                             <p className="text-slate-300 font-mono-num">
@@ -2829,21 +2829,21 @@ export const AdminPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => void handleApproveWithdrawal(wd.id)}
-                                className="gold-btn min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer"
+                                className="gold-btn min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
                               >
                                 تأكيد التحويل
                               </button>
                               <button
                                 type="button"
                                 onClick={() => void handleRejectWithdrawal(wd.id)}
-                                className="min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-bold bg-rose-950/60 border border-rose-500/40 text-rose-200 cursor-pointer"
+                                className="min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-rose-950/60 border border-rose-500/40 text-rose-200 cursor-pointer"
                               >
                                 رفض وإرجاع الرصيد
                               </button>
                             </div>
                           ) : (
                             <p
-                              className={`font-bold ${
+                              className={`font-semibold ${
                                 wd.status === 'approved' ? 'text-emerald-300' : 'text-rose-300'
                               }`}
                             >
@@ -2855,13 +2855,13 @@ export const AdminPage: React.FC = () => {
                       {shamCashWithdrawals.map((request) => (
                         <div key={request.id} className="py-4 space-y-2.5 text-xs">
                           <div className="space-y-1">
-                            <p className="font-bold text-white text-sm">
+                            <p className="font-semibold text-white text-sm">
                               {request.userDisplayName} ·{' '}
                               <span className="text-emerald-300 font-mono-num">
                                 {request.amount.toLocaleString('en-US')} شام كاش
                               </span>
                             </p>
-                            <span className="inline-flex rounded-full border border-emerald-400/30 bg-emerald-950/40 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
+                            <span className="inline-flex rounded-full border border-emerald-400/30 bg-emerald-950/40 px-2 py-0.5 text-[10px] font-semibold text-emerald-200">
                               شام كاش
                             </span>
                             <p className="text-[11px] text-[#FCE9A6] font-mono-num break-all" dir="ltr">
@@ -2873,21 +2873,21 @@ export const AdminPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => void handleReviewShamCashRequest(request, 'approved')}
-                                className="gold-btn min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer"
+                                className="gold-btn min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
                               >
                                 تأكيد التحويل
                               </button>
                               <button
                                 type="button"
                                 onClick={() => void handleReviewShamCashRequest(request, 'rejected')}
-                                className="min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-bold bg-rose-950/60 border border-rose-500/40 text-rose-200 cursor-pointer"
+                                className="min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold bg-rose-950/60 border border-rose-500/40 text-rose-200 cursor-pointer"
                               >
                                 رفض الطلب
                               </button>
                             </div>
                           ) : (
                             <p
-                              className={`font-bold ${
+                              className={`font-semibold ${
                                 request.status === 'approved'
                                   ? 'text-emerald-300'
                                   : 'text-rose-300'
@@ -2911,7 +2911,7 @@ export const AdminPage: React.FC = () => {
                   onSubmit={handleCreateCompetition}
                   className="lg:col-span-5 royal-glass rounded-3xl p-5 sm:p-6 space-y-4"
                 >
-                  <h2 className="text-base font-bold text-[#F3D37A] flex items-center gap-2">
+                  <h2 className="text-base font-semibold text-[#F3D37A] flex items-center gap-2">
                     <Plus className="w-4 h-4" />
                     <span>إطلاق مسابقة ملكية جديدة</span>
                   </h2>
@@ -2965,7 +2965,7 @@ export const AdminPage: React.FC = () => {
                 </form>
 
                 <section className="lg:col-span-7 royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
-                  <h2 className="text-base font-bold text-[#F3D37A] flex items-center gap-2">
+                  <h2 className="text-base font-semibold text-[#F3D37A] flex items-center gap-2">
                     <TrophyIcon className="w-4 h-4" />
                     <span>المسابقات الحالية</span>
                   </h2>
@@ -2976,7 +2976,7 @@ export const AdminPage: React.FC = () => {
                         className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
                         <div>
-                          <p className="text-sm font-bold text-white">{comp.title}</p>
+                          <p className="text-sm font-semibold text-white">{comp.title}</p>
                           <p className="text-xs text-slate-400 font-mono-num">
                             المتسابقون: {comp.contestants.length} · الحالة:{' '}
                             {comp.status === 'live' ? 'جارية' : 'منتهية'}
@@ -3004,7 +3004,7 @@ export const AdminPage: React.FC = () => {
                   onSubmit={(e) => void handleSaveGrandCompetition(e)}
                   className="lg:col-span-7 royal-glass rounded-3xl p-5 sm:p-6 space-y-4"
                 >
-                  <h2 className="text-base font-bold text-[#F3D37A] flex items-center gap-2">
+                  <h2 className="text-base font-semibold text-[#F3D37A] flex items-center gap-2">
                     <TrophyIcon className="w-4 h-4" />
                     إعدادات مسابقة صدى الكبرى
                   </h2>
@@ -3016,7 +3016,7 @@ export const AdminPage: React.FC = () => {
                     ] as const
                   ).map(([key, label]) => (
                     <label key={key} className="block space-y-1.5">
-                      <span className="text-xs font-bold text-slate-200">{label}</span>
+                      <span className="text-xs font-semibold text-slate-200">{label}</span>
                       <textarea
                         required
                         rows={4}
@@ -3041,17 +3041,17 @@ export const AdminPage: React.FC = () => {
                 </form>
 
                 <section className="lg:col-span-5 royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
-                  <h2 className="text-base font-bold text-[#F3D37A]">مخزون اشتراكات الدورة</h2>
+                  <h2 className="text-base font-semibold text-[#F3D37A]">مخزون اشتراكات الدورة</h2>
                   <div className="rounded-2xl border border-white/10 bg-[#070913]/55 p-4 space-y-3">
                     <p className="text-xs text-slate-300">
                       إجمالي الاشتراكات الحالي
-                      <strong className="mt-1 block text-xl font-black text-white font-mono-num">
+                      <strong className="mt-1 block text-xl font-semibold text-white font-mono-num">
                         {(data.settings.grandCompetition?.totalSubscriptionsCoins || 0).toLocaleString('en-US')} كوينز
                       </strong>
                     </p>
                     <p className="text-xs text-slate-300">
                       مخزون الجوائز الصافي
-                      <strong className="mt-1 block text-lg font-black text-emerald-300 font-mono-num">
+                      <strong className="mt-1 block text-lg font-semibold text-emerald-300 font-mono-num">
                         {(data.settings.grandCompetition?.prizePoolCoins || 0).toLocaleString('en-US')} كوينز
                       </strong>
                     </p>
@@ -3060,7 +3060,7 @@ export const AdminPage: React.FC = () => {
                     type="button"
                     disabled={resettingGrandCompetition}
                     onClick={() => void handleResetGrandCompetitionCycle()}
-                    className="min-h-[42px] w-full rounded-xl border border-rose-500/40 bg-rose-950/50 px-4 text-xs font-bold text-rose-200 disabled:opacity-60"
+                    className="min-h-[42px] w-full rounded-xl border border-rose-500/40 bg-rose-950/50 px-4 text-xs font-semibold text-rose-200 disabled:opacity-60"
                   >
                     {resettingGrandCompetition ? 'جارٍ التصفير...' : 'تصفير المخزون وبدء دورة جديدة'}
                   </button>
@@ -3075,7 +3075,7 @@ export const AdminPage: React.FC = () => {
                   <section className="lg:col-span-5 royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
                     <div className="flex items-center gap-2 text-[#F3D37A]">
                       <FileSpreadsheet className="w-5 h-5" />
-                      <h2 className="text-base font-bold">استيراد وتصدير الأسئلة (CSV / Excel)</h2>
+                      <h2 className="text-base font-semibold">استيراد وتصدير الأسئلة (CSV / Excel)</h2>
                     </div>
                     <p className="text-xs text-slate-300 leading-relaxed">
                       صدّر بنك أسئلة البطولات الثقافية الحية إلى ملف Excel (.xlsx) أو CSV، أو ارفع
@@ -3093,7 +3093,7 @@ export const AdminPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={handleExportExcel}
-                        className="gold-btn min-h-[40px] rounded-xl px-3 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="gold-btn min-h-[40px] rounded-xl px-3 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>تصدير Excel</span>
@@ -3101,7 +3101,7 @@ export const AdminPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={handleExportCsv}
-                        className="min-h-[40px] rounded-xl px-3 text-xs font-bold bg-[#070913]/85 border border-[#D4AF37]/35 text-[#FCE9A6] flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="min-h-[40px] rounded-xl px-3 text-xs font-semibold bg-[#070913]/85 border border-[#D4AF37]/35 text-[#FCE9A6] flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>تصدير CSV</span>
@@ -3109,7 +3109,7 @@ export const AdminPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={handleDownloadTemplate}
-                        className="min-h-[40px] rounded-xl px-3 text-xs font-bold bg-white/5 border border-white/15 text-slate-200 flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="min-h-[40px] rounded-xl px-3 text-xs font-semibold bg-white/5 border border-white/15 text-slate-200 flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <FileSpreadsheet className="w-3.5 h-3.5" />
                         <span>قالب فارغ</span>
@@ -3117,14 +3117,14 @@ export const AdminPage: React.FC = () => {
                     </div>
 
                     <div className="space-y-2 pt-2 border-t border-[#D4AF37]/15">
-                      <label className="block text-xs font-bold text-slate-300">
+                      <label className="block text-xs font-semibold text-slate-300">
                         وضع الاستيراد
                       </label>
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           type="button"
                           onClick={() => setImportMode('append')}
-                          className={`min-h-[38px] rounded-xl text-xs font-bold border cursor-pointer ${
+                          className={`min-h-[38px] rounded-xl text-xs font-semibold border cursor-pointer ${
                             importMode === 'append'
                               ? 'bg-[#D4AF37] text-[#070913] border-[#FCE9A6]'
                               : 'bg-[#070913]/80 border-[#D4AF37]/25 text-slate-300'
@@ -3135,7 +3135,7 @@ export const AdminPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setImportMode('replace')}
-                          className={`min-h-[38px] rounded-xl text-xs font-bold border cursor-pointer ${
+                          className={`min-h-[38px] rounded-xl text-xs font-semibold border cursor-pointer ${
                             importMode === 'replace'
                               ? 'bg-rose-500 text-white border-rose-300'
                               : 'bg-[#070913]/80 border-[#D4AF37]/25 text-slate-300'
@@ -3160,7 +3160,7 @@ export const AdminPage: React.FC = () => {
                         className="min-h-[84px] rounded-2xl border border-dashed border-[#D4AF37]/45 bg-[#070913]/70 hover:bg-[#D4AF37]/8 flex flex-col items-center justify-center gap-1.5 p-4 text-center cursor-pointer transition"
                       >
                         <Upload className="w-5 h-5 text-[#D4AF37]" />
-                        <span className="text-xs font-bold text-[#FCE9A6]">
+                        <span className="text-xs font-semibold text-[#FCE9A6]">
                           {importingQuestions
                             ? 'جارٍ معالجة الملف...'
                             : 'رفع ملف Excel (.xlsx / .xls) أو CSV'}
@@ -3172,7 +3172,7 @@ export const AdminPage: React.FC = () => {
                     </div>
 
                     <form onSubmit={handleImportCsvPaste} className="space-y-2.5">
-                      <label className="block text-xs font-bold text-slate-300">
+                      <label className="block text-xs font-semibold text-slate-300">
                         أو الصق أسطر CSV مباشرة:
                       </label>
                       <textarea
@@ -3185,7 +3185,7 @@ export const AdminPage: React.FC = () => {
                       <button
                         type="submit"
                         disabled={importingQuestions || !csvPaste.trim()}
-                        className="gold-btn w-full min-h-[40px] rounded-xl text-xs font-bold cursor-pointer disabled:opacity-50"
+                        className="gold-btn w-full min-h-[40px] rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-50"
                       >
                         استيراد من النص المباشر
                       </button>
@@ -3194,7 +3194,7 @@ export const AdminPage: React.FC = () => {
 
                   <section className="lg:col-span-7 royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
                     <div className="flex items-center justify-between">
-                      <h2 className="text-base font-bold text-[#F3D37A]">
+                      <h2 className="text-base font-semibold text-[#F3D37A]">
                         بنك الأسئلة الحالي ({data.culturalQuestions.length})
                       </h2>
                       <span className="text-xs text-slate-400">مؤقت 8 ثوانٍ لمنع الغش</span>
@@ -3204,10 +3204,10 @@ export const AdminPage: React.FC = () => {
                         <div key={q.id} className="py-3.5 space-y-2 text-xs">
                           <div className="flex items-start justify-between gap-3">
                             <div className="space-y-1">
-                              <span className="text-[11px] font-bold text-[#FCE9A6]">
+                              <span className="text-[11px] font-semibold text-[#FCE9A6]">
                                 {q.category} · +{q.xpReward} XP · +{q.coinsReward} كوينز
                               </span>
-                              <p className="text-sm font-bold text-white">{q.question}</p>
+                              <p className="text-sm font-semibold text-white">{q.question}</p>
                             </div>
                             <button
                               type="button"
@@ -3224,7 +3224,7 @@ export const AdminPage: React.FC = () => {
                                 key={idx}
                                 className={`rounded-lg px-2.5 py-1.5 border text-[11px] truncate ${
                                   idx === q.correctIndex
-                                    ? 'border-emerald-400/50 bg-emerald-950/50 text-emerald-200 font-bold'
+                                    ? 'border-emerald-400/50 bg-emerald-950/50 text-emerald-200 font-semibold'
                                     : 'border-white/10 bg-white/5 text-slate-300'
                                 }`}
                               >
@@ -3246,7 +3246,7 @@ export const AdminPage: React.FC = () => {
                 className="royal-glass rounded-3xl p-5 sm:p-6 space-y-5"
               >
                 <div>
-                  <h2 className="text-base sm:text-lg font-extrabold text-[#FCE9A6]">
+                  <h2 className="text-base sm:text-lg font-semibold text-[#FCE9A6]">
                     الأسعار والاقتصاد
                   </h2>
                   <p className="mt-1 text-xs text-slate-400">
@@ -3291,7 +3291,7 @@ export const AdminPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={savingEconomy}
-                  className="gold-btn min-h-[44px] rounded-2xl px-6 text-sm font-extrabold inline-flex items-center gap-2 disabled:opacity-50"
+                  className="gold-btn min-h-[44px] rounded-2xl px-6 text-sm font-semibold inline-flex items-center gap-2 disabled:opacity-50"
                 >
                   <Save className="w-4 h-4" />
                   {savingEconomy ? 'جارٍ الحفظ...' : 'حفظ أسعار وإعدادات الاقتصاد'}
@@ -3305,7 +3305,7 @@ export const AdminPage: React.FC = () => {
                 <section className="royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
                   <div className="flex items-center gap-2 text-[#FCE9A6]">
                     <WalletIcon className="w-5 h-5" />
-                    <h2 className="text-sm font-extrabold">عناوين الدفع للإدارة</h2>
+                    <h2 className="text-sm font-semibold">عناوين الدفع للإدارة</h2>
                   </div>
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
                     <div className="space-y-2">
@@ -3352,7 +3352,7 @@ export const AdminPage: React.FC = () => {
                 <section className="royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
                   <div className="flex items-center gap-2 text-[#FCE9A6]">
                     <CoinIcon className="w-5 h-5" />
-                    <h2 className="text-sm font-extrabold">تارغت ورواتب المضيفين والوكلاء</h2>
+                    <h2 className="text-sm font-semibold">تارغت ورواتب المضيفين والوكلاء</h2>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                     <label className="space-y-1.5">
@@ -3429,7 +3429,7 @@ export const AdminPage: React.FC = () => {
                   <section className="royal-glass rounded-3xl p-5 space-y-3.5">
                     <div className="flex items-center gap-2 text-[#FCE9A6]">
                       <CoinIcon className="w-5 h-5" />
-                      <h2 className="text-sm font-extrabold">تكلفة الرسائل الخاصة</h2>
+                      <h2 className="text-sm font-semibold">تكلفة الرسائل الخاصة</h2>
                     </div>
 
                     <div className="space-y-2.5 text-xs">
@@ -3456,7 +3456,7 @@ export const AdminPage: React.FC = () => {
                   <section className="royal-glass rounded-3xl p-5 space-y-3.5">
                     <div className="flex items-center gap-2 text-[#FCE9A6]">
                       <Percent className="w-5 h-5 text-emerald-400" />
-                      <h2 className="text-sm font-extrabold">نسب عمولة الوكلاء</h2>
+                      <h2 className="text-sm font-semibold">نسب عمولة الوكلاء</h2>
                     </div>
 
                     <div className="space-y-2.5 text-xs">
@@ -3526,7 +3526,7 @@ export const AdminPage: React.FC = () => {
                   <section className="royal-glass rounded-3xl p-5 space-y-3.5">
                     <div className="flex items-center gap-2 text-[#FCE9A6]">
                       <DiamondIcon className="w-5 h-5" />
-                      <h2 className="text-sm font-extrabold">إعدادات الألماس والخاص ودولاب الغرف</h2>
+                      <h2 className="text-sm font-semibold">إعدادات الألماس والخاص ودولاب الغرف</h2>
                     </div>
 
                     <div className="space-y-2.5 text-xs">
@@ -3554,7 +3554,7 @@ export const AdminPage: React.FC = () => {
                         <label className="block text-slate-300 mb-1">
                           تكلفة الرسالة من الذكر إلى الأنثى دون متابعة متبادلة
                         </label>
-                        <div className="rounded-xl border border-[#D4AF37]/25 bg-[#070913]/85 px-3 py-2 text-sm font-mono-num font-extrabold text-[#FCE9A6]">
+                        <div className="rounded-xl border border-[#D4AF37]/25 bg-[#070913]/85 px-3 py-2 text-sm font-mono-num font-semibold text-[#FCE9A6]">
                           {settingsDraft.pmMessageCost.toLocaleString('en-US')} كوينز — الحالات الأخرى مجانية
                         </div>
                       </div>
@@ -3604,7 +3604,7 @@ export const AdminPage: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-[#FCE9A6]">
                         <Sparkles className="w-5 h-5 text-[#D4AF37]" />
-                        <h2 className="text-sm font-extrabold">احتمالات هدايا الحظ الثابتة</h2>
+                        <h2 className="text-sm font-semibold">احتمالات هدايا الحظ الثابتة</h2>
                       </div>
                     </div>
                     <p className="text-[11px] text-slate-400">
@@ -3626,7 +3626,7 @@ export const AdminPage: React.FC = () => {
                   <section className="royal-glass rounded-3xl p-5 space-y-3.5">
                     <div className="flex items-center gap-2 text-[#FCE9A6]">
                       <SettingsIcon className="w-5 h-5" />
-                      <h2 className="text-sm font-extrabold">فئات مكافآت الشحن المؤقتة (USDT)</h2>
+                      <h2 className="text-sm font-semibold">فئات مكافآت الشحن المؤقتة (USDT)</h2>
                     </div>
                     <div className="space-y-3 text-xs">
                       {settingsDraft.rechargeRewardTiers.map((tier, idx) => (
@@ -3635,7 +3635,7 @@ export const AdminPage: React.FC = () => {
                           className="rounded-2xl bg-[#070913]/75 border border-[#D4AF37]/25 p-3 space-y-2"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-[#FCE9A6]">
+                            <span className="font-semibold text-[#FCE9A6]">
                               {tier.frameName}
                               {tier.entryName ? ` + ${tier.entryName}` : ''}
                             </span>
@@ -3722,7 +3722,7 @@ export const AdminPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={savingSettings}
-                  className="gold-btn w-full sm:w-auto min-h-[46px] rounded-2xl px-8 py-3 text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="gold-btn w-full sm:w-auto min-h-[46px] rounded-2xl px-8 py-3 text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Save className="w-4 h-4" />
                   <span>
@@ -3736,7 +3736,7 @@ export const AdminPage: React.FC = () => {
             {tab === 'devices' && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <section className="royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
-                  <h2 className="text-base font-bold text-[#F3D37A]">
+                  <h2 className="text-base font-semibold text-[#F3D37A]">
                     الأجهزة المرتبطة (Device UUID)
                   </h2>
                   <div className="divide-y divide-[#D4AF37]/15">
@@ -3746,7 +3746,7 @@ export const AdminPage: React.FC = () => {
                         className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-white truncate" dir="ltr">
+                          <p className="text-xs font-semibold text-white truncate" dir="ltr">
                             {lock.boundEmail}
                           </p>
                           <p
@@ -3760,7 +3760,7 @@ export const AdminPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => void handleUnlockDevice(lock.device_uuid)}
-                            className="min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-bold bg-white/5 border border-[#D4AF37]/30 text-[#FCE9A6] hover:bg-white/10 cursor-pointer flex items-center gap-1"
+                            className="min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-semibold bg-white/5 border border-[#D4AF37]/30 text-[#FCE9A6] hover:bg-white/10 cursor-pointer flex items-center gap-1"
                           >
                             <Unlock className="w-3.5 h-3.5" />
                             <span>فك الارتباط</span>
@@ -3768,7 +3768,7 @@ export const AdminPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => void handleBlockDevice(lock)}
-                            className={`min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-bold border cursor-pointer ${
+                            className={`min-h-[38px] rounded-xl px-3 py-1.5 text-xs font-semibold border cursor-pointer ${
                               lock.isBlocked
                                 ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-200'
                                 : 'bg-rose-950/60 border-rose-500/40 text-rose-200'
@@ -3783,7 +3783,7 @@ export const AdminPage: React.FC = () => {
                 </section>
 
                 <section className="royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
-                  <h2 className="text-base font-bold text-[#F3D37A]">
+                  <h2 className="text-base font-semibold text-[#F3D37A]">
                     سجل الأمان ومحاولات التعدد
                   </h2>
                   {data.securityLogs.length === 0 ? (
@@ -3795,7 +3795,7 @@ export const AdminPage: React.FC = () => {
                       {data.securityLogs.map((log) => (
                         <div key={log.id} className="py-3 space-y-1 text-xs">
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-amber-300">{log.type}</span>
+                            <span className="font-semibold text-amber-300">{log.type}</span>
                             <span className="text-[11px] text-slate-500 font-mono-num">
                               {new Date(log.timestamp).toLocaleString('ar-EG')}
                             </span>
@@ -3833,7 +3833,7 @@ export const AdminPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setPreviewProof(null)}
-                className="gold-btn w-full min-h-[42px] rounded-xl text-xs font-bold cursor-pointer"
+                className="gold-btn w-full min-h-[42px] rounded-xl text-xs font-semibold cursor-pointer"
               >
                 إغلاق المعاينة
               </button>

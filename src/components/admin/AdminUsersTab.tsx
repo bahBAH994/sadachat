@@ -112,7 +112,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
               <Users className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-extrabold text-[#FCE9A6]">
+              <h2 className="text-base sm:text-lg font-semibold text-[#FCE9A6]">
                 إدارة المستخدمين ({filteredUsers.length} / {users.length})
               </h2>
               <p className="text-xs text-slate-400">
@@ -147,7 +147,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
               key={item.id}
               type="button"
               onClick={() => setFilter(item.id)}
-              className={`min-h-[38px] rounded-xl px-3.5 text-xs font-bold whitespace-nowrap shrink-0 border cursor-pointer transition ${
+              className={`min-h-[38px] rounded-xl px-3.5 text-xs font-semibold whitespace-nowrap shrink-0 border cursor-pointer transition ${
                 filter === item.id
                   ? 'bg-[#D4AF37] border-[#FCE9A6] text-[#070913]'
                   : 'bg-[#070913]/75 border-white/10 text-slate-300 hover:border-[#D4AF37]/40'
@@ -195,17 +195,17 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                     />
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <h3 className="text-sm sm:text-base font-extrabold text-white truncate max-w-[180px] sm:max-w-[230px]">
+                        <h3 className="text-sm sm:text-base font-semibold text-white truncate max-w-[180px] sm:max-w-[230px]">
                           {u.displayName}
                         </h3>
                         <span
                           dir="ltr"
-                          className="rounded-lg bg-white/10 border border-white/15 px-2 py-0.5 text-[10px] font-mono-num font-bold text-slate-200"
+                          className="rounded-lg bg-white/10 border border-white/15 px-2 py-0.5 text-[10px] font-mono-num font-semibold text-slate-200"
                         >
                           ID: {shortId}
                         </span>
                         {u.femaleVerifiedBadge && (
-                          <span className="rounded-lg bg-pink-500/20 border border-pink-400/40 px-2 py-0.5 text-[10px] font-bold text-pink-200">
+                          <span className="rounded-lg bg-pink-500/20 border border-pink-400/40 px-2 py-0.5 text-[10px] font-semibold text-pink-200">
                             {u.femaleVerifiedBadge}
                           </span>
                         )}
@@ -219,25 +219,25 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                   {/* Role & Ban Status Badges */}
                   <div className="flex flex-col items-end gap-1 shrink-0">
                     {u.is_admin || u.role === 'admin' ? (
-                      <span className="inline-flex items-center gap-1 rounded-xl bg-amber-500/20 border border-[#D4AF37]/60 px-2.5 py-1 text-[11px] font-extrabold text-[#FCE9A6]">
+                      <span className="inline-flex items-center gap-1 rounded-xl bg-amber-500/20 border border-[#D4AF37]/60 px-2.5 py-1 text-[11px] font-semibold text-[#FCE9A6]">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         <span>إدارة</span>
                       </span>
                     ) : vipInfo.key !== 'none' ? (
                       <span
-                        className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-[11px] font-extrabold ${vipInfo.badgeBgClass} ${vipInfo.badgeTextClass}`}
+                        className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-[11px] font-semibold ${vipInfo.badgeBgClass} ${vipInfo.badgeTextClass}`}
                       >
                         <Crown className="w-3 h-3" />
                         <span>{vipInfo.shortLabel}</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center rounded-xl bg-white/5 border border-white/15 px-2.5 py-1 text-[11px] font-bold text-slate-300">
+                      <span className="inline-flex items-center rounded-xl bg-white/5 border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-slate-300">
                         مستخدم
                       </span>
                     )}
 
                     {u.is_banned && (
-                      <span className="inline-flex items-center gap-1 rounded-xl bg-rose-500/25 border border-rose-400/60 px-2 py-0.5 text-[10px] font-extrabold text-rose-200">
+                      <span className="inline-flex items-center gap-1 rounded-xl bg-rose-500/25 border border-rose-400/60 px-2 py-0.5 text-[10px] font-semibold text-rose-200">
                         <Ban className="w-3 h-3" />
                         <span>محظور</span>
                       </span>
@@ -249,19 +249,19 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                 <div className="grid grid-cols-3 gap-2 rounded-2xl bg-[#070913]/80 border border-white/10 p-2.5 text-center">
                   <div>
                     <span className="block text-[10px] text-slate-400">الكوينز</span>
-                    <span className="text-xs sm:text-sm font-extrabold font-mono-num text-[#FCE9A6]">
+                    <span className="text-xs sm:text-sm font-semibold font-mono-num text-[#FCE9A6]">
                       {(u.coins || 0).toLocaleString('en-US')}
                     </span>
                   </div>
                   <div className="border-x border-white/10">
                     <span className="block text-[10px] text-slate-400">الألماس</span>
-                    <span className="text-xs sm:text-sm font-extrabold font-mono-num text-sky-300">
+                    <span className="text-xs sm:text-sm font-semibold font-mono-num text-sky-300">
                       {(u.diamonds || 0).toLocaleString('en-US')} 💎
                     </span>
                   </div>
                   <div>
                     <span className="block text-[10px] text-slate-400">المستوى</span>
-                    <span className="text-xs sm:text-sm font-extrabold font-mono-num text-emerald-300">
+                    <span className="text-xs sm:text-sm font-semibold font-mono-num text-emerald-300">
                       Lv.{u.level || 1}
                     </span>
                   </div>
@@ -270,7 +270,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                 {/* Direct Coins Adjustment Bar */}
                 <div className="rounded-2xl bg-[#070913]/75 border border-[#D4AF37]/20 p-2.5 space-y-2">
                   <div className="flex items-center justify-between text-[11px] text-slate-300">
-                    <span className="flex items-center gap-1 font-bold text-[#FCE9A6]">
+                    <span className="flex items-center gap-1 font-semibold text-[#FCE9A6]">
                       <Coins className="w-3.5 h-3.5 text-[#D4AF37]" />
                       <span>شحن / خصم العملات الفوري</span>
                     </span>
@@ -279,7 +279,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                         type="button"
                         disabled={isBusy}
                         onClick={() => void runAction(u.id, () => onCoinsAdjust(u.id, 5000))}
-                        className="rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-2 py-0.5 text-[10px] font-bold text-[#FCE9A6] hover:bg-[#D4AF37]/30 cursor-pointer disabled:opacity-50"
+                        className="rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-2 py-0.5 text-[10px] font-semibold text-[#FCE9A6] hover:bg-[#D4AF37]/30 cursor-pointer disabled:opacity-50"
                       >
                         +5,000
                       </button>
@@ -287,7 +287,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                         type="button"
                         disabled={isBusy}
                         onClick={() => void runAction(u.id, () => onCoinsAdjust(u.id, -1000))}
-                        className="rounded-lg bg-rose-950/60 border border-rose-500/40 px-2 py-0.5 text-[10px] font-bold text-rose-200 hover:bg-rose-900/60 cursor-pointer disabled:opacity-50"
+                        className="rounded-lg bg-rose-950/60 border border-rose-500/40 px-2 py-0.5 text-[10px] font-semibold text-rose-200 hover:bg-rose-900/60 cursor-pointer disabled:opacity-50"
                       >
                         -1,000
                       </button>
@@ -312,7 +312,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                       onClick={() =>
                         void runAction(u.id, () => onCoinsAdjust(u.id, getCoinAmount(u.id)))
                       }
-                      className="flex-1 sm:flex-initial min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/50 px-3.5 text-xs font-extrabold text-white flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                      className="flex-1 sm:flex-initial min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/50 px-3.5 text-xs font-semibold text-white flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>شحن</span>
@@ -323,7 +323,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                       onClick={() =>
                         void runAction(u.id, () => onCoinsAdjust(u.id, -getCoinAmount(u.id)))
                       }
-                      className="flex-1 sm:flex-initial min-h-[40px] rounded-xl bg-rose-700 hover:bg-rose-600 border border-rose-400/50 px-3.5 text-xs font-extrabold text-white flex items-center justify-center gap-1 cursor-pointer disabled:opacity-45"
+                      className="flex-1 sm:flex-initial min-h-[40px] rounded-xl bg-rose-700 hover:bg-rose-600 border border-rose-400/50 px-3.5 text-xs font-semibold text-white flex items-center justify-center gap-1 cursor-pointer disabled:opacity-45"
                     >
                       <Minus className="w-3.5 h-3.5" />
                       <span>خصم</span>
@@ -334,7 +334,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                 {/* Rank & Ban Direct Controls */}
                 <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-[#070913]/75 border border-[#D4AF37]/20 p-2.5">
                   <label className="flex-1 min-w-[165px]">
-                    <span className="mb-1 block text-[10px] font-bold text-[#FCE9A6]">
+                    <span className="mb-1 block text-[10px] font-semibold text-[#FCE9A6]">
                       رقم ID مميز يدوي
                     </span>
                     <input
@@ -356,7 +356,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                     onClick={() =>
                       void runAction(u.id, () => onVipIdChange(u.id, vipIdInputVal))
                     }
-                    className="min-h-[40px] rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-3 text-xs font-bold text-[#FCE9A6] cursor-pointer disabled:opacity-50"
+                    className="min-h-[40px] rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-3 text-xs font-semibold text-[#FCE9A6] cursor-pointer disabled:opacity-50"
                   >
                     حفظ / تفعيل الرقم
                   </button>
@@ -374,7 +374,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                         )
                       }
                       aria-label={`تغيير رتبة ${u.displayName}`}
-                      className="w-full min-h-[42px] rounded-xl bg-[#070913]/90 border border-[#D4AF37]/35 px-3 text-xs font-bold text-[#FCE9A6] focus:outline-none focus:border-[#D4AF37] disabled:opacity-55 cursor-pointer"
+                      className="w-full min-h-[42px] rounded-xl bg-[#070913]/90 border border-[#D4AF37]/35 px-3 text-xs font-semibold text-[#FCE9A6] focus:outline-none focus:border-[#D4AF37] disabled:opacity-55 cursor-pointer"
                     >
                       <option value="user">الرتبة: مستخدم عادي</option>
                       <option value="vip1">الرتبة: VIP 1 (البرونز)</option>
@@ -390,7 +390,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                       type="button"
                       disabled={isBusy}
                       onClick={() => void runAction(u.id, () => onToggleBan(u))}
-                      className={`min-h-[42px] rounded-xl px-4 text-xs font-extrabold border flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 transition ${
+                      className={`min-h-[42px] rounded-xl px-4 text-xs font-semibold border flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 transition ${
                         u.is_banned
                           ? 'bg-emerald-600 hover:bg-emerald-500 border-emerald-400/60 text-white'
                           : 'bg-rose-950/75 hover:bg-rose-900/80 border-rose-500/50 text-rose-200'
@@ -409,7 +409,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                       )}
                     </button>
                   ) : (
-                    <span className="min-h-[42px] inline-flex items-center rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 text-[11px] font-bold text-[#FCE9A6]">
+                    <span className="min-h-[42px] inline-flex items-center rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 text-[11px] font-semibold text-[#FCE9A6]">
                       المدير العام المحمي
                     </span>
                   )}

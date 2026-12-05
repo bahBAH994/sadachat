@@ -74,12 +74,12 @@ export const GlobalRoyalGiftTicker: React.FC = () => {
               </div>
 
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1.5 text-[10px] font-black text-emerald-300">
+                <div className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-300">
                   <span>{adminAnnouncement.title || 'إعلان إداري عام'}</span>
                   <span className="text-slate-400">·</span>
                   <span className="text-[#FCE9A6] truncate">{adminAnnouncement.senderName}</span>
                 </div>
-                <p className="text-xs sm:text-sm font-extrabold text-white leading-snug break-words">
+                <p className="text-xs sm:text-sm font-semibold text-white leading-snug break-words">
                   {adminAnnouncement.message}
                 </p>
               </div>
@@ -135,7 +135,7 @@ export const GlobalRoyalGiftTicker: React.FC = () => {
                 </div>
 
                 <div className="min-w-0 flex-1 overflow-hidden">
-                  <div className="flex items-center gap-1.5 text-[10px] font-black text-[#FEF08A]">
+                  <div className="flex items-center gap-1.5 text-[10px] font-semibold text-[#FEF08A]">
                     <Sparkles className="w-3 h-3 text-amber-300 shrink-0" />
                     <span className="truncate">
                       {globalRoyalGift.luckyMultiplier
@@ -144,7 +144,7 @@ export const GlobalRoyalGiftTicker: React.FC = () => {
                     </span>
                   </div>
 
-                  <p className="text-[11px] sm:text-xs font-extrabold text-white leading-snug line-clamp-2 group-hover:text-[#FEF08A] transition">
+                  <p className="text-[11px] sm:text-xs font-semibold text-white leading-snug line-clamp-2 group-hover:text-[#FEF08A] transition">
                     👑{' '}
                     <span className="text-[#FCE9A6]">{globalRoyalGift.senderName}</span>{' '}
                     {globalRoyalGift.luckyMultiplier ? 'فاز بمضاعف' : 'أرسل'}{' '}
@@ -162,11 +162,11 @@ export const GlobalRoyalGiftTicker: React.FC = () => {
                     <span className="underline decoration-[#FCE9A6]/70">
                       {globalRoyalGift.roomTitle}
                     </span>
-                    ! <span className="text-emerald-300 font-black">اضغط للانضمام</span>
+                    ! <span className="text-emerald-300 font-semibold">اضغط للانضمام</span>
                   </p>
                 </div>
 
-                <span className="hidden sm:inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] px-2.5 py-1.5 text-[10px] font-black text-[#070913] shrink-0 shadow">
+                <span className="hidden sm:inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] px-2.5 py-1.5 text-[10px] font-semibold text-[#070913] shrink-0 shadow">
                   <span>انضمام</span>
                   <ArrowLeft className="w-3 h-3" />
                 </span>

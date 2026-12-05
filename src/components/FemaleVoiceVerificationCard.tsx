@@ -27,7 +27,7 @@ export const FemaleVerifiedBadge: React.FC<{ badge?: string | null; className?: 
   if (!badge) return null;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold whitespace-nowrap border border-pink-300/65 bg-gradient-to-r from-pink-600 to-rose-500 text-white shadow-sm ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold whitespace-nowrap border border-pink-300/65 bg-gradient-to-r from-pink-600 to-rose-500 text-white shadow-sm ${className}`}
     >
       <span>🌸</span>
       <span>{badge}</span>
@@ -209,10 +209,10 @@ export const FemaleVoiceVerificationCard: React.FC = () => {
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-base sm:text-lg font-extrabold text-[#FCE9A6]">
+              <h2 className="text-base sm:text-lg font-semibold text-[#FCE9A6]">
                 التوثيق الصوتي للحسابات النسائية
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-[#D4AF37]/45 px-2.5 py-0.5 text-[11px] font-bold text-[#FCE9A6]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-[#D4AF37]/45 px-2.5 py-0.5 text-[11px] font-semibold text-[#FCE9A6]">
                 <Lock className="w-3 h-3" />
                 <span>
                   {status === 'pending'
@@ -246,14 +246,14 @@ export const FemaleVoiceVerificationCard: React.FC = () => {
 
       {status === 'rejected' && user.femaleVoiceNote && (
         <div className="rounded-2xl border border-rose-400/45 bg-rose-950/45 px-4 py-3 text-xs text-rose-100">
-          <span className="font-extrabold block mb-0.5">ملاحظة الإدارة على الطلب السابق:</span>
+          <span className="font-semibold block mb-0.5">ملاحظة الإدارة على الطلب السابق:</span>
           <span>{user.femaleVoiceNote}</span>
         </div>
       )}
 
       {status === 'pending' ? (
         <div className="rounded-2xl bg-[#070913]/85 border border-[#D4AF37]/35 p-4 space-y-3">
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#FCE9A6]">
+          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#FCE9A6]">
             <Clock className="w-4 h-4 text-[#D4AF37]" />
             <span>بصمتكِ الصوتية وصلت إلى لوحة الإدارة العليا وبانتظار القبول والتوثيق</span>
           </div>
@@ -267,10 +267,10 @@ export const FemaleVoiceVerificationCard: React.FC = () => {
       ) : (
         <div className="rounded-2xl bg-[#070913]/85 border border-[#D4AF37]/30 p-4 sm:p-5 space-y-4">
           <div className="text-center space-y-1.5">
-            <span className="text-[11px] font-bold text-slate-300">
+            <span className="text-[11px] font-semibold text-slate-300">
               اضغطي على زر المايكروفون وسجّلي صوتكِ لمدة 5 ثوانٍ بنطق العبارة التالية بوضوح:
             </span>
-            <p className="text-lg sm:text-xl font-extrabold gold-gradient-text tracking-wide">
+            <p className="text-lg sm:text-xl font-semibold gold-gradient-text tracking-wide">
               « {REQUIRED_PHRASE} »
             </p>
           </div>
@@ -295,7 +295,7 @@ export const FemaleVoiceVerificationCard: React.FC = () => {
 
           {recordedDataUrl && !isRecording && (
             <div className="rounded-2xl bg-[#0B0F20] border border-[#D4AF37]/30 p-3 space-y-2">
-              <span className="text-[11px] font-bold text-[#F3D37A] block">
+              <span className="text-[11px] font-semibold text-[#F3D37A] block">
                 معاينة التسجيل الصوتي ({recordedSeconds} ثوانٍ):
               </span>
               <audio controls src={recordedDataUrl} className="w-full h-10" />
@@ -308,7 +308,7 @@ export const FemaleVoiceVerificationCard: React.FC = () => {
                 type="button"
                 disabled={submitting}
                 onClick={startRecording}
-                className="gold-btn min-h-[46px] rounded-2xl px-6 py-2.5 text-sm font-extrabold flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="gold-btn min-h-[46px] rounded-2xl px-6 py-2.5 text-sm font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {recordedDataUrl ? (
                   <>
@@ -326,7 +326,7 @@ export const FemaleVoiceVerificationCard: React.FC = () => {
               <button
                 type="button"
                 onClick={stopRecording}
-                className="min-h-[46px] rounded-2xl bg-rose-600/85 hover:bg-rose-500 border border-rose-300/60 px-6 py-2.5 text-sm font-extrabold text-white flex items-center gap-2 cursor-pointer transition"
+                className="min-h-[46px] rounded-2xl bg-rose-600/85 hover:bg-rose-500 border border-rose-300/60 px-6 py-2.5 text-sm font-semibold text-white flex items-center gap-2 cursor-pointer transition"
               >
                 <Square className="w-4 h-4" />
                 <span>إيقاف التسجيل الآن</span>
@@ -338,7 +338,7 @@ export const FemaleVoiceVerificationCard: React.FC = () => {
                 type="button"
                 disabled={submitting}
                 onClick={handleSubmit}
-                className="min-h-[46px] rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 border border-emerald-300/60 px-6 py-2.5 text-sm font-extrabold text-[#070913] flex items-center gap-2 cursor-pointer transition disabled:opacity-50"
+                className="min-h-[46px] rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 border border-emerald-300/60 px-6 py-2.5 text-sm font-semibold text-[#070913] flex items-center gap-2 cursor-pointer transition disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
                 <span>{submitting ? 'جارٍ إرسال البصمة...' : 'إرسال طلب التوثيق للإدارة'}</span>

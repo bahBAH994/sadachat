@@ -315,7 +315,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                   </button>
                   <div className="h-7 rounded-full bg-black/65 border border-[#D4AF37]/55 pl-2 pr-0.5 flex items-center gap-1.5">
                     <Coins className="w-3.5 h-3.5 text-[#FACC15]" />
-                    <span className="text-[11px] font-mono-num font-extrabold text-white">
+                    <span className="text-[11px] font-mono-num font-semibold text-white">
                       {userCoins.toLocaleString('en-US')}
                     </span>
                     <button
@@ -330,7 +330,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                 </div>
 
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <span dir="rtl" className="text-xs sm:text-sm font-extrabold text-[#FCE9A6] truncate">
+                  <span dir="rtl" className="text-xs sm:text-sm font-semibold text-[#FCE9A6] truncate">
                     {selectedGame.title}
                   </span>
                   {mySeat && (
@@ -420,7 +420,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
             <div className="w-8" />
             <h2
               dir="ltr"
-              className="text-xl sm:text-2xl font-black tracking-wider uppercase bg-gradient-to-b from-[#FFFBEB] via-[#FDE047] to-[#D97706] bg-clip-text text-transparent drop-shadow-[0_3px_6px_rgba(0,0,0,0.85)]"
+              className="text-xl sm:text-2xl font-semibold tracking-wider uppercase bg-gradient-to-b from-[#FFFBEB] via-[#FDE047] to-[#D97706] bg-clip-text text-transparent drop-shadow-[0_3px_6px_rgba(0,0,0,0.85)]"
             >
               GAME CENTER
             </h2>
@@ -444,7 +444,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                 <button
                   type="button"
                   onClick={onToggleMute}
-                  className={`h-7 rounded-full px-2.5 border text-[11px] font-bold flex items-center gap-1 cursor-pointer transition ${
+                  className={`h-7 rounded-full px-2.5 border text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition ${
                     mySeat.isMuted
                       ? 'bg-rose-950/75 border-rose-400/50 text-rose-200'
                       : 'bg-emerald-950/75 border-emerald-400/55 text-emerald-200'
@@ -458,7 +458,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                   <span>{mySeat.isMuted ? 'مكتوم' : 'على المايك'}</span>
                 </button>
               )}
-              <span className="hidden xs:inline-flex items-center gap-1 text-[10px] font-bold text-blue-200/85 truncate max-w-[140px]">
+              <span className="hidden xs:inline-flex items-center gap-1 text-[10px] font-semibold text-blue-200/85 truncate max-w-[140px]">
                 {roomTitle}
               </span>
             </div>
@@ -467,7 +467,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
             <div dir="ltr" className="flex items-center gap-2">
               <div className="h-7 rounded-full bg-[#040B29] border border-cyan-400/45 px-2.5 flex items-center gap-1.5">
                 <Gem className="w-3.5 h-3.5 text-cyan-300" />
-                <span className="text-xs font-mono-num font-extrabold text-white">
+                <span className="text-xs font-mono-num font-semibold text-white">
                   {(user?.diamonds ?? 0).toLocaleString('en-US')}
                 </span>
               </div>
@@ -482,7 +482,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                 >
                   <Plus className="w-3 h-3 stroke-[3]" />
                 </button>
-                <span className="text-xs font-mono-num font-extrabold text-white">
+                <span className="text-xs font-mono-num font-semibold text-white">
                   {userCoins.toLocaleString('en-US')}
                 </span>
                 <Coins className="w-3.5 h-3.5 text-[#FACC15]" />
@@ -498,7 +498,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                   <div className="flex items-center gap-2">
                     <Trophy className="w-5 h-5 text-[#FDE047]" />
                     <div>
-                      <h3 className="text-sm font-extrabold text-[#FEF08A]">قاعة الشهرة — صَدَى</h3>
+                      <h3 className="text-sm font-semibold text-[#FEF08A]">قاعة الشهرة — صَدَى</h3>
                       <p className="text-[10px] text-amber-100/80">
                         الترتيب الحقيقي لأعلى اللاعبين تفاعلاً وخبرة من Supabase
                       </p>
@@ -523,7 +523,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <span
-                            className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-mono-num font-black shrink-0 ${
+                            className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-mono-num font-semibold shrink-0 ${
                               idx === 0
                                 ? 'bg-[#FACC15] text-[#070913]'
                                 : idx === 1
@@ -544,7 +544,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                             className="w-9 h-9 rounded-full object-cover border border-[#FACC15]/50 shrink-0"
                           />
                           <div className="min-w-0">
-                            <p className="text-xs font-extrabold text-white truncate">
+                            <p className="text-xs font-semibold text-white truncate">
                               {player.displayName}
                             </p>
                             <span className="text-[10px] font-mono-num text-blue-200/80">
@@ -553,7 +553,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                           </div>
                         </div>
                         <div className="text-left shrink-0">
-                          <span className="text-xs font-mono-num font-extrabold text-[#FDE047] block">
+                          <span className="text-xs font-mono-num font-semibold text-[#FDE047] block">
                             {player.xp.toLocaleString('en-US')} XP
                           </span>
                         </div>
@@ -572,7 +572,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                       <Building2 className="w-5 h-5 text-[#FDE047]" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-extrabold text-[#FEF08A]">شريك الوكالة</h3>
+                      <h3 className="text-sm font-semibold text-[#FEF08A]">شريك الوكالة</h3>
                       <p className="text-[11px] text-amber-100/85">
                         الوكالة الحالية: <strong className="text-white">{roomTitle}</strong>
                       </p>
@@ -582,13 +582,13 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="rounded-xl bg-black/40 border border-[#FACC15]/30 p-3 text-center">
                       <span className="block text-[10px] text-blue-200">حجم اللعب والدعم بالوكالة</span>
-                      <span className="text-sm font-mono-num font-black text-[#FDE047]">
+                      <span className="text-sm font-mono-num font-semibold text-[#FDE047]">
                         {totalVolumeCoins.toLocaleString('en-US')}
                       </span>
                     </div>
                     <div className="rounded-xl bg-black/40 border border-emerald-400/30 p-3 text-center">
                       <span className="block text-[10px] text-emerald-200">مجمع الجاكبوت العام</span>
-                      <span className="text-sm font-mono-num font-black text-emerald-300">
+                      <span className="text-sm font-mono-num font-semibold text-emerald-300">
                         {jackpotPoolCoins.toLocaleString('en-US')}
                       </span>
                     </div>
@@ -597,7 +597,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                   <button
                     type="button"
                     onClick={onOpenAgency}
-                    className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#FEF08A] via-[#FACC15] to-[#D97706] text-[#070913] text-xs font-black cursor-pointer hover:brightness-105 transition"
+                    className="w-full min-h-[42px] rounded-xl bg-gradient-to-r from-[#FEF08A] via-[#FACC15] to-[#D97706] text-[#070913] text-xs font-semibold cursor-pointer hover:brightness-105 transition"
                   >
                     الانتقال إلى لوحة وكالتي ومركز المضيف
                   </button>
@@ -617,11 +617,11 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                     <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent pointer-events-none" />
                     <div className="relative flex items-center gap-1.5">
                       <Crown className="w-4 h-4 text-[#FEF08A] drop-shadow" />
-                      <span className="text-xs sm:text-sm font-black text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+                      <span className="text-xs sm:text-sm font-semibold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
                         قاعة الشهرة
                       </span>
                     </div>
-                    <span className="relative text-[9px] font-bold text-[#FEF9C3]/90 mt-0.5">
+                    <span className="relative text-[9px] font-semibold text-[#FEF9C3]/90 mt-0.5">
                       أبطال صَدَى الحقيقيون
                     </span>
                   </button>
@@ -634,11 +634,11 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                     <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent pointer-events-none" />
                     <div className="relative flex items-center gap-1.5">
                       <Building2 className="w-4 h-4 text-[#FEF08A] drop-shadow" />
-                      <span className="text-xs sm:text-sm font-black text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+                      <span className="text-xs sm:text-sm font-semibold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
                         شريك الوكالة
                       </span>
                     </div>
-                    <span className="relative text-[9px] font-bold text-[#FEF9C3]/90 mt-0.5 truncate max-w-full">
+                    <span className="relative text-[9px] font-semibold text-[#FEF9C3]/90 mt-0.5 truncate max-w-full">
                       {roomTitle}
                     </span>
                   </button>
@@ -663,7 +663,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                             >
                               {/* Top-Right Hot / New Pill */}
                               <span
-                                className={`absolute top-0.5 right-0.5 px-1.5 py-[1px] rounded-full text-[8px] font-black uppercase tracking-tight shadow ${
+                                className={`absolute top-0.5 right-0.5 px-1.5 py-[1px] rounded-full text-[8px] font-semibold uppercase tracking-tight shadow ${
                                   item.badge === 'Hot'
                                     ? 'bg-gradient-to-r from-rose-500 to-orange-500 text-white'
                                     : 'bg-gradient-to-r from-emerald-400 to-green-600 text-[#052E16]'
@@ -698,7 +698,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                               {item.labelChip && (
                                 <span
                                   dir="ltr"
-                                  className="mt-0.5 rounded bg-black/55 border border-[#FDE047]/60 px-1.5 text-[7px] font-black tracking-wider text-[#FEF08A]"
+                                  className="mt-0.5 rounded bg-black/55 border border-[#FDE047]/60 px-1.5 text-[7px] font-semibold tracking-wider text-[#FEF08A]"
                                 >
                                   {item.labelChip}
                                 </span>
@@ -718,7 +718,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                             key={`${item.id}_label`}
                             type="button"
                             onClick={() => handleLaunchGame(item.selection)}
-                            className="text-[10px] sm:text-[11px] font-bold text-white/95 text-center leading-tight line-clamp-1 cursor-pointer hover:text-[#FEF08A]"
+                            className="text-[10px] sm:text-[11px] font-semibold text-white/95 text-center leading-tight line-clamp-1 cursor-pointer hover:text-[#FEF08A]"
                           >
                             {item.title}
                           </button>
@@ -748,7 +748,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                         <Fluent3DAsset glyph="✌️" alt="مقص" priority sizeClass="w-7 h-7" />
                       </div>
                       <div className="text-right">
-                        <span className="block text-xs font-extrabold text-white">
+                        <span className="block text-xs font-semibold text-white">
                           حجر ورقة مقص 3D
                         </span>
                         <span className="block text-[9px] text-[#FEF08A] font-mono-num">
@@ -756,7 +756,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                         </span>
                       </div>
                     </div>
-                    <span className="text-[11px] font-bold text-[#FDE047]">العب ←</span>
+                    <span className="text-[11px] font-semibold text-[#FDE047]">العب ←</span>
                   </button>
                 </div>
               </>

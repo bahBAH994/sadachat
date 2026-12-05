@@ -417,7 +417,7 @@ export const LuckyWheelGame: React.FC<LuckyWheelGameProps> = ({
       >
         <header className="flex items-center justify-between gap-3">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#FCE9A6]">
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-[#FCE9A6]">
               <Sparkles className="h-5 w-5" />
               دولاب الإقصاء الجماعي
             </h2>
@@ -443,14 +443,14 @@ export const LuckyWheelGame: React.FC<LuckyWheelGameProps> = ({
           </p>
         )}
         {notice && (
-          <p className="rounded-xl border border-[#F3D37A]/40 bg-[#D4AF37]/10 p-2 text-center text-sm font-bold text-[#FCE9A6]">
+          <p className="rounded-xl border border-[#F3D37A]/40 bg-[#D4AF37]/10 p-2 text-center text-sm font-semibold text-[#FCE9A6]">
             {notice}
           </p>
         )}
 
         {!round ? (
           <div className="space-y-3 rounded-2xl bg-black/25 p-3">
-            <p className="text-sm font-bold text-white">أنشئ جولة واختر قيمة الدخول</p>
+            <p className="text-sm font-semibold text-white">أنشئ جولة واختر قيمة الدخول</p>
             <div className="grid grid-cols-3 gap-2">
               {ENTRY_FEES.map((fee) => (
                 <button
@@ -458,7 +458,7 @@ export const LuckyWheelGame: React.FC<LuckyWheelGameProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={() => setEntryFee(fee)}
-                  className={`rounded-xl border px-2 py-2 text-sm font-extrabold ${
+                  className={`rounded-xl border px-2 py-2 text-sm font-semibold ${
                     entryFee === fee
                       ? 'border-[#FCE9A6] bg-[#D4AF37] text-[#070913]'
                       : 'border-white/15 bg-white/5 text-white'
@@ -472,7 +472,7 @@ export const LuckyWheelGame: React.FC<LuckyWheelGameProps> = ({
               type="button"
               disabled={busy || !user}
               onClick={() => void handleCreateRound()}
-              className="gold-btn w-full rounded-xl py-2.5 text-sm font-extrabold disabled:opacity-50"
+              className="gold-btn w-full rounded-xl py-2.5 text-sm font-semibold disabled:opacity-50"
             >
               {busy ? 'جارٍ إنشاء الجولة...' : 'إنشاء جولة'}
             </button>
@@ -524,7 +524,7 @@ export const LuckyWheelGame: React.FC<LuckyWheelGameProps> = ({
                         }`}
                       />
                       <span
-                        className="mt-0.5 max-w-full truncate rounded px-1 text-[9px] font-bold text-white"
+                        className="mt-0.5 max-w-full truncate rounded px-1 text-[9px] font-semibold text-white"
                         style={{
                           backgroundColor:
                             eliminatedPlayerId === player.userId
@@ -553,7 +553,7 @@ export const LuckyWheelGame: React.FC<LuckyWheelGameProps> = ({
                 type="button"
                 disabled={busy || practiceRound || userCoins < round.entryFee}
                 onClick={() => void handleJoinRound()}
-                className="gold-btn w-full rounded-xl py-2.5 text-sm font-extrabold disabled:opacity-50"
+                className="gold-btn w-full rounded-xl py-2.5 text-sm font-semibold disabled:opacity-50"
               >
                 {busy
                   ? 'جارٍ الانضمام...'
@@ -572,7 +572,7 @@ export const LuckyWheelGame: React.FC<LuckyWheelGameProps> = ({
                         type="button"
                         disabled={busy}
                         onClick={() => setAddingCompetitor((value) => !value)}
-                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/40 bg-white/5 py-2 text-xs font-bold text-[#FCE9A6]"
+                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/40 bg-white/5 py-2 text-xs font-semibold text-[#FCE9A6]"
                       >
                         <Plus className="h-4 w-4" />
                         + إضافة منافس للتجربة
@@ -604,7 +604,7 @@ export const LuckyWheelGame: React.FC<LuckyWheelGameProps> = ({
                       type="button"
                       disabled={busy || round.players.length < 2}
                       onClick={() => void handleStartRound()}
-                      className="w-full rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-700 py-2.5 text-sm font-extrabold text-white disabled:opacity-45"
+                      className="w-full rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-700 py-2.5 text-sm font-semibold text-white disabled:opacity-45"
                     >
                       {busy ? 'جارٍ بدء السحب...' : 'ابدأ السحب'}
                     </button>
@@ -612,7 +612,7 @@ export const LuckyWheelGame: React.FC<LuckyWheelGameProps> = ({
                       type="button"
                       disabled={busy}
                       onClick={() => void handleCancelRound()}
-                      className="w-full rounded-xl border border-rose-400/40 bg-rose-950/30 py-2 text-xs font-bold text-rose-200 disabled:opacity-45"
+                      className="w-full rounded-xl border border-rose-400/40 bg-rose-950/30 py-2 text-xs font-semibold text-rose-200 disabled:opacity-45"
                     >
                       إلغاء الجولة واسترداد الرسوم
                     </button>
@@ -623,7 +623,7 @@ export const LuckyWheelGame: React.FC<LuckyWheelGameProps> = ({
                     type="button"
                     disabled={busy}
                     onClick={() => void handleStartRound()}
-                    className="w-full rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-700 py-2.5 text-sm font-extrabold text-white disabled:opacity-45"
+                    className="w-full rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-700 py-2.5 text-sm font-semibold text-white disabled:opacity-45"
                   >
                     {busy ? 'جارٍ استكمال السحب...' : 'متابعة السحب'}
                   </button>
@@ -632,12 +632,12 @@ export const LuckyWheelGame: React.FC<LuckyWheelGameProps> = ({
             )}
 
             {round.status === 'spinning' && (
-              <p className="text-center text-sm font-extrabold text-[#FCE9A6]">
+              <p className="text-center text-sm font-semibold text-[#FCE9A6]">
                 {spinning ? 'يدور الدولاب... ' : 'تتم الإقصاءات تلقائياً حتى يبقى فائز واحد'}
               </p>
             )}
             {round.status === 'finished' && round.winnerId && (
-              <p className="text-center text-sm font-extrabold text-emerald-300">
+              <p className="text-center text-sm font-semibold text-emerald-300">
                 انتهت الجولة — الفائز: {round.players.find((player) => player.userId === round.winnerId)?.displayName}
               </p>
             )}

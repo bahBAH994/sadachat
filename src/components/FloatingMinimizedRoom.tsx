@@ -57,7 +57,7 @@ export const FloatingMinimizedRoom: React.FC = () => {
         <button
           type="button"
           onClick={handleOpenRoom}
-          className="mt-1.5 px-2.5 py-0.5 rounded-full bg-[#11100C]/90 border border-[#D4AF37]/50 text-[10px] font-bold text-[#FCE9A6] max-w-[110px] truncate shadow-md cursor-pointer"
+          className="mt-1.5 px-2.5 py-0.5 rounded-full bg-[#11100C]/90 border border-[#D4AF37]/50 text-[10px] font-semibold text-[#FCE9A6] max-w-[110px] truncate shadow-md cursor-pointer"
         >
           {safeTitle}
         </button>

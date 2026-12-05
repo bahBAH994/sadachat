@@ -53,14 +53,14 @@ export const SvipPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <Crown className="h-6 w-6 text-amber-300" />
             <div>
-              <h1 className="text-lg font-black text-amber-100">نادي SVIP الملكي</h1>
+              <h1 className="text-lg font-semibold text-amber-100">نادي SVIP الملكي</h1>
               <p className="text-[11px] text-amber-100/65">عضوية مميزة لمدة 30 يوماً</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => navigate('/profile')}
-            className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-3 text-xs font-bold text-slate-200"
+            className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-3 text-xs font-semibold text-slate-200"
           >
             <ArrowRight className="h-4 w-4" />
             <span>العودة</span>
@@ -71,16 +71,16 @@ export const SvipPage: React.FC = () => {
       <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y">
         <main className="mx-auto w-full max-w-4xl space-y-5 px-4 py-5 pb-8">
           <section className="rounded-3xl border border-amber-300/25 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.2),transparent_65%),linear-gradient(145deg,#16120A,#08090D_65%)] p-5 shadow-[0_12px_42px_rgba(212,175,55,0.08)]">
-            <p className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-200/10 px-3 py-1 text-[11px] font-bold text-amber-200">
+            <p className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-200/10 px-3 py-1 text-[11px] font-semibold text-amber-200">
               <Sparkles className="h-3.5 w-3.5" />
               امتيازات ملكية حصرية
             </p>
-            <h2 className="mt-3 text-xl font-black text-white">ارتقِ بتجربتك إلى القمة</h2>
+            <h2 className="mt-3 text-xl font-semibold text-white">ارتقِ بتجربتك إلى القمة</h2>
             <p className="mt-1 max-w-2xl text-xs leading-6 text-slate-300">
               اختر مستواك واستمتع بمزايا SVIP طوال مدة العضوية. يمكن تمديد المدة عند تفعيل مستوى جديد.
             </p>
             {activeMembership && (
-              <div className="mt-4 inline-flex items-center gap-2 rounded-xl border border-emerald-300/25 bg-emerald-400/10 px-3 py-2 text-xs font-bold text-emerald-200">
+              <div className="mt-4 inline-flex items-center gap-2 rounded-xl border border-emerald-300/25 bg-emerald-400/10 px-3 py-2 text-xs font-semibold text-emerald-200">
                 <Clock3 className="h-4 w-4" />
                 عضويتك الحالية تنتهي في {new Date(user.svipExpiresAt!).toLocaleDateString('ar')}
               </div>
@@ -90,7 +90,7 @@ export const SvipPage: React.FC = () => {
           {feedback && (
             <div
               role="status"
-              className={`rounded-2xl border px-4 py-3 text-xs font-bold ${
+              className={`rounded-2xl border px-4 py-3 text-xs font-semibold ${
                 feedback.ok
                   ? 'border-emerald-300/30 bg-emerald-950/60 text-emerald-200'
                   : 'border-rose-300/30 bg-rose-950/60 text-rose-200'
@@ -121,8 +121,8 @@ export const SvipPage: React.FC = () => {
                     <Check className="h-5 w-5 text-amber-300" />
                   )}
                 </div>
-                <h3 className="mt-3 font-black text-amber-100">{tier.label}</h3>
-                <p className="mt-1 font-mono-num text-sm font-bold text-white">
+                <h3 className="mt-3 font-semibold text-amber-100">{tier.label}</h3>
+                <p className="mt-1 font-mono-num text-sm font-semibold text-white">
                   {tier.priceCoins.toLocaleString('en-US')} كوينز
                   <span className="text-[10px] font-semibold text-slate-400"> / 30 يوماً</span>
                 </p>
@@ -131,13 +131,13 @@ export const SvipPage: React.FC = () => {
           </section>
 
           <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-4">
-            <h2 className="mb-3 text-sm font-black text-amber-100">مميزات العضوية الحصرية</h2>
+            <h2 className="mb-3 text-sm font-semibold text-amber-100">مميزات العضوية الحصرية</h2>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {SVIP_FEATURES.map(({ icon: Icon, title, detail }) => (
                 <div key={title} className="flex items-center gap-3 rounded-xl bg-black/20 p-3">
                   <Icon className="h-5 w-5 shrink-0 text-amber-300" />
                   <div>
-                    <p className="text-xs font-extrabold text-white">{title}</p>
+                    <p className="text-xs font-semibold text-white">{title}</p>
                     <p className="mt-0.5 text-[10px] text-slate-400">{detail}</p>
                   </div>
                 </div>
@@ -149,7 +149,7 @@ export const SvipPage: React.FC = () => {
             type="button"
             disabled={busy}
             onClick={() => void handleActivate()}
-            className="gold-btn min-h-[48px] w-full rounded-2xl text-sm font-black disabled:opacity-50"
+            className="gold-btn min-h-[48px] w-full rounded-2xl text-sm font-semibold disabled:opacity-50"
           >
             {busy
               ? 'جارٍ التفعيل...'

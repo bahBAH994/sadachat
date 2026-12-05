@@ -35,7 +35,7 @@ export const RoyalSlotSymbol3D: React.FC<RoyalSlotSymbol3DProps> = ({
           dir="ltr"
           className={`${
             compact ? 'text-[13px] sm:text-[15px]' : 'text-lg sm:text-2xl'
-          } font-black tracking-tighter leading-none bg-gradient-to-b from-[#FFFBEB] via-[#FDE047] to-[#D97706] bg-clip-text text-transparent drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]`}
+          } font-semibold tracking-tighter leading-none bg-gradient-to-b from-[#FFFBEB] via-[#FDE047] to-[#D97706] bg-clip-text text-transparent drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]`}
         >
           777
         </span>
@@ -57,7 +57,7 @@ export const RoyalSlotSymbol3D: React.FC<RoyalSlotSymbol3DProps> = ({
           dir="ltr"
           className={`${
             compact ? 'text-[10px]' : 'text-xs sm:text-sm'
-          } font-black tracking-wider bg-gradient-to-b from-[#FEF9C3] via-[#FACC15] to-[#EA580C] bg-clip-text text-transparent drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)]`}
+          } font-semibold tracking-wider bg-gradient-to-b from-[#FEF9C3] via-[#FACC15] to-[#EA580C] bg-clip-text text-transparent drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)]`}
         >
           WILD
         </span>
@@ -83,7 +83,7 @@ export const RoyalSlotSymbol3D: React.FC<RoyalSlotSymbol3DProps> = ({
           dir="ltr"
           className={`${
             compact ? 'text-xl' : 'text-2xl sm:text-3xl'
-          } font-black leading-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]`}
+          } font-semibold leading-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]`}
         >
           {symbol}
         </span>

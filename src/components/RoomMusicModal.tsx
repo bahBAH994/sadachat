@@ -83,7 +83,7 @@ export const RoomMusicModal: React.FC<RoomMusicModalProps> = ({
               <Music className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold gold-gradient-text">
+              <h3 className="text-base font-semibold gold-gradient-text">
                 مشغّل موسيقى المايك 🎵
               </h3>
               <p className="text-[11px] text-slate-400">
@@ -110,7 +110,7 @@ export const RoomMusicModal: React.FC<RoomMusicModalProps> = ({
                 }`}
               />
               <div className="min-w-0">
-                <p className="text-xs font-extrabold text-white truncate">
+                <p className="text-xs font-semibold text-white truncate">
                   {musicState.trackName}
                 </p>
                 <p className="text-[10px] text-emerald-300">
@@ -179,7 +179,7 @@ export const RoomMusicModal: React.FC<RoomMusicModalProps> = ({
         {onToggleEffectsMuted && (
           <div className="rounded-2xl bg-white/5 border border-white/10 p-3 flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs font-extrabold text-white">صوت مؤثرات الهدايا والألعاب</p>
+              <p className="text-xs font-semibold text-white">صوت مؤثرات الهدايا والألعاب</p>
               <p className="text-[10px] text-slate-400">
                 {effectsMuted ? 'مكتوم حالياً على جهازك' : 'مُفعّل مع جميع مستويات الهدايا'}
               </p>
@@ -187,7 +187,7 @@ export const RoomMusicModal: React.FC<RoomMusicModalProps> = ({
             <button
               type="button"
               onClick={onToggleEffectsMuted}
-              className={`min-h-[36px] px-3 rounded-xl text-xs font-extrabold shrink-0 cursor-pointer transition ${
+              className={`min-h-[36px] px-3 rounded-xl text-xs font-semibold shrink-0 cursor-pointer transition ${
                 effectsMuted
                   ? 'bg-rose-600/80 text-white'
                   : 'bg-emerald-500/25 border border-emerald-400/50 text-emerald-200'
@@ -200,7 +200,7 @@ export const RoomMusicModal: React.FC<RoomMusicModalProps> = ({
 
         {!isOnMic ? (
           <div className="rounded-2xl border border-dashed border-[#D4AF37]/40 bg-[#D4AF37]/10 p-4 text-center space-y-2.5">
-            <p className="text-xs text-[#FCE9A6] font-bold">
+            <p className="text-xs text-[#FCE9A6] font-semibold">
               التحكم في تشغيل مقاطع الصوت من جهازك مخصص للمتحدثين الجالسين على المايك.
             </p>
             <button
@@ -209,7 +209,7 @@ export const RoomMusicModal: React.FC<RoomMusicModalProps> = ({
                 onClimbMic();
                 onClose();
               }}
-              className="gold-btn rounded-xl px-4 py-2 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
+              className="gold-btn rounded-xl px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Mic className="w-3.5 h-3.5" />
               <span>صعود للمايك الآن</span>
@@ -217,7 +217,7 @@ export const RoomMusicModal: React.FC<RoomMusicModalProps> = ({
           </div>
         ) : (
           <div className="space-y-3">
-            <label className="w-full min-h-[54px] rounded-2xl border border-[#22E568]/60 bg-gradient-to-r from-emerald-500/20 to-teal-500/15 hover:from-emerald-500/30 hover:to-teal-500/25 px-4 py-3.5 flex items-center justify-center gap-2 text-xs sm:text-sm font-extrabold text-emerald-100 cursor-pointer transition shadow-[0_6px_18px_rgba(16,185,129,0.2)]">
+            <label className="w-full min-h-[54px] rounded-2xl border border-[#22E568]/60 bg-gradient-to-r from-emerald-500/20 to-teal-500/15 hover:from-emerald-500/30 hover:to-teal-500/25 px-4 py-3.5 flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-emerald-100 cursor-pointer transition shadow-[0_6px_18px_rgba(16,185,129,0.2)]">
               <Upload className="w-4 h-4 text-emerald-300" />
               <span>
                 {uploading ? 'جارٍ تجهيز الملف الصوتي...' : 'اختيار ملف صوتي من جهازك (MP3 / WAV / M4A)'}
@@ -231,7 +231,7 @@ export const RoomMusicModal: React.FC<RoomMusicModalProps> = ({
             </label>
 
             {msg && (
-              <p className="text-[11px] font-bold text-emerald-300 text-center">{msg}</p>
+              <p className="text-[11px] font-semibold text-emerald-300 text-center">{msg}</p>
             )}
           </div>
         )}

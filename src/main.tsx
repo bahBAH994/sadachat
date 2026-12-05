@@ -37,8 +37,8 @@ class RootErrorBoundary extends Component<{ children: React.ReactNode }, RootErr
           className="h-full w-full bg-[#070913] text-white flex flex-col items-center justify-center p-6 text-center"
         >
           <div className="max-w-md w-full rounded-3xl border border-[#D4AF37]/40 bg-[#10162B] p-6 space-y-4 shadow-2xl">
-            <h1 className="text-xl font-extrabold text-[#FCE9A6]">صَدَى - SADA</h1>
-            <p className="text-sm font-bold text-rose-300">
+            <h1 className="text-xl font-semibold text-[#FCE9A6]">صَدَى - SADA</h1>
+            <p className="text-sm font-semibold text-rose-300">
               حدث خطأ غير متوقع أثناء تشغيل التطبيق
             </p>
             <div
@@ -50,7 +50,7 @@ class RootErrorBoundary extends Component<{ children: React.ReactNode }, RootErr
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="w-full min-h-[44px] rounded-2xl bg-[#D4AF37] text-[#070913] font-extrabold text-sm cursor-pointer"
+              className="w-full min-h-[44px] rounded-2xl bg-[#D4AF37] text-[#070913] font-semibold text-sm cursor-pointer"
             >
               إعادة تحميل التطبيق
             </button>

@@ -368,7 +368,7 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
         )}
         <div className="flex h-8 items-center gap-1 rounded-full border border-rose-200/20 bg-slate-950/75 px-2 text-rose-200 shadow-lg" aria-label={`إعجابات الغرفة: ${likes.toLocaleString('en-US')}`}>
           <Heart className="h-4 w-4 fill-current" />
-          <span className="font-mono-num text-xs font-black">{likes.toLocaleString('en-US')}</span>
+          <span className="font-mono-num text-xs font-semibold">{likes.toLocaleString('en-US')}</span>
         </div>
       </div>
 
@@ -378,7 +378,7 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
-            className="pointer-events-none fixed bottom-28 left-1/2 z-[100] -translate-x-1/2 rounded-full border border-amber-200/20 bg-slate-950/90 px-4 py-2 text-center text-xs font-bold text-amber-100 shadow-xl"
+            className="pointer-events-none fixed bottom-28 left-1/2 z-[100] -translate-x-1/2 rounded-full border border-amber-200/20 bg-slate-950/90 px-4 py-2 text-center text-xs font-semibold text-amber-100 shadow-xl"
             role="status"
           >
             {message}
@@ -391,26 +391,26 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
           <motion.div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setShowTreasureSetup(false)}>
             <motion.section role="dialog" aria-modal="true" aria-labelledby="treasure-setup-title" dir="rtl" data-room-tap-ignore className="w-full max-w-sm rounded-3xl border border-amber-300/30 bg-[#101522] p-5 text-white shadow-2xl" initial={{ y: 12, scale: 0.97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 12, scale: 0.97 }} onClick={(event) => event.stopPropagation()}>
               <div className="mb-4 flex items-center justify-between">
-                <div><p className="text-[10px] font-bold text-amber-300">مغامرة الغرفة</p><h2 id="treasure-setup-title" className="text-lg font-black">أطلق صندوق الكنز</h2></div>
+                <div><p className="text-[10px] font-semibold text-amber-300">مغامرة الغرفة</p><h2 id="treasure-setup-title" className="text-lg font-semibold">أطلق صندوق الكنز</h2></div>
                 <button type="button" onClick={() => setShowTreasureSetup(false)} aria-label="إغلاق" className="rounded-full bg-white/5 p-2"><X className="h-4 w-4" /></button>
               </div>
               <p className="mb-2 text-xs text-slate-400">اختر مبلغ الجائزة؛ يُخصم كاملاً من رصيدك ويُوزع عشوائياً على الأسرع.</p>
               <div className="grid grid-cols-2 gap-2">
                 {[500, 1000].map((coins) => (
-                  <button key={coins} type="button" onClick={() => setAmount(coins)} className={`rounded-2xl border px-3 py-3 text-sm font-black ${amount === coins ? 'border-amber-200 bg-amber-300 text-slate-950' : 'border-white/10 bg-white/5 text-white'}`}>
+                  <button key={coins} type="button" onClick={() => setAmount(coins)} className={`rounded-2xl border px-3 py-3 text-sm font-semibold ${amount === coins ? 'border-amber-200 bg-amber-300 text-slate-950' : 'border-white/10 bg-white/5 text-white'}`}>
                     {coins.toLocaleString('en-US')} 🪙
                   </button>
                 ))}
               </div>
-              <p className="mb-2 mt-4 text-xs font-bold text-slate-300">عدد الفائزين</p>
+              <p className="mb-2 mt-4 text-xs font-semibold text-slate-300">عدد الفائزين</p>
               <div className="grid grid-cols-2 gap-2">
                 {[5, 10].map((count) => (
-                  <button key={count} type="button" onClick={() => setWinners(count)} className={`rounded-2xl border px-3 py-2.5 text-xs font-extrabold ${winners === count ? 'border-amber-200/70 bg-amber-300/15 text-amber-100' : 'border-white/10 bg-white/5 text-slate-300'}`}>
+                  <button key={count} type="button" onClick={() => setWinners(count)} className={`rounded-2xl border px-3 py-2.5 text-xs font-semibold ${winners === count ? 'border-amber-200/70 bg-amber-300/15 text-amber-100' : 'border-white/10 bg-white/5 text-slate-300'}`}>
                     {count} فائزين
                   </button>
                 ))}
               </div>
-              <button type="button" disabled={busy} onClick={() => void createTreasure()} className="gold-btn mt-4 min-h-12 w-full rounded-2xl text-sm font-black disabled:opacity-50">
+              <button type="button" disabled={busy} onClick={() => void createTreasure()} className="gold-btn mt-4 min-h-12 w-full rounded-2xl text-sm font-semibold disabled:opacity-50">
                 {busy ? 'جارٍ إطلاق الصندوق...' : `إطلاق مقابل ${amount.toLocaleString('en-US')} كوين`}
               </button>
               <p className="mt-2 text-center text-[10px] text-slate-500">يظهر الصندوق بعد 3 ثوانٍ ويبقى متاحاً 45 ثانية.</p>

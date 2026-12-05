@@ -201,13 +201,13 @@ export const UserMiniProfileModal: React.FC = () => {
 
             <div className="space-y-1">
               <div className="flex items-center justify-center flex-wrap gap-1.5">
-                <h3 className="text-lg font-extrabold text-white">
+                <h3 className="text-lg font-semibold text-white">
                   <VipUserName name={profile.displayName} vipTier={resolvedVipTier} />
                 </h3>
                 <GenderBadge gender={profile.gender} />
                 <VipTierBadge vipTier={resolvedVipTier} />
                 {profile.is_admin && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#D4AF37]/25 border border-[#D4AF37]/60 px-2 py-0.5 text-[10px] font-bold text-[#FCE9A6]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#D4AF37]/25 border border-[#D4AF37]/60 px-2 py-0.5 text-[10px] font-semibold text-[#FCE9A6]">
                     <ShieldCheck className="w-3 h-3" />
                     إدارة
                   </span>
@@ -231,18 +231,18 @@ export const UserMiniProfileModal: React.FC = () => {
                   )}
                 </button>
 
-                <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500/25 to-yellow-500/20 border border-amber-300/40 px-2.5 py-0.5 font-bold text-[#FCE9A6] font-mono-num">
+                <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500/25 to-yellow-500/20 border border-amber-300/40 px-2.5 py-0.5 font-semibold text-[#FCE9A6] font-mono-num">
                   <Crown className="w-3 h-3" />
                   Lv.{giftLevels.sendLevel}
                 </span>
 
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 border border-amber-300/40 px-2.5 py-0.5 font-bold text-[#FCE9A6] font-mono-num">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 border border-amber-300/40 px-2.5 py-0.5 font-semibold text-[#FCE9A6] font-mono-num">
                   <Gift className="w-3 h-3 text-[#FCE9A6]" />
                   Lv.{giftLevels.receiveLevel}
                 </span>
 
                 {resolvedVipTier === 'none' && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 font-bold text-emerald-200">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 font-semibold text-emerald-200">
                     {getVipTierLabel(profile.level, profile.is_admin)}
                   </span>
                 )}
@@ -258,7 +258,7 @@ export const UserMiniProfileModal: React.FC = () => {
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               {loading && !fetchedUser ? 'جارٍ تحميل الملف الشخصي...' : profile.bio}
             </p>
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
               
               
               {profile.age && (
@@ -286,7 +286,7 @@ export const UserMiniProfileModal: React.FC = () => {
                 type="button"
                 disabled={togglingFollow}
                 onClick={handleToggleFollow}
-                className={`min-h-[46px] rounded-2xl border px-2 py-2 text-[11px] font-extrabold flex items-center justify-center gap-1 cursor-pointer transition disabled:opacity-50 ${
+                className={`min-h-[46px] rounded-2xl border px-2 py-2 text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition disabled:opacity-50 ${
                   followRel.iFollowThem
                     ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
                     : 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700'
@@ -302,7 +302,7 @@ export const UserMiniProfileModal: React.FC = () => {
               <button
                 type="button"
                 onClick={handlePrivateChat}
-                className="min-h-[46px] rounded-2xl bg-emerald-600 text-white px-2 py-2 text-[11px] font-extrabold flex items-center justify-center gap-1 cursor-pointer"
+                className="min-h-[46px] rounded-2xl bg-emerald-600 text-white px-2 py-2 text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>محادثة خاصة</span>
@@ -314,7 +314,7 @@ export const UserMiniProfileModal: React.FC = () => {
                   window.dispatchEvent(new Event('sada:minimize'));
                   navigate(`/profile/${encodeURIComponent(profile.id)}`);
                 }}
-                className="min-h-[46px] rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 px-2 py-2 text-[11px] font-extrabold flex items-center justify-center gap-1 cursor-pointer"
+                className="min-h-[46px] rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 px-2 py-2 text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer"
               >
                 <UserRound className="w-3.5 h-3.5" />
                 <span>الملف الشخصي</span>
@@ -326,7 +326,7 @@ export const UserMiniProfileModal: React.FC = () => {
               <button
                 type="button"
                 onClick={handlePrivateChat}
-                className="emerald-btn flex-1 min-h-[46px] rounded-2xl px-4 py-2.5 text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer"
+                className="emerald-btn flex-1 min-h-[46px] rounded-2xl px-4 py-2.5 text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>{isSelf ? 'فتح ملفي الشخصي' : 'مراسلة خاصة'}</span>
@@ -337,7 +337,7 @@ export const UserMiniProfileModal: React.FC = () => {
                 type="button"
                 disabled={togglingFollow}
                 onClick={handleToggleFollow}
-                className={`min-h-[46px] rounded-2xl border px-3.5 py-2.5 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition disabled:opacity-50 ${
+                className={`min-h-[46px] rounded-2xl border px-3.5 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition disabled:opacity-50 ${
                   followRel.isMutual
                     ? 'bg-amber-50 border-amber-300 text-amber-800'
                     : followRel.iFollowThem
@@ -367,7 +367,7 @@ export const UserMiniProfileModal: React.FC = () => {
               <button
                 type="button"
                 onClick={handleGiftAction}
-                className="gold-btn min-h-[46px] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition shrink-0"
+                className="gold-btn min-h-[46px] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition shrink-0"
               >
                 <Gift className="w-4 h-4" />
                 <span>هدية</span>

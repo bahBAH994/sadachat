@@ -1,4 +1,20 @@
 @import "tailwindcss";
+* {
+  font-family: 'Cairo', sans-serif !important;
+}
+
+body {
+  font-weight: 500;
+}
+
+h1,
+h2,
+h3,
+h4,
+button,
+strong {
+  font-weight: 600;
+}
 
 @layer base {
   :root {
@@ -98,7 +114,7 @@
 .emerald-btn {
   background: linear-gradient(135deg, #22E568 0%, #10B981 55%, #059669 100%);
   color: #FFFFFF;
-  font-weight: 700;
+  font-weight: 600;
   box-shadow: 0 8px 22px -6px rgba(16, 185, 129, 0.55);
   transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease, box-shadow 150ms ease;
 }
@@ -161,7 +177,7 @@
 .gold-btn {
   background: linear-gradient(135deg, #F0D278 0%, #D4AF37 55%, #A67C1E 100%);
   color: #070913;
-  font-weight: 700;
+  font-weight: 600;
   box-shadow: 0 6px 20px -4px rgba(212, 175, 55, 0.45);
   transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease, filter 160ms ease;
 }

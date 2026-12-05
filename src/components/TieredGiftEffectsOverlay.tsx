@@ -62,12 +62,12 @@ export const TieredGiftEffectsOverlay: React.FC<TieredGiftEffectsOverlayProps> =
               </div>
 
               <div className="min-w-0 flex-1 text-right">
-                <p className="text-[11px] font-extrabold text-white truncate leading-tight">
+                <p className="text-[11px] font-semibold text-white truncate leading-tight">
                   <span className="text-[#FCE9A6]">{notice.senderName}</span>{' '}
                   <span className="text-slate-300 font-semibold">أهدى</span>{' '}
                   <span className="text-amber-200">{notice.recipientName}</span>
                 </p>
-                <p className="text-[10px] font-bold text-amber-100/90 truncate mt-0.5">
+                <p className="text-[10px] font-semibold text-amber-100/90 truncate mt-0.5">
                   {notice.gift.name}
                   {notice.quantity > 1 ? ` ×${notice.quantity}` : ''}
                 </p>
@@ -78,7 +78,7 @@ export const TieredGiftEffectsOverlay: React.FC<TieredGiftEffectsOverlayProps> =
                 initial={{ scale: 1.55 }}
                 animate={{ scale: 1 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 18 }}
-                className="shrink-0 rounded-xl bg-gradient-to-br from-[#FEF08A] via-[#D4AF37] to-[#B45309] px-2 py-1 text-[11px] font-mono-num font-black text-[#070913] shadow-[0_0_14px_rgba(251,191,36,0.65)]"
+                className="shrink-0 rounded-xl bg-gradient-to-br from-[#FEF08A] via-[#D4AF37] to-[#B45309] px-2 py-1 text-[11px] font-mono-num font-semibold text-[#070913] shadow-[0_0_14px_rgba(251,191,36,0.65)]"
               >
                 Combo x{notice.comboCount}
               </motion.div>
@@ -139,7 +139,7 @@ export const TieredGiftEffectsOverlay: React.FC<TieredGiftEffectsOverlayProps> =
                 />
 
                 <div className="relative flex flex-col items-center">
-                  <div className="flex items-center justify-center gap-1.5 text-[11px] font-extrabold text-[#FCE9A6] mb-2">
+                  <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[#FCE9A6] mb-2">
                     <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                     <span>هدية مميزة متوهجة</span>
                     <Sparkles className="w-3.5 h-3.5 text-amber-300" />
@@ -171,14 +171,14 @@ export const TieredGiftEffectsOverlay: React.FC<TieredGiftEffectsOverlayProps> =
                     </motion.div>
                   </div>
 
-                  <h4 className="mt-1 text-base font-black gold-gradient-text">
+                  <h4 className="mt-1 text-base font-semibold gold-gradient-text">
                     {mediumCelebrationGift.gift.name}
                     {mediumCelebrationGift.quantity > 1
                       ? ` ×${mediumCelebrationGift.quantity}`
                       : ''}
                   </h4>
 
-                  <p className="mt-1 text-xs sm:text-sm font-bold text-white leading-snug">
+                  <p className="mt-1 text-xs sm:text-sm font-semibold text-white leading-snug">
                     من <span className="text-[#FCE9A6]">{mediumCelebrationGift.senderName}</span>{' '}
                     إلى{' '}
                     <span className="text-amber-300">
@@ -189,13 +189,13 @@ export const TieredGiftEffectsOverlay: React.FC<TieredGiftEffectsOverlayProps> =
                   </p>
 
                   {mediumCelebrationGift.comboCount > 1 && (
-                    <span className="mt-2 inline-flex items-center rounded-full bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] px-3 py-0.5 text-[11px] font-mono-num font-black text-[#070913] shadow">
+                    <span className="mt-2 inline-flex items-center rounded-full bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] px-3 py-0.5 text-[11px] font-mono-num font-semibold text-[#070913] shadow">
                       Combo x{mediumCelebrationGift.comboCount}
                     </span>
                   )}
 
                   {mediumCelebrationGift.luckyMultiplier ? (
-                    <p className="mt-1.5 text-[11px] font-mono-num font-extrabold text-emerald-300">
+                    <p className="mt-1.5 text-[11px] font-mono-num font-semibold text-emerald-300">
                       مضاعف الحظ ×{mediumCelebrationGift.luckyMultiplier} · +
                       {mediumCelebrationGift.luckyBonusCoins?.toLocaleString('en-US') || 0} كوينز
                     </p>

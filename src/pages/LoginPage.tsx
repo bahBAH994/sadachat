@@ -95,7 +95,7 @@ export const LoginPage: React.FC = () => {
                 />
               </div>
             )}
-            <h1 className="text-2xl sm:text-3xl font-extrabold gold-gradient-text tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-semibold gold-gradient-text tracking-tight">
               صَدَى - SADA
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 mt-1">
@@ -110,7 +110,7 @@ export const LoginPage: React.FC = () => {
                 setMode('register');
                 setError(null);
               }}
-              className={`min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+              className={`min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
                 mode === 'register'
                   ? 'bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 text-slate-950 shadow-sm'
                   : 'text-slate-300 hover:text-white'
@@ -124,7 +124,7 @@ export const LoginPage: React.FC = () => {
                 setMode('login');
                 setError(null);
               }}
-              className={`min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+              className={`min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
                 mode === 'login'
                   ? 'bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 text-slate-950 shadow-sm'
                   : 'text-slate-300 hover:text-white'
@@ -174,7 +174,7 @@ export const LoginPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setGender('male')}
-                      className={`min-h-[46px] rounded-xl px-2 py-2 text-xs font-bold border transition cursor-pointer flex items-center justify-center gap-1.5 ${
+                      className={`min-h-[46px] rounded-xl px-2 py-2 text-xs font-semibold border transition cursor-pointer flex items-center justify-center gap-1.5 ${
                         gender === 'male'
                           ? 'bg-amber-500/20 border-amber-400 text-amber-200 shadow-[0_0_16px_rgba(245,158,11,0.2)]'
                           : 'bg-slate-950/85 border-slate-700/70 text-slate-300'
@@ -186,7 +186,7 @@ export const LoginPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setGender('female')}
-                      className={`min-h-[46px] rounded-xl px-2 py-2 text-[11px] font-bold border transition cursor-pointer flex items-center justify-center gap-1 ${
+                      className={`min-h-[46px] rounded-xl px-2 py-2 text-[11px] font-semibold border transition cursor-pointer flex items-center justify-center gap-1 ${
                         gender === 'female'
                           ? 'bg-pink-500/20 border-pink-400 text-pink-100 shadow-[0_0_16px_rgba(244,114,182,0.22)]'
                           : 'bg-slate-950/85 border-slate-700/70 text-slate-300'
@@ -321,7 +321,7 @@ export const LoginPage: React.FC = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full min-h-[48px] rounded-xl py-3 px-4 bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/25 hover:brightness-105 active:scale-[0.98] transition disabled:opacity-60 cursor-pointer"
+              className="w-full min-h-[48px] rounded-xl py-3 px-4 bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 text-slate-950 font-semibold text-sm sm:text-base shadow-lg shadow-amber-500/25 hover:brightness-105 active:scale-[0.98] transition disabled:opacity-60 cursor-pointer"
             >
               {submitting
                 ? 'جارٍ التحقق والدخول...'

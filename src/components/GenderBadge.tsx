@@ -12,7 +12,7 @@ export const GenderBadge: React.FC<GenderBadgeProps> = ({ gender }) => {
     <span
       title={isFemale ? 'أنثى' : 'ذكر'}
       aria-label={isFemale ? 'أنثى' : 'ذكر'}
-      className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[11px] font-black leading-none ${
+      className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold leading-none ${
         isFemale ? 'bg-pink-500/15 text-pink-500' : 'bg-blue-500/15 text-blue-500'
       }`}
     >

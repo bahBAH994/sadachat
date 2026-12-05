@@ -215,7 +215,7 @@ export const MeetPage: React.FC = () => {
 
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <p className="text-xs sm:text-sm font-extrabold text-slate-900 truncate">
+              <p className="text-xs sm:text-sm font-semibold text-slate-900 truncate">
                 <VipUserName name={u.displayName} vipTier={vipInfo.key} />
               </p>
               <GenderBadge gender={u.gender} />
@@ -228,7 +228,7 @@ export const MeetPage: React.FC = () => {
               )}
             </div>
 
-            <div className="flex items-center flex-wrap gap-1.5 text-[10px] font-bold">
+            <div className="flex items-center flex-wrap gap-1.5 text-[10px] font-semibold">
               {liveOnline ? (
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-emerald-700">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -259,7 +259,7 @@ export const MeetPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate(`/messages?to=${encodeURIComponent(u.id)}`)}
-            className="flex-1 emerald-btn min-h-[36px] rounded-xl px-3 py-1.5 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex-1 emerald-btn min-h-[36px] rounded-xl px-3 py-1.5 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             <span>مراسلة</span>
@@ -269,7 +269,7 @@ export const MeetPage: React.FC = () => {
             type="button"
             disabled={isToggling}
             onClick={() => handleToggleFollow(u.id)}
-            className={`min-h-[36px] rounded-xl px-3 py-1.5 text-xs font-extrabold flex items-center justify-center gap-1 cursor-pointer transition border disabled:opacity-50 ${
+            className={`min-h-[36px] rounded-xl px-3 py-1.5 text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer transition border disabled:opacity-50 ${
               rel.isMutual
                 ? 'bg-amber-50 border-amber-300 text-amber-800'
                 : rel.iFollowThem
@@ -326,7 +326,7 @@ export const MeetPage: React.FC = () => {
           </div>
 
           <div className="flex items-center justify-between gap-2 text-[11px]">
-            <span className="font-extrabold text-emerald-700 flex items-center gap-1.5">
+            <span className="font-semibold text-emerald-700 flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>
                 {isSearching
@@ -338,7 +338,7 @@ export const MeetPage: React.FC = () => {
         </section>
 
         <section className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y pb-4 space-y-3">
-          <h1 className="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+          <h1 className="text-sm sm:text-base font-semibold text-slate-900 flex items-center gap-2">
             <FriendsIcon className="w-5 h-5" />
             <span>الأصدقاء المتصلون حالياً</span>
           </h1>
@@ -351,13 +351,13 @@ export const MeetPage: React.FC = () => {
             </div>
           ) : searchError ? (
             <div className="light-card rounded-2xl p-6 text-center">
-              <p className="text-xs sm:text-sm font-bold text-rose-700">
+              <p className="text-xs sm:text-sm font-semibold text-rose-700">
                 تعذّر البحث عن الأعضاء. يرجى المحاولة مرة أخرى.
               </p>
             </div>
           ) : displayedUsers.length === 0 ? (
             <div className="light-card rounded-2xl p-6 text-center space-y-2">
-              <p className="text-xs sm:text-sm font-bold text-slate-700">
+              <p className="text-xs sm:text-sm font-semibold text-slate-700">
                 {isSearching
                   ? 'لا توجد نتائج تطابق البحث.'
                   : 'لا يوجد أصدقاء متصلون حالياً'}

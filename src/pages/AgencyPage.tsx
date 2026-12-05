@@ -267,12 +267,12 @@ export const AgencyPage: React.FC = () => {
 
   if (loading || !data) {
     return (
-      <div className="min-h-full bg-[#F5F6FA] p-4 text-center text-sm font-bold text-slate-600">
+      <div className="min-h-full bg-[#F5F6FA] p-4 text-center text-sm font-semibold text-slate-600">
         <div className="max-w-5xl mx-auto space-y-3">
           <button
             type="button"
             onClick={() => navigate('/profile', { replace: true })}
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700"
           >
             <ArrowRight className="h-4 w-4" />
             رجوع
@@ -308,7 +308,7 @@ export const AgencyPage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('/profile', { replace: true })}
-          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700"
+          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700"
         >
           <ArrowRight className="h-4 w-4" />
           رجوع
@@ -316,11 +316,11 @@ export const AgencyPage: React.FC = () => {
         {/* Crisp Dark Royal Top Banner */}
         <section className="rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#17253D] to-[#064E3B] p-5 sm:p-6 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 px-3 py-1 text-[11px] font-bold text-emerald-200">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 px-3 py-1 text-[11px] font-semibold text-emerald-200">
               <AgencyIcon className="w-3.5 h-3.5" />
               <span>منظومة الوكالات والمضيفين — صَدَى</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black">
+            <h1 className="text-xl sm:text-2xl font-semibold">
               {activeTab === 'my-agency'
                 ? myAgency
                   ? 'وكالتي — متابعة المضيفين والتارجت الأسبوعي'
@@ -337,7 +337,7 @@ export const AgencyPage: React.FC = () => {
           </div>
 
           {user?.hostBadge && (
-            <div className="rounded-2xl bg-amber-400/20 border border-amber-300/40 px-4 py-2.5 flex items-center gap-2 text-xs font-extrabold text-[#FCE9A6] shrink-0">
+            <div className="rounded-2xl bg-amber-400/20 border border-amber-300/40 px-4 py-2.5 flex items-center gap-2 text-xs font-semibold text-[#FCE9A6] shrink-0">
               <BadgeCheck className="w-4 h-4 text-amber-300" />
               <span>{user.hostBadge}</span>
             </div>
@@ -350,7 +350,7 @@ export const AgencyPage: React.FC = () => {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs sm:text-sm font-bold text-emerald-800"
+              className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs sm:text-sm font-semibold text-emerald-800"
             >
               {feedback}
             </motion.div>
@@ -358,7 +358,7 @@ export const AgencyPage: React.FC = () => {
         </AnimatePresence>
 
         {error && (
-          <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs sm:text-sm font-bold text-rose-700">
+          <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs sm:text-sm font-semibold text-rose-700">
             {error}
           </div>
         )}
@@ -366,7 +366,7 @@ export const AgencyPage: React.FC = () => {
         {pendingAgency && (
           <section
             role="status"
-            className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-bold leading-6 text-amber-900"
+            className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold leading-6 text-amber-900"
           >
             طلب تأسيس الوكالة «{pendingAgency.name}» قيد المراجعة لدى الإدارة العليا.
           </section>
@@ -379,29 +379,29 @@ export const AgencyPage: React.FC = () => {
             <section className="light-card rounded-3xl p-4 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                 <div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-0.5">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-0.5">
                     <AgencyIcon className="w-3.5 h-3.5" />
                     وكالة معتمدة · ID: {formatShortNumericId(myAgency.agency.id).slice(0, 6)}
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-1.5 break-words">
+                  <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 mt-1.5 break-words">
                     {myAgency.agency.name}
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5 break-words">{myAgency.agency.description}</p>
                 </div>
 
                 <div className="flex flex-col sm:items-end gap-1.5">
-                  <span className="text-[11px] font-bold text-slate-500">كود الوكالة الرسمي</span>
+                  <span className="text-[11px] font-semibold text-slate-500">كود الوكالة الرسمي</span>
                   <div className="flex items-center gap-2">
                     <span
                       dir="ltr"
-                      className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 font-mono-num text-sm font-black text-amber-900 tracking-wider"
+                      className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 font-mono-num text-sm font-semibold text-amber-900 tracking-wider"
                     >
                       {myAgency.agency.code}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleCopyCode(myAgency.agency.code)}
-                      className="emerald-btn min-h-[44px] rounded-xl px-3.5 py-1.5 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
+                      className="emerald-btn min-h-[44px] rounded-xl px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                     >
                       {copiedCode ? (
                         <>
@@ -422,27 +422,27 @@ export const AgencyPage: React.FC = () => {
               {/* KPI Stats Grid */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4">
-                  <div className="flex items-center justify-between text-xs text-slate-500 font-bold">
+                  <div className="flex items-center justify-between text-xs text-slate-500 font-semibold">
                     <span>عدد المضيفين</span>
                     <Users className="w-4 h-4 text-emerald-600" />
                   </div>
-                  <p className="mt-2 text-2xl font-black font-mono-num text-slate-900">
+                  <p className="mt-2 text-2xl font-semibold font-mono-num text-slate-900">
                     {myAgency.hosts.length}
                   </p>
                 </div>
 
                 <div className="rounded-2xl bg-sky-50 border border-sky-200 p-4">
-                  <div className="flex items-center justify-between text-xs text-sky-800 font-bold">
+                  <div className="flex items-center justify-between text-xs text-sky-800 font-semibold">
                     <span>إجمالي التارجت الأسبوعي</span>
                     <Calendar className="w-4 h-4 text-sky-600" />
                   </div>
-                  <p className="mt-2 text-2xl font-black font-mono-num text-sky-900">
+                  <p className="mt-2 text-2xl font-semibold font-mono-num text-sky-900">
                     <span className="inline-flex items-center gap-1">
                       {myAgency.weeklyAgencyTotalDiamonds.toLocaleString('en-US')}
                       <DiamondIcon className="w-5 h-5" />
                     </span>
                   </p>
-                  <p className="mt-1 text-[10px] font-bold text-sky-700">
+                  <p className="mt-1 text-[10px] font-semibold text-sky-700">
                     من هدف أسبوعي {weeklyAgencyTarget.toLocaleString('en-US')} ألماس
                   </p>
                   <div className="mt-2 h-2 overflow-hidden rounded-full bg-sky-100">
@@ -461,11 +461,11 @@ export const AgencyPage: React.FC = () => {
                 </div>
 
                 <div className="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
-                  <div className="flex items-center justify-between text-xs text-indigo-800 font-bold">
+                  <div className="flex items-center justify-between text-xs text-indigo-800 font-semibold">
                     <span>تراكمي ألماس الوكالة</span>
                     <DiamondIcon className="w-4 h-4 text-indigo-600" />
                   </div>
-                  <p className="mt-2 text-2xl font-black font-mono-num text-indigo-900">
+                  <p className="mt-2 text-2xl font-semibold font-mono-num text-indigo-900">
                     <span className="inline-flex items-center gap-1">
                       {myAgency.agency.totalHostDiamonds.toLocaleString('en-US')}
                       <DiamondIcon className="w-5 h-5" />
@@ -480,11 +480,11 @@ export const AgencyPage: React.FC = () => {
             {myAgency.pendingApplications.length > 0 && (
               <section className="light-card rounded-3xl p-5 space-y-3 border border-amber-200 bg-amber-50/40">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm sm:text-base font-black text-amber-950 flex items-center gap-2">
+                  <h3 className="text-sm sm:text-base font-semibold text-amber-950 flex items-center gap-2">
                     <Clock className="w-4 h-4 text-amber-600" />
                     <span>طلبات انضمام مضيفين جدد ({myAgency.pendingApplications.length})</span>
                   </h3>
-                  <span className="rounded-full bg-amber-100 border border-amber-300 px-3 py-0.5 text-[11px] font-extrabold text-amber-800">
+                  <span className="rounded-full bg-amber-100 border border-amber-300 px-3 py-0.5 text-[11px] font-semibold text-amber-800">
                     بانتظار موافقة الإدارة
                   </span>
                 </div>
@@ -504,13 +504,13 @@ export const AgencyPage: React.FC = () => {
                           size="sm"
                         />
                         <div className="min-w-0">
-                          <p className="text-xs sm:text-sm font-extrabold text-slate-900 truncate">
+                          <p className="text-xs sm:text-sm font-semibold text-slate-900 truncate">
                             {app.displayName}
                           </p>
                           <p className="text-[11px] text-slate-500 line-clamp-1">{app.bio}</p>
                         </div>
                       </div>
-                      <span className="rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold text-amber-800 shrink-0 self-start sm:self-center">
+                      <span className="rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-semibold text-amber-800 shrink-0 self-start sm:self-center">
                         بانتظار موافقة الإدارة ⏳
                       </span>
                     </div>
@@ -523,11 +523,11 @@ export const AgencyPage: React.FC = () => {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
               <section className="lg:col-span-12 light-card rounded-3xl p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+                  <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
                     <Award className="w-5 h-5 text-emerald-600" />
                     <span>المضيفون والتارجت الأسبوعي المحقق</span>
                   </h3>
-                  <span className="text-xs font-bold text-slate-500 font-mono-num">
+                  <span className="text-xs font-semibold text-slate-500 font-mono-num">
                     {myAgency.hosts.length} مضيف
                   </span>
                 </div>
@@ -535,7 +535,7 @@ export const AgencyPage: React.FC = () => {
                 {myAgency.hosts.length === 0 ? (
                   <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-6 text-center text-xs text-slate-500 space-y-1.5">
                     <p>لا يوجد مضيفون معتمدون في وكالتك حتى الآن.</p>
-                    <p className="font-bold text-emerald-700 font-mono-num">
+                    <p className="font-semibold text-emerald-700 font-mono-num">
                       شارك كود ({myAgency.agency.code}) أو رقم الوكالة ليقدّم المضيفون عبر مركز المضيف!
                     </p>
                   </div>
@@ -560,12 +560,12 @@ export const AgencyPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => openMiniProfile(host.id, host)}
-                                className="text-sm font-extrabold text-slate-900 hover:text-emerald-700 truncate cursor-pointer text-right"
+                                className="text-sm font-semibold text-slate-900 hover:text-emerald-700 truncate cursor-pointer text-right"
                               >
                                 {host.displayName}
                               </button>
                               <VipTierBadge vipTier={getUserVipTierInfo(host as Partial<User>).key} compact />
-                              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
                                 <BadgeCheck className="w-3 h-3" />
                                 {host.hostBadge}
                               </span>
@@ -582,10 +582,10 @@ export const AgencyPage: React.FC = () => {
 
                         <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                           <div className="rounded-xl bg-sky-50 border border-sky-200 px-3 py-1.5 text-center font-mono-num">
-                            <span className="block text-[10px] font-bold text-sky-700">
+                            <span className="block text-[10px] font-semibold text-sky-700">
                               التارجت الأسبوعي
                             </span>
-                            <span className="text-sm font-black text-sky-900">
+                            <span className="text-sm font-semibold text-sky-900">
                               {host.weeklyDiamonds.toLocaleString('en-US')}{' '}
                               <DiamondIcon className="inline w-3.5 h-3.5" />
                             </span>
@@ -593,7 +593,7 @@ export const AgencyPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => navigate(`/messages?to=${host.id}`)}
-                            className="min-h-[44px] rounded-xl border border-slate-200 bg-white hover:border-emerald-400 px-3 text-xs font-bold text-slate-700 flex items-center gap-1 cursor-pointer"
+                            className="min-h-[44px] rounded-xl border border-slate-200 bg-white hover:border-emerald-400 px-3 text-xs font-semibold text-slate-700 flex items-center gap-1 cursor-pointer"
                           >
                             <MessageCircleHeart className="w-3.5 h-3.5 text-emerald-600" />
                             <span>مراسلة</span>
@@ -616,15 +616,15 @@ export const AgencyPage: React.FC = () => {
               <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-100 text-2xl">
                 ⏳
               </span>
-              <h2 className="mt-3 text-lg font-black text-slate-900">
+              <h2 className="mt-3 text-lg font-semibold text-slate-900">
                 طلبك لإنشاء وكالة رسمية قيد المراجعة
               </h2>
-              <span className="mt-2 inline-flex rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-900">
+              <span className="mt-2 inline-flex rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
                 بانتظار موافقة الإدارة العليا ⏳
               </span>
               {officialAgencyRequest && (
                 <>
-                  <p className="mt-3 text-sm font-bold text-slate-700">
+                  <p className="mt-3 text-sm font-semibold text-slate-700">
                     {officialAgencyRequest.agencyName}
                   </p>
                   <p className="mt-1 text-xs text-slate-500">
@@ -637,21 +637,21 @@ export const AgencyPage: React.FC = () => {
                 type="button"
                 disabled={cancellingOfficialRequest}
                 onClick={() => void handleCancelOfficialRequest()}
-                className="mt-5 min-h-11 rounded-xl border border-rose-200 bg-rose-50 px-5 text-xs font-extrabold text-rose-700 hover:bg-rose-100 disabled:opacity-60"
+                className="mt-5 min-h-11 rounded-xl border border-rose-200 bg-rose-50 px-5 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-60"
               >
                 {cancellingOfficialRequest ? 'جارٍ إلغاء الطلب...' : 'إلغاء الطلب'}
               </button>
             </section>
           ) : officialAgencyStatus === 'suspended' ? (
             <section className="light-card rounded-3xl border border-rose-200 bg-rose-50 p-6 text-center">
-              <h2 className="text-lg font-black text-rose-900">وكالتك الرسمية معلّقة حالياً</h2>
+              <h2 className="text-lg font-semibold text-rose-900">وكالتك الرسمية معلّقة حالياً</h2>
               <p className="mt-2 text-sm text-rose-800">
                 يرجى التواصل مع الإدارة العليا لمراجعة حالة الوكالة.
               </p>
             </section>
           ) : officialAgencyStatus === 'approved' ? (
             <section className="light-card rounded-3xl p-6 text-center">
-              <h2 className="text-lg font-black text-slate-900">
+              <h2 className="text-lg font-semibold text-slate-900">
                 أنت عضو في وكالة معتمدة{joinedAgency ? `: ${joinedAgency.name}` : ''}
               </h2>
               <p className="mt-2 text-sm text-slate-600">
@@ -660,7 +660,7 @@ export const AgencyPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/agency?tab=host-center')}
-                className="gold-btn mt-4 min-h-11 rounded-xl px-5 text-xs font-extrabold"
+                className="gold-btn mt-4 min-h-11 rounded-xl px-5 text-xs font-semibold"
               >
                 فتح مركز المضيف
               </button>
@@ -675,14 +675,14 @@ export const AgencyPage: React.FC = () => {
                   <AgencyIcon className="h-5 w-5" />
                 </span>
                 <div>
-                  <h2 className="text-lg font-black text-slate-900">طلب إنشاء وكالة رسمية</h2>
+                  <h2 className="text-lg font-semibold text-slate-900">طلب إنشاء وكالة رسمية</h2>
                   <p className="text-xs text-slate-500">
                     أرسل بيانات الوكالة للمراجعة من الإدارة العليا.
                   </p>
                 </div>
               </div>
               <div className="space-y-3">
-                <label className="block text-xs font-bold text-slate-700">
+                <label className="block text-xs font-semibold text-slate-700">
                   اسم الوكالة
                   <input
                     type="text"
@@ -699,7 +699,7 @@ export const AgencyPage: React.FC = () => {
                     className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none"
                   />
                 </label>
-                <label className="block text-xs font-bold text-slate-700">
+                <label className="block text-xs font-semibold text-slate-700">
                   نبذة عن الوكالة
                   <textarea
                     required
@@ -715,7 +715,7 @@ export const AgencyPage: React.FC = () => {
                     className="mt-1 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none"
                   />
                 </label>
-                <label className="block text-xs font-bold text-slate-700">
+                <label className="block text-xs font-semibold text-slate-700">
                   واتساب أو وسيلة التواصل
                   <input
                     type="text"
@@ -735,7 +735,7 @@ export const AgencyPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={submittingOfficialRequest}
-                className="emerald-btn mt-4 min-h-11 w-full rounded-xl text-sm font-extrabold disabled:opacity-60"
+                className="emerald-btn mt-4 min-h-11 w-full rounded-xl text-sm font-semibold disabled:opacity-60"
               >
                 {submittingOfficialRequest ? 'جارٍ إرسال الطلب...' : 'إرسال طلب إنشاء وكالة'}
               </button>
@@ -751,22 +751,22 @@ export const AgencyPage: React.FC = () => {
               <section className="light-card rounded-3xl p-5 sm:p-6 border border-emerald-200 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-extrabold text-emerald-800">
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-800">
                       <BadgeCheck className="w-4 h-4 text-emerald-600" />
                       <span>{user?.hostBadge || 'مضيف رسمي معتمد'}</span>
                     </div>
-                    <h2 className="text-lg sm:text-xl font-black text-slate-900">
+                    <h2 className="text-lg sm:text-xl font-semibold text-slate-900">
                       أنت مضيف معتمد في وكالة: {joinedAgency.name}
                     </h2>
                     <p className="text-xs text-slate-600">
-                      مدير الوكالة: <span className="font-bold text-slate-900">{joinedAgency.ownerName}</span> · الكود:{' '}
-                      <span className="font-mono-num font-bold text-emerald-700">{joinedAgency.code}</span>
+                      مدير الوكالة: <span className="font-semibold text-slate-900">{joinedAgency.ownerName}</span> · الكود:{' '}
+                      <span className="font-mono-num font-semibold text-emerald-700">{joinedAgency.code}</span>
                     </p>
                   </div>
 
                   <div className="rounded-2xl bg-sky-50 border border-sky-200 px-5 py-3 text-center">
-                    <span className="block text-[11px] font-bold text-sky-700">أرباحي كمضيف</span>
-                    <span className="text-xl font-black font-mono-num text-sky-900">
+                    <span className="block text-[11px] font-semibold text-sky-700">أرباحي كمضيف</span>
+                    <span className="text-xl font-semibold font-mono-num text-sky-900">
                       {(user?.hostDiamondsEarned ?? 0).toLocaleString('en-US')}{' '}
                       <DiamondIcon className="inline w-4 h-4" />
                     </span>
@@ -777,14 +777,14 @@ export const AgencyPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigate('/')}
-                    className="emerald-btn min-h-[44px] rounded-xl px-4 text-xs font-extrabold cursor-pointer"
+                    className="emerald-btn min-h-[44px] rounded-xl px-4 text-xs font-semibold cursor-pointer"
                   >
                     الدخول للغرف الصوتية
                   </button>
                   <button
                     type="button"
                     onClick={handleLeaveAgency}
-                    className="min-h-[44px] rounded-xl px-4 text-xs font-bold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer"
+                    className="min-h-[44px] rounded-xl px-4 text-xs font-semibold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer"
                   >
                     مغادرة الوكالة
                   </button>
@@ -803,7 +803,7 @@ export const AgencyPage: React.FC = () => {
                     <MicIcon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h2 className="text-base sm:text-lg font-black text-slate-900">
+                    <h2 className="text-base sm:text-lg font-semibold text-slate-900">
                       طلب الانضمام إلى وكالة كمضيف رسمي
                     </h2>
                     <p className="text-xs text-slate-500">
@@ -814,7 +814,7 @@ export const AgencyPage: React.FC = () => {
 
                 {/* Agency ID / Code Input + Live Lookup */}
                 <div className="space-y-2">
-                  <label className="block text-xs font-bold text-slate-700">
+                  <label className="block text-xs font-semibold text-slate-700">
                     رقم الوكالة أو الكود (مثال: SADA-1000)
                   </label>
                   <div className="relative">
@@ -846,15 +846,15 @@ export const AgencyPage: React.FC = () => {
                       ) : lookedUpAgency ? (
                         <div className="flex items-center justify-between gap-2">
                           <div>
-                            <p className="font-black text-sm text-emerald-900">
+                            <p className="font-semibold text-sm text-emerald-900">
                               ✓ تم العثور على الوكالة: {lookedUpAgency.name}
                             </p>
                             <p className="text-[11px] text-emerald-700 mt-0.5">
                               الوكيل المسؤول: {lookedUpAgency.ownerName} · الكود:{' '}
-                              <span className="font-mono-num font-bold">{lookedUpAgency.code}</span>
+                              <span className="font-mono-num font-semibold">{lookedUpAgency.code}</span>
                             </p>
                           </div>
-                          <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-extrabold text-emerald-700 border border-emerald-200">
+                          <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-emerald-700 border border-emerald-200">
                             {lookedUpAgency.hostIds.length} مضيف
                           </span>
                         </div>
@@ -867,7 +867,7 @@ export const AgencyPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
                     نبذة المضيف وخبرتك الصوتية
                   </label>
                   <textarea
@@ -884,7 +884,7 @@ export const AgencyPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={submittingApp || !lookedUpAgency}
-                  className="emerald-btn w-full min-h-[46px] rounded-2xl text-sm font-extrabold cursor-pointer disabled:opacity-50"
+                  className="emerald-btn w-full min-h-[46px] rounded-2xl text-sm font-semibold cursor-pointer disabled:opacity-50"
                 >
                   {submittingApp ? 'جارٍ إرسال الطلب...' : 'انضمام للوكالة'}
                 </button>
@@ -893,7 +893,7 @@ export const AgencyPage: React.FC = () => {
 
             {!myAgency && !joinedAgency && data.publicAgencies.length > 0 && (
               <section className="light-card rounded-3xl p-5 space-y-3">
-                <h3 className="text-base font-black text-slate-900">
+                <h3 className="text-base font-semibold text-slate-900">
                   الوكالات المعتمدة للانضمام
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -907,13 +907,13 @@ export const AgencyPage: React.FC = () => {
                       }}
                       className="rounded-2xl border border-amber-200 bg-gradient-to-br from-slate-950 to-slate-800 p-4 text-right text-white hover:border-amber-400"
                     >
-                      <span className="block font-extrabold">{agency.name}</span>
+                      <span className="block font-semibold">{agency.name}</span>
                       <span className="mt-1 block text-xs text-slate-300">
                         {agency.description}
                       </span>
                       <span
                         dir="ltr"
-                        className="mt-2 inline-block font-mono-num text-xs font-bold text-amber-300"
+                        className="mt-2 inline-block font-mono-num text-xs font-semibold text-amber-300"
                       >
                         {agency.code} · {agency.hostCount} مضيف
                       </span>
@@ -926,7 +926,7 @@ export const AgencyPage: React.FC = () => {
             {/* User's Submitted Applications History */}
             {myApplications.length > 0 && (
               <section className="light-card rounded-3xl p-5 space-y-3">
-                <h3 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
+                <h3 className="text-sm sm:text-base font-semibold text-slate-900 flex items-center gap-2">
                   <Clock className="w-4 h-4 text-amber-600" />
                   <span>حالة طلبات الانضمام للوكالات</span>
                 </h3>
@@ -937,7 +937,7 @@ export const AgencyPage: React.FC = () => {
                       className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-extrabold text-slate-900">
+                        <p className="text-sm font-semibold text-slate-900">
                           وكالة: {app.agencyName}
                         </p>
                         <p className="text-xs text-slate-500 mt-0.5 line-clamp-2">{app.bio}</p>
@@ -947,7 +947,7 @@ export const AgencyPage: React.FC = () => {
                       </div>
 
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-extrabold shrink-0 self-start sm:self-center border ${
+                        className={`rounded-full px-3 py-1 text-xs font-semibold shrink-0 self-start sm:self-center border ${
                           app.status === 'approved'
                             ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
                             : app.status === 'rejected'

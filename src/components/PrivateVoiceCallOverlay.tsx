@@ -460,33 +460,33 @@ export const PrivateVoiceCallOverlay: React.FC = () => {
         <div className="mb-7 rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/10 p-2.5">
           <AvatarWithFrame src={peer.avatarUrl} alt={peer.displayName} frameId={peer.frameId} size="xl" />
         </div>
-        <h2 className="text-xl font-black text-[#FFF4CB]">{peer.displayName}</h2>
+        <h2 className="text-xl font-semibold text-[#FFF4CB]">{peer.displayName}</h2>
         {call.status === 'ringing' && (
-          <p className="mt-2 text-sm font-bold text-amber-100/70">
+          <p className="mt-2 text-sm font-semibold text-amber-100/70">
             {isIncoming ? 'مكالمة صوتية واردة' : `جاري الاتصال بـ ${peer.displayName}...`}
           </p>
         )}
         {call.status === 'accepted' && (
           <>
-            <p className="mt-2 text-xs font-bold tracking-widest text-emerald-300">مكالمة نشطة</p>
-            <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#F3D37A]">
+            <p className="mt-2 text-xs font-semibold tracking-widest text-emerald-300">مكالمة نشطة</p>
+            <p className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#F3D37A]">
               {formatDuration(elapsedSeconds)}
             </p>
           </>
         )}
         {(call.status === 'ended' || call.status === 'rejected') && (
-          <p className="mt-2 text-sm font-bold text-amber-100/70">
+          <p className="mt-2 text-sm font-semibold text-amber-100/70">
             {call.status === 'rejected' ? 'تم رفض المكالمة' : 'انتهت المكالمة'}
           </p>
         )}
-        {error && <p role="alert" className="mt-4 text-xs font-bold text-rose-300">{error}</p>}
+        {error && <p role="alert" className="mt-4 text-xs font-semibold text-rose-300">{error}</p>}
 
         {call.status === 'ringing' && isIncoming && (
           <div className="mt-9 flex w-full items-center justify-center gap-8">
             <button
               type="button"
               onClick={() => void handleEnd('rejected')}
-              className="flex min-h-20 min-w-24 flex-col items-center justify-center gap-2 rounded-2xl bg-rose-600 px-4 text-xs font-extrabold text-white shadow-lg shadow-rose-950/40"
+              className="flex min-h-20 min-w-24 flex-col items-center justify-center gap-2 rounded-2xl bg-rose-600 px-4 text-xs font-semibold text-white shadow-lg shadow-rose-950/40"
             >
               <PhoneOff className="h-6 w-6" />
               رفض
@@ -494,7 +494,7 @@ export const PrivateVoiceCallOverlay: React.FC = () => {
             <button
               type="button"
               onClick={() => void handleAnswer()}
-              className="flex min-h-20 min-w-24 flex-col items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 text-xs font-extrabold text-white shadow-lg shadow-emerald-950/40"
+              className="flex min-h-20 min-w-24 flex-col items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 text-xs font-semibold text-white shadow-lg shadow-emerald-950/40"
             >
               <Phone className="h-6 w-6" />
               ردّ على المكالمة
@@ -514,7 +514,7 @@ export const PrivateVoiceCallOverlay: React.FC = () => {
                 });
                 setIsMuted(nextMuted);
               }}
-              className="flex flex-col items-center gap-2 text-[10px] font-bold text-white/80"
+              className="flex flex-col items-center gap-2 text-[10px] font-semibold text-white/80"
             >
               <span className={`flex h-14 w-14 items-center justify-center rounded-full border ${isMuted ? 'border-amber-300 bg-amber-300 text-slate-950' : 'border-white/15 bg-white/10 text-white'}`}>
                 {isMuted ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
@@ -529,7 +529,7 @@ export const PrivateVoiceCallOverlay: React.FC = () => {
                 if (audioRef.current) audioRef.current.muted = !nextEnabled;
                 setSpeakerEnabled(nextEnabled);
               }}
-              className="flex flex-col items-center gap-2 text-[10px] font-bold text-white/80"
+              className="flex flex-col items-center gap-2 text-[10px] font-semibold text-white/80"
             >
               <span className={`flex h-14 w-14 items-center justify-center rounded-full border ${speakerEnabled ? 'border-white/15 bg-white/10 text-white' : 'border-amber-300 bg-amber-300 text-slate-950'}`}>
                 {speakerEnabled ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
@@ -539,7 +539,7 @@ export const PrivateVoiceCallOverlay: React.FC = () => {
             <button
               type="button"
               onClick={() => void handleEnd('ended')}
-              className="flex flex-col items-center gap-2 text-[10px] font-bold text-rose-200"
+              className="flex flex-col items-center gap-2 text-[10px] font-semibold text-rose-200"
               aria-label="إنهاء المكالمة"
             >
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-rose-600 text-white shadow-lg shadow-rose-950/50">
@@ -553,7 +553,7 @@ export const PrivateVoiceCallOverlay: React.FC = () => {
           <button
             type="button"
             onClick={() => void handleEnd('ended')}
-            className="mt-9 flex min-h-12 items-center justify-center gap-2 rounded-full bg-rose-600 px-6 text-sm font-extrabold text-white shadow-lg shadow-rose-950/50"
+            className="mt-9 flex min-h-12 items-center justify-center gap-2 rounded-full bg-rose-600 px-6 text-sm font-semibold text-white shadow-lg shadow-rose-950/50"
           >
             <PhoneOff className="h-5 w-5" />
             إنهاء المكالمة
@@ -566,7 +566,7 @@ export const PrivateVoiceCallOverlay: React.FC = () => {
               setCall(null);
               setPeer(null);
             }}
-            className="mt-8 rounded-xl border border-white/15 px-6 py-2.5 text-sm font-extrabold text-white/80"
+            className="mt-8 rounded-xl border border-white/15 px-6 py-2.5 text-sm font-semibold text-white/80"
           >
             إغلاق
           </button>

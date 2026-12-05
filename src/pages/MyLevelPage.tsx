@@ -45,12 +45,12 @@ export const MyLevelPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/profile')}
-            className="inline-flex items-center gap-1.5 rounded-2xl bg-white/5 border border-white/10 px-3.5 py-2 text-xs font-extrabold text-[#FCE9A6] hover:bg-white/10 cursor-pointer transition"
+            className="inline-flex items-center gap-1.5 rounded-2xl bg-white/5 border border-white/10 px-3.5 py-2 text-xs font-semibold text-[#FCE9A6] hover:bg-white/10 cursor-pointer transition"
           >
             <ArrowRight className="w-4 h-4" />
             <span>العودة إلى ملفي</span>
           </button>
-          <span className="text-[11px] font-extrabold text-[#FCE9A6] bg-amber-400/10 border border-amber-300/25 rounded-full px-3 py-1">
+          <span className="text-[11px] font-semibold text-[#FCE9A6] bg-amber-400/10 border border-amber-300/25 rounded-full px-3 py-1">
             نظام المستويين
           </span>
         </div>
@@ -66,21 +66,21 @@ export const MyLevelPage: React.FC = () => {
               />
             </div>
             <div className="space-y-1.5 min-w-0">
-              <h1 className="text-xl sm:text-2xl font-extrabold truncate">{user.displayName}</h1>
+              <h1 className="text-xl sm:text-2xl font-semibold truncate">{user.displayName}</h1>
               <p className="text-xs leading-relaxed text-slate-300">
                 يرتفع مستواك درجة مقابل كل{' '}
-                <span className="font-mono-num font-extrabold text-[#FCE9A6]">500,000</span>{' '}
+                <span className="font-mono-num font-semibold text-[#FCE9A6]">500,000</span>{' '}
                 كوينز من الإرسال أو الاستقبال.
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className="inline-flex items-center gap-1.5 rounded-2xl bg-amber-400/10 border border-amber-300/30 px-3.5 py-2 text-xs font-extrabold text-[#FCE9A6] font-mono-num">
+            <span className="inline-flex items-center gap-1.5 rounded-2xl bg-amber-400/10 border border-amber-300/30 px-3.5 py-2 text-xs font-semibold text-[#FCE9A6] font-mono-num">
               <Crown className="w-4 h-4" />
               <span>داعم Lv.{stats.sendLevel}</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-2xl bg-white/5 border border-white/15 px-3.5 py-2 text-xs font-extrabold text-slate-200 font-mono-num">
+            <span className="inline-flex items-center gap-1.5 rounded-2xl bg-white/5 border border-white/15 px-3.5 py-2 text-xs font-semibold text-slate-200 font-mono-num">
               <Gem className="w-4 h-4 text-[#D4AF37]" />
               <span>مضيف Lv.{stats.receiveLevel}</span>
             </span>
@@ -101,19 +101,19 @@ export const MyLevelPage: React.FC = () => {
                     <Crown className="w-6 h-6" />
                   </div>
                   <div>
-                    <h2 className="text-base font-extrabold text-white">مستوى الإرسال (داعم)</h2>
+                    <h2 className="text-base font-semibold text-white">مستوى الإرسال (داعم)</h2>
                     <p className="text-[11px] text-slate-400">يُحتسب من قيمة الهدايا المرسلة</p>
                   </div>
                 </div>
-                <span className="rounded-2xl bg-gradient-to-br from-[#FCE9A6] to-[#B8860B] text-[#17120a] px-3 py-1.5 text-sm font-black font-mono-num">
+                <span className="rounded-2xl bg-gradient-to-br from-[#FCE9A6] to-[#B8860B] text-[#17120a] px-3 py-1.5 text-sm font-semibold font-mono-num">
                   Lv.{stats.sendLevel}
                 </span>
               </div>
 
               <div className="rounded-2xl bg-black/25 border border-white/10 p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-400 font-bold">إجمالي الهدايا المرسلة</span>
-                  <span className="font-mono-num font-black text-white">
+                  <span className="text-slate-400 font-semibold">إجمالي الهدايا المرسلة</span>
+                  <span className="font-mono-num font-semibold text-white">
                     {stats.sentCoins.toLocaleString('en-US')} 🪙
                   </span>
                 </div>
@@ -124,7 +124,7 @@ export const MyLevelPage: React.FC = () => {
                   />
                 </div>
                 <div className="flex items-center justify-between text-[11px] font-mono-num">
-                  <span className="text-[#FCE9A6] font-bold">{stats.sendProgressPct}% مكتمل</span>
+                  <span className="text-[#FCE9A6] font-semibold">{stats.sendProgressPct}% مكتمل</span>
                   <span className="text-slate-400">
                     متبقي {stats.sendRemainingCoins.toLocaleString('en-US')} كوينز للمستوى التالي
                   </span>
@@ -134,7 +134,7 @@ export const MyLevelPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/')}
-                className="w-full min-h-[42px] rounded-2xl bg-amber-400/10 hover:bg-amber-400/15 border border-amber-300/25 text-xs font-extrabold text-[#FCE9A6] flex items-center justify-center gap-1.5 cursor-pointer transition"
+                className="w-full min-h-[42px] rounded-2xl bg-amber-400/10 hover:bg-amber-400/15 border border-amber-300/25 text-xs font-semibold text-[#FCE9A6] flex items-center justify-center gap-1.5 cursor-pointer transition"
               >
                 <Gift className="w-4 h-4" />
                 <span>أرسل الهدايا في الغرف</span>
@@ -148,19 +148,19 @@ export const MyLevelPage: React.FC = () => {
                     <Gem className="w-6 h-6" />
                   </div>
                   <div>
-                    <h2 className="text-base font-extrabold text-white">مستوى الاستقبال (مضيف)</h2>
+                    <h2 className="text-base font-semibold text-white">مستوى الاستقبال (مضيف)</h2>
                     <p className="text-[11px] text-slate-400">يُحتسب من قيمة الهدايا المستلمة</p>
                   </div>
                 </div>
-                <span className="rounded-2xl bg-white/10 border border-white/15 text-[#FCE9A6] px-3 py-1.5 text-sm font-black font-mono-num">
+                <span className="rounded-2xl bg-white/10 border border-white/15 text-[#FCE9A6] px-3 py-1.5 text-sm font-semibold font-mono-num">
                   Lv.{stats.receiveLevel}
                 </span>
               </div>
 
               <div className="rounded-2xl bg-black/25 border border-white/10 p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-400 font-bold">قيمة الهدايا المستلمة</span>
-                  <span className="font-mono-num font-black text-white">
+                  <span className="text-slate-400 font-semibold">قيمة الهدايا المستلمة</span>
+                  <span className="font-mono-num font-semibold text-white">
                     {stats.receivedCoins.toLocaleString('en-US')} 🪙
                   </span>
                 </div>
@@ -171,7 +171,7 @@ export const MyLevelPage: React.FC = () => {
                   />
                 </div>
                 <div className="flex items-center justify-between text-[11px] font-mono-num">
-                  <span className="text-[#FCE9A6] font-bold">{stats.receiveProgressPct}% مكتمل</span>
+                  <span className="text-[#FCE9A6] font-semibold">{stats.receiveProgressPct}% مكتمل</span>
                   <span className="text-slate-400">
                     متبقي {stats.receiveRemainingCoins.toLocaleString('en-US')} كوينز للمستوى التالي
                   </span>
@@ -181,7 +181,7 @@ export const MyLevelPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/agency?tab=host-center')}
-                className="w-full min-h-[42px] rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-extrabold text-slate-100 flex items-center justify-center gap-1.5 cursor-pointer transition"
+                className="w-full min-h-[42px] rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-100 flex items-center justify-center gap-1.5 cursor-pointer transition"
               >
                 <Sparkles className="w-4 h-4 text-[#D4AF37]" />
                 <span>طوّر حضورك كمضيف رسمي</span>
@@ -193,19 +193,19 @@ export const MyLevelPage: React.FC = () => {
         <section className="rounded-3xl bg-[#111522] border border-white/10 p-5 space-y-3">
           <div className="flex items-center gap-2 text-white">
             <TrendingUp className="w-5 h-5 text-[#D4AF37]" />
-            <h3 className="text-sm sm:text-base font-extrabold">كيف يُحتسب المستوى في صدى؟</h3>
+            <h3 className="text-sm sm:text-base font-semibold">كيف يُحتسب المستوى في صدى؟</h3>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-300">
             <div className="rounded-2xl bg-black/20 border border-white/10 p-3.5 space-y-1">
-              <p className="font-extrabold text-[#FCE9A6]">1. قاعدة 500,000 كوينز</p>
+              <p className="font-semibold text-[#FCE9A6]">1. قاعدة 500,000 كوينز</p>
               <p>كل 500,000 كوينز من الهدايا تمنحك مستوى جديداً.</p>
             </div>
             <div className="rounded-2xl bg-black/20 border border-white/10 p-3.5 space-y-1">
-              <p className="font-extrabold text-[#FCE9A6]">2. مستويان منفصلان</p>
+              <p className="font-semibold text-[#FCE9A6]">2. مستويان منفصلان</p>
               <p>مستوى الإرسال يعكس دعمك للآخرين، والاستقبال يعكس الهدايا التي تلقيتها.</p>
             </div>
             <div className="rounded-2xl bg-black/20 border border-white/10 p-3.5 space-y-1">
-              <p className="font-extrabold text-[#FCE9A6]">3. شارات فورية</p>
+              <p className="font-semibold text-[#FCE9A6]">3. شارات فورية</p>
               <p>تظهر شارتا الداعم والمضيف بجوار اسمك في ملفك الشخصي والغرف.</p>
             </div>
           </div>

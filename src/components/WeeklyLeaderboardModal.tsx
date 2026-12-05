@@ -76,7 +76,7 @@ export const WeeklyLeaderboardModal: React.FC<{
           <div className="flex items-center gap-2">
             <Trophy className="h-5 w-5 text-amber-300" />
             <div>
-              <h2 id="weekly-leaderboard-title" className="font-black text-amber-100">لوحة الشرف الأسبوعية</h2>
+              <h2 id="weekly-leaderboard-title" className="font-semibold text-amber-100">لوحة الشرف الأسبوعية</h2>
               <p className="text-[10px] text-slate-400">تتجدد النتائج مع بداية كل أسبوع</p>
             </div>
           </div>
@@ -92,7 +92,7 @@ export const WeeklyLeaderboardModal: React.FC<{
               type="button"
               onClick={() => setTab(entry.id)}
               aria-pressed={tab === entry.id}
-              className={`min-h-10 rounded-xl px-2 text-xs font-extrabold ${
+              className={`min-h-10 rounded-xl px-2 text-xs font-semibold ${
                 tab === entry.id ? 'bg-amber-300 text-slate-950' : 'text-slate-300 hover:bg-white/5'
               }`}
             >
@@ -145,9 +145,9 @@ const PodiumCard: React.FC<{
 }> = ({ leader, place, className }) => (
   <article className={`flex min-w-0 flex-col items-center rounded-2xl border px-2 py-3 text-center ${place === 0 ? 'min-h-36' : 'min-h-28'} ${className}`}>
     <span className="text-2xl" aria-label={`المركز ${place + 1}`}>{PODIUM_GLYPHS[place]}</span>
-    <p className="mt-1 w-full truncate text-xs font-black text-white">{leader.name}</p>
+    <p className="mt-1 w-full truncate text-xs font-semibold text-white">{leader.name}</p>
     {leader.subtitle && <p className="w-full truncate text-[9px] text-slate-300">{leader.subtitle}</p>}
-    <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-black text-amber-100">
+    <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold text-amber-100">
       {place === 0 ? <Crown className="h-3 w-3" /> : <Medal className="h-3 w-3" />}
       {leader.score.toLocaleString('en-US')}
     </span>
@@ -156,13 +156,13 @@ const PodiumCard: React.FC<{
 
 const LeaderRow: React.FC<{ leader: WeeklyLeader; rank: number }> = ({ leader, rank }) => (
   <article className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
-    <span className="w-7 text-center text-xs font-black text-slate-400">{rank}</span>
+    <span className="w-7 text-center text-xs font-semibold text-slate-400">{rank}</span>
     {leader.avatarUrl ? (
       <img src={leader.avatarUrl} alt="" className="h-9 w-9 rounded-full object-cover" />
     ) : (
       <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10"><Users className="h-4 w-4" /></span>
     )}
-    <span className="min-w-0 flex-1 truncate text-sm font-bold">{leader.name}</span>
-    <span className="text-xs font-black text-amber-200">{leader.score.toLocaleString('en-US')}</span>
+    <span className="min-w-0 flex-1 truncate text-sm font-semibold">{leader.name}</span>
+    <span className="text-xs font-semibold text-amber-200">{leader.score.toLocaleString('en-US')}</span>
   </article>
 );

@@ -45,7 +45,7 @@ export const PWAInstallButton: React.FC<{ variant?: 'compact' | 'full' }> = ({
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2 text-[#F3D37A]">
                 <Smartphone className="w-5 h-5" />
-                <h3 className="text-lg font-bold">تثبيت تطبيق صَدَى</h3>
+                <h3 className="text-lg font-semibold">تثبيت تطبيق صَدَى</h3>
               </div>
               <button
                 type="button"

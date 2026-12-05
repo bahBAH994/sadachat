@@ -284,7 +284,7 @@ export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
                   initial={{ scale: 0.4, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ delay: 0.25 }}
-                  className="relative z-20 -mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#FFF8DC] bg-gradient-to-r from-[#FEF08A] via-[#D4AF37] to-[#B45309] px-3.5 py-1 text-xs sm:text-sm font-mono-num font-black text-[#070913] shadow-[0_0_24px_rgba(251,191,36,0.95)]"
+                  className="relative z-20 -mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#FFF8DC] bg-gradient-to-r from-[#FEF08A] via-[#D4AF37] to-[#B45309] px-3.5 py-1 text-xs sm:text-sm font-mono-num font-semibold text-[#070913] shadow-[0_0_24px_rgba(251,191,36,0.95)]"
                 >
                   {event.quantity > 1 && <span>×{event.quantity}</span>}
                   {event.comboCount > 1 && <span>Combo ×{event.comboCount}</span>}
@@ -299,7 +299,7 @@ export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
               transition={{ delay: 0.16, duration: 0.42, ease: 'easeOut' }}
               className="mt-5 w-full max-w-md rounded-3xl border-2 border-[#FCE9A6]/85 bg-gradient-to-r from-[#2D1A06]/95 via-[#0E0B14]/95 to-[#2D1A06]/95 px-5 py-3.5 shadow-[0_0_52px_rgba(245,158,11,0.75)] text-center relative overflow-hidden"
             >
-              <div className="flex items-center justify-center gap-1.5 text-[11px] font-extrabold text-amber-300 mb-1">
+              <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-amber-300 mb-1">
                 {isDragon ? (
                   <Flame className="w-3.5 h-3.5 text-orange-400" />
                 ) : (
@@ -309,12 +309,12 @@ export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
                 <Sparkles className="w-3.5 h-3.5 text-[#FCE9A6]" />
               </div>
 
-              <p className="text-sm sm:text-base font-extrabold text-white leading-snug">
+              <p className="text-sm sm:text-base font-semibold text-white leading-snug">
                 أهدى <span className="text-[#FCE9A6]">{event.senderName}</span>{' '}
                 <span className="text-amber-300">{event.gift.name}</span>
               </p>
 
-              <p className="text-xs sm:text-sm font-bold text-amber-100/95 mt-1">
+              <p className="text-xs sm:text-sm font-semibold text-amber-100/95 mt-1">
                 إلى{' '}
                 <span className="text-[#FCE9A6]">
                   {event.recipientNames.length > 1
@@ -324,7 +324,7 @@ export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
               </p>
 
               {event.luckyMultiplier ? (
-                <p className="mt-1.5 text-[11px] font-mono-num font-extrabold text-emerald-300">
+                <p className="mt-1.5 text-[11px] font-mono-num font-semibold text-emerald-300">
                   مضاعف الحظ ×{event.luckyMultiplier} · +{event.luckyBonusCoins?.toLocaleString('en-US') || 0} كوينز
                 </p>
               ) : null}

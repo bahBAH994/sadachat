@@ -311,7 +311,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         {!embedded && (
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold gold-gradient-text">
+            <h1 className="text-2xl sm:text-3xl font-semibold gold-gradient-text">
               {referralInviteView ? 'دعوة الأصدقاء' : 'ساحة المسابقات والبطولات الثقافية'}
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 mt-1">
@@ -328,7 +328,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('cultural')}
-              className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
+              className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'cultural'
                   ? 'bg-gradient-to-r from-[#D4AF37] to-[#B58922] text-[#070913]'
                   : 'text-slate-300 hover:text-white'
@@ -341,7 +341,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
           <button
             type="button"
             onClick={() => setActiveTab('referral')}
-            className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
+            className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'referral'
                 ? 'bg-gradient-to-r from-[#D4AF37] to-[#B58922] text-[#070913]'
                 : 'text-slate-300 hover:text-white'
@@ -372,7 +372,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
           <section className="royal-glass rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex-1 space-y-2">
               <div className="flex items-center justify-between text-xs sm:text-sm">
-                <span className="font-extrabold text-[#FCE9A6] flex items-center gap-1.5">
+                <span className="font-semibold text-[#FCE9A6] flex items-center gap-1.5">
                   <CrownIcon className="w-4 h-4" />
                   المستوى الحالي: Lv.{user?.level ?? 1}
                 </span>
@@ -390,10 +390,10 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
             </div>
 
             <div className="flex items-center gap-3 shrink-0 font-mono-num text-xs">
-              <div className="royal-capsule rounded-xl px-3.5 py-2 text-[#FCE9A6] font-bold">
+              <div className="royal-capsule rounded-xl px-3.5 py-2 text-[#FCE9A6] font-semibold">
                 🔥 سلسلة الفوز: {quizStreak}
               </div>
-              <div className="royal-capsule rounded-xl px-3.5 py-2 text-emerald-300 font-bold">
+              <div className="royal-capsule rounded-xl px-3.5 py-2 text-emerald-300 font-semibold">
                 ⏱️ مؤقت 8 ثوانٍ
               </div>
             </div>
@@ -406,7 +406,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
                 <div className="w-16 h-16 mx-auto rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/45 flex items-center justify-center text-[#FCE9A6] shadow-[0_0_25px_rgba(212,175,55,0.28)]">
                   <Brain className="w-8 h-8" />
                 </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-white">
+                <h2 className="text-xl sm:text-2xl font-semibold text-white">
                   تحدّي المعرفة والبيان العربي
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -416,7 +416,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
                   type="button"
                   disabled={quizLoading}
                   onClick={handleStartQuiz}
-                  className="gold-btn min-h-[48px] rounded-2xl px-8 py-3 text-sm font-extrabold cursor-pointer disabled:opacity-60"
+                  className="gold-btn min-h-[48px] rounded-2xl px-8 py-3 text-sm font-semibold cursor-pointer disabled:opacity-60"
                 >
                   {quizLoading ? 'جارٍ تجهيز السؤال...' : 'ابدأ الجولة الثقافية الآن'}
                 </button>
@@ -426,17 +426,17 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
                 {/* Category + 8s Countdown */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[#F3D37A]">
+                    <span className="text-xs font-semibold text-[#F3D37A]">
                       {quizRound.category}
                     </span>
                     <span className="text-slate-600">·</span>
-                    <span className="text-xs font-mono-num text-emerald-300 font-bold">
+                    <span className="text-xs font-mono-num text-emerald-300 font-semibold">
                       +{quizRound.xpReward} XP · +{quizRound.coinsReward} كوينز
                     </span>
                   </div>
 
                   <div
-                    className={`rounded-2xl px-4 py-2 border flex items-center gap-2 font-mono-num text-sm font-extrabold ${
+                    className={`rounded-2xl px-4 py-2 border flex items-center gap-2 font-mono-num text-sm font-semibold ${
                       quizLocked && !quizResult?.isCorrect
                         ? 'border-rose-500/50 bg-rose-950/60 text-rose-200'
                         : secondsDisplay <= 3
@@ -471,7 +471,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
                 </div>
 
                 {/* Question */}
-                <h3 className="text-lg sm:text-xl font-extrabold text-white leading-relaxed">
+                <h3 className="text-lg sm:text-xl font-semibold text-white leading-relaxed">
                   {quizRound.question}
                 </h3>
 
@@ -505,10 +505,10 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
                         onClick={() => handleAnswerQuiz(idx)}
                         className={`rounded-2xl border p-4 text-right flex items-center gap-3 transition cursor-pointer disabled:cursor-not-allowed ${cardStyle}`}
                       >
-                        <span className="w-8 h-8 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-xs font-extrabold text-[#FCE9A6] shrink-0">
+                        <span className="w-8 h-8 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-xs font-semibold text-[#FCE9A6] shrink-0">
                           {OPTION_LETTERS[idx]}
                         </span>
-                        <span className="text-sm font-bold flex-1">{opt}</span>
+                        <span className="text-sm font-semibold flex-1">{opt}</span>
                         {quizLocked && !quizResult && (
                           <Lock className="w-4 h-4 text-rose-400 shrink-0" />
                         )}
@@ -531,7 +531,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
                     }`}
                   >
                     <div>
-                      <p className="text-sm font-extrabold">
+                      <p className="text-sm font-semibold">
                         {quizResult.isCorrect
                           ? `إجابة صحيحة! +${quizResult.xpGained} XP و +${quizResult.coinsGained} كوينز 🎉`
                           : quizResult.timedOut
@@ -546,7 +546,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
                       type="button"
                       onClick={handleStartQuiz}
                       disabled={quizLoading}
-                      className="gold-btn min-h-[42px] rounded-xl px-5 text-xs font-extrabold cursor-pointer shrink-0"
+                      className="gold-btn min-h-[42px] rounded-xl px-5 text-xs font-semibold cursor-pointer shrink-0"
                     >
                       السؤال التالي
                     </button>
@@ -566,7 +566,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
             <div className="lg:col-span-7 royal-glass rounded-3xl p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-white">
+                  <h2 className="text-lg sm:text-xl font-semibold text-white">
                     كود الدعوة الملكي
                   </h2>
                   <p className="text-xs text-slate-300 mt-0.5">
@@ -579,7 +579,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                 <div
                   dir="ltr"
-                  className="flex-1 rounded-xl border border-[#FCE9A6]/50 bg-[#070913]/90 px-4 py-3 font-mono-num text-sm font-extrabold text-[#FCE9A6] text-center tracking-wider"
+                  className="flex-1 rounded-xl border border-[#FCE9A6]/50 bg-[#070913]/90 px-4 py-3 font-mono-num text-sm font-semibold text-[#FCE9A6] text-center tracking-wider"
                 >
                   {referralCode || 'REF-LOADING'}
                 </div>
@@ -587,7 +587,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
                   type="button"
                   onClick={handleCopyReferral}
                   disabled={!referralCode}
-                  className="gold-btn min-h-[48px] rounded-xl px-5 text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="gold-btn min-h-[48px] rounded-xl px-5 text-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {copiedRef ? (
                     <>
@@ -607,13 +607,13 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
             <div className="lg:col-span-5 grid grid-cols-2 gap-3">
               <div className="royal-glass rounded-3xl p-4 flex flex-col justify-between">
                 <span className="text-[11px] text-slate-400">لفاتك المجانية</span>
-                <p className="text-2xl font-extrabold font-mono-num text-[#FCE9A6] mt-2">
+                <p className="text-2xl font-semibold font-mono-num text-[#FCE9A6] mt-2">
                   {referralSpins}
                 </p>
               </div>
               <div className="royal-glass rounded-3xl p-4 flex flex-col justify-between">
                 <span className="text-[11px] text-slate-400">الدعوات الناجحة</span>
-                <p className="text-2xl font-extrabold font-mono-num text-white mt-2">
+                <p className="text-2xl font-semibold font-mono-num text-white mt-2">
                   {referralCount}
                 </p>
               </div>
@@ -771,7 +771,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
                 type="button"
                 disabled={refSpinning || referralSpins < 1}
                 onClick={handleSpinReferralWheel}
-                className="gold-btn min-h-[48px] rounded-2xl px-8 py-3 text-sm font-extrabold flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="gold-btn min-h-[48px] rounded-2xl px-8 py-3 text-sm font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>
@@ -789,7 +789,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
                     initial={{ opacity: 0, scale: 0.94 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    className="w-full rounded-2xl border border-[#FCE9A6]/70 bg-[#D4AF37]/15 px-4 py-3 flex items-center justify-center gap-2 text-sm font-extrabold text-[#FCE9A6]"
+                    className="w-full rounded-2xl border border-[#FCE9A6]/70 bg-[#D4AF37]/15 px-4 py-3 flex items-center justify-center gap-2 text-sm font-semibold text-[#FCE9A6]"
                   >
                     <Fluent3DAsset
                       glyph={refWinBanner.glyph}
@@ -807,7 +807,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
             {/* Prize Pool Tiers */}
             <div className="lg:col-span-6 space-y-3">
               <div>
-                <h3 className="text-base font-extrabold text-[#F3D37A]">
+                <h3 className="text-base font-semibold text-[#F3D37A]">
                   جوائز دولاب الدعوات الملكي
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
@@ -826,7 +826,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
                       sizeClass="w-7 h-7"
                       fallbackTextClass="text-xl"
                     />
-                    <span className="font-bold truncate">{seg.shortLabel}</span>
+                    <span className="font-semibold truncate">{seg.shortLabel}</span>
                   </div>
                 ))}
               </div>

@@ -1465,20 +1465,20 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
           <section className="rounded-2xl bg-[#070913]/75 border border-[#D4AF37]/25 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <Gamepad2 className="w-4 h-4 text-[#FCE9A6]" />
-              <span className="text-xs sm:text-sm font-extrabold text-[#FCE9A6]">
+              <span className="text-xs sm:text-sm font-semibold text-[#FCE9A6]">
                 14 لعبة حصرية مرتبطة بمحفظتك مباشرة
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div className="rounded-xl bg-[#0B0F20]/90 border border-[#D4AF37]/30 px-3 py-1.5 flex items-center gap-1.5 text-xs">
                 <Coins className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span className="font-mono-num font-extrabold text-[#FCE9A6]">
+                <span className="font-mono-num font-semibold text-[#FCE9A6]">
                   {user.coins.toLocaleString('en-US')}
                 </span>
               </div>
               <div className="rounded-xl bg-[#0B0F20]/90 border border-emerald-400/30 px-3 py-1.5 flex items-center gap-1.5 text-xs">
                 <Trophy className="w-3.5 h-3.5 text-emerald-300" />
-                <span className="font-mono-num font-extrabold text-emerald-300">
+                <span className="font-mono-num font-semibold text-emerald-300">
                   +{sessionTotalWon.toLocaleString('en-US')}
                 </span>
               </div>
@@ -1492,7 +1492,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                   <Gamepad2 className="w-5 h-5 text-[#FCE9A6]" />
                 </div>
                 <div>
-                  <h1 className="text-2xl sm:text-3xl font-extrabold gold-gradient-text">
+                  <h1 className="text-2xl sm:text-3xl font-semibold gold-gradient-text">
                     مركز الألعاب الملكي — صَدَى
                   </h1>
                   <p className="text-xs sm:text-sm text-slate-300">
@@ -1507,7 +1507,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                 <Coins className="w-4 h-4 text-[#D4AF37]" />
                 <div>
                   <span className="block text-[10px] text-slate-400">رصيد المحفظة</span>
-                  <span className="text-sm sm:text-base font-extrabold font-mono-num text-[#FCE9A6]">
+                  <span className="text-sm sm:text-base font-semibold font-mono-num text-[#FCE9A6]">
                     {user.coins.toLocaleString('en-US')}
                   </span>
                 </div>
@@ -1517,7 +1517,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                 <Trophy className="w-4 h-4 text-emerald-300" />
                 <div>
                   <span className="block text-[10px] text-slate-400">أرباح الجلسة</span>
-                  <span className="text-sm sm:text-base font-extrabold font-mono-num text-emerald-300">
+                  <span className="text-sm sm:text-base font-semibold font-mono-num text-emerald-300">
                     +{sessionTotalWon.toLocaleString('en-US')}
                   </span>
                 </div>
@@ -1525,7 +1525,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
 
               <Link
                 to="/wallet"
-                className="min-h-[44px] rounded-2xl bg-white/5 hover:bg-[#D4AF37]/15 border border-[#D4AF37]/30 px-4 py-2 text-xs font-bold text-[#FCE9A6] flex items-center gap-1.5 transition"
+                className="min-h-[44px] rounded-2xl bg-white/5 hover:bg-[#D4AF37]/15 border border-[#D4AF37]/30 px-4 py-2 text-xs font-semibold text-[#FCE9A6] flex items-center gap-1.5 transition"
               >
                 <Wallet className="w-4 h-4" />
                 <span>شحن المحفظة</span>
@@ -1599,7 +1599,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="text-sm sm:text-base font-extrabold text-white truncate">
+                  <h2 className="text-sm sm:text-base font-semibold text-white truncate">
                     {tabItem.title}
                   </h2>
                   <p className="text-[11px] text-slate-300 truncate">{tabItem.sub}</p>
@@ -1614,7 +1614,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
         <section className="shrink-0 rounded-2xl border border-[#D4AF37]/40 bg-[#0d111e] px-3 py-2.5 text-right shadow-[0_0_22px_rgba(212,175,55,0.12)]">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-xs font-extrabold text-[#FCE9A6]">
+              <p className="text-xs font-semibold text-[#FCE9A6]">
                 {roomGameRound?.phase === 'betting' && roomBetSeconds > 0
                   ? `وقت الرهان المتبقي: ${roomBetSeconds}ث`
                   : roomGameRound
@@ -1627,13 +1627,13 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                   : 'الرهانات مغلقة ويجري عرض النتيجة للجميع'}
               </p>
             </div>
-            <span className="shrink-0 rounded-lg border border-[#D4AF37]/30 bg-[#14161f] px-2 py-1 text-[10px] font-bold text-[#FCE9A6]">
+            <span className="shrink-0 rounded-lg border border-[#D4AF37]/30 bg-[#14161f] px-2 py-1 text-[10px] font-semibold text-[#FCE9A6]">
               {roomGameRound ? `الجولة ${roomGameRound.roundNumber}` : '—'}
             </span>
           </div>
 
           {roomRoundResultVisible && roomGameRound?.result && (
-            <p className="mt-1 text-[11px] font-extrabold text-emerald-300">
+            <p className="mt-1 text-[11px] font-semibold text-emerald-300">
               {'number' in roomGameRound.result
                 ? `النتيجة المشتركة: #${roomGameRound.result.number} — ${
                     roomGameRound.result.color === 'red'
@@ -1661,7 +1661,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                     {roundBet.amount.toLocaleString('en-US')} كوين
                   </span>
                   <span
-                    className={`shrink-0 font-bold ${
+                    className={`shrink-0 font-semibold ${
                       roomRoundResultVisible
                         ? roundBet.isWinner
                           ? 'text-emerald-300'
@@ -1685,7 +1685,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
       )}
 
       {gameToast && (
-        <div className="fixed top-3 left-1/2 -translate-x-1/2 z-[100] rounded-full border border-amber-400/60 bg-slate-950/95 px-4 py-2 text-xs font-extrabold text-amber-100 shadow-xl">
+        <div className="fixed top-3 left-1/2 -translate-x-1/2 z-[100] rounded-full border border-amber-400/60 bg-slate-950/95 px-4 py-2 text-xs font-semibold text-amber-100 shadow-xl">
           {gameToast}
         </div>
       )}
@@ -1696,7 +1696,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
           <span>رصيدك الحالي ({user.coins.toLocaleString('en-US')} كوينز) لا يكفي للعب — يلزم 100 كوينز على الأقل.</span>
           <Link
             to="/wallet"
-            className="shrink-0 rounded-xl bg-[#D4AF37] text-[#070913] px-2.5 py-1 font-extrabold"
+            className="shrink-0 rounded-xl bg-[#D4AF37] text-[#070913] px-2.5 py-1 font-semibold"
           >
             شحن الآن
           </Link>
@@ -1722,7 +1722,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                     type="button"
                     disabled={isSpinning}
                     onClick={() => handleSelectMachine(machine)}
-                    className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-bold border transition cursor-pointer flex items-center gap-1 ${
+                    className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-semibold border transition cursor-pointer flex items-center gap-1 ${
                       isSelected
                         ? 'bg-[#D4AF37]/25 border-[#FCE9A6] text-[#FCE9A6]'
                         : 'bg-white/5 border-white/10 text-slate-300 hover:border-[#D4AF37]/40'
@@ -1756,10 +1756,10 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="space-y-1">
-                        <span className="text-[11px] font-bold font-mono-num text-[#FCE9A6]">
+                        <span className="text-[11px] font-semibold font-mono-num text-[#FCE9A6]">
                           {machine.badge} · أقصى ربح {machine.maxMultiplier}
                         </span>
-                        <h2 className="text-base font-extrabold text-white">{machine.title}</h2>
+                        <h2 className="text-base font-semibold text-white">{machine.title}</h2>
                       </div>
                       <RoyalSlotSymbol3D symbol={machine.symbols[machine.symbols.length - 1]} compact />
                     </div>
@@ -1771,7 +1771,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                         ))}
                       </div>
                       <span
-                        className={`text-xs font-bold ${
+                        className={`text-xs font-semibold ${
                           isSelected ? 'text-[#FCE9A6]' : 'text-slate-300'
                         }`}
                       >
@@ -1796,7 +1796,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                   <div>
                     <div className="flex items-center gap-2">
                       <Crown className={`w-5 h-5 ${activeMachine.accentText}`} />
-                      <h2 className="text-lg sm:text-xl font-extrabold text-white">
+                      <h2 className="text-lg sm:text-xl font-semibold text-white">
                         {activeMachine.title}
                       </h2>
                     </div>
@@ -1805,7 +1805,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                     </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="rounded-xl bg-[#070913]/85 border border-[#D4AF37]/45 px-3 py-1.5 text-xs font-extrabold font-mono-num text-[#FCE9A6]">
+                    <span className="rounded-xl bg-[#070913]/85 border border-[#D4AF37]/45 px-3 py-1.5 text-xs font-semibold font-mono-num text-[#FCE9A6]">
                       الجائزة الكبرى {activeMachine.maxMultiplier}
                     </span>
                   </div>
@@ -1814,7 +1814,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                 <div className="flex items-center justify-between px-1">
                   <div className="flex items-center gap-1.5">
                     <Crown className="w-3.5 h-3.5 text-[#FCE9A6]" />
-                    <span className="text-xs font-extrabold text-[#FCE9A6]">{activeMachine.title}</span>
+                    <span className="text-xs font-semibold text-[#FCE9A6]">{activeMachine.title}</span>
                   </div>
                   <span className="text-[10px] font-mono-num text-amber-200/85 bg-[#070913]/80 border border-[#D4AF37]/35 rounded-lg px-2 py-0.5">
                     أقصى ربح {activeMachine.maxMultiplier}
@@ -1842,10 +1842,10 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                         <div className="rounded-2xl border-2 border-[#FEF08A] bg-gradient-to-r from-[#451A03]/95 via-[#B45309]/95 to-[#451A03]/95 px-5 py-2.5 flex items-center gap-2.5 shadow-[0_0_40px_rgba(250,204,21,0.92)] animate-bounce">
                           <Fluent3DAsset glyph="👑" alt="Jackpot" priority sizeClass="w-9 h-9" />
                           <div className="text-center">
-                            <span dir="ltr" className="block text-sm font-black tracking-widest text-[#FEF08A]">
+                            <span dir="ltr" className="block text-sm font-semibold tracking-widest text-[#FEF08A]">
                               JACKPOT! ×{lastResult.multiplier}
                             </span>
-                            <span className="block text-xs font-mono-num font-extrabold text-white">
+                            <span className="block text-xs font-mono-num font-semibold text-white">
                               +{lastResult.payout.toLocaleString('en-US')}
                             </span>
                           </div>
@@ -1929,7 +1929,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                                   />
                                 </div>
                                 {!colSpinning && strikeMult && (
-                                  <span className="absolute bottom-0.5 right-0.5 rounded-md bg-[#070913]/90 border border-[#FCE9A6]/80 px-1 py-[1px] text-[9px] font-extrabold font-mono-num text-[#FCE9A6]">
+                                  <span className="absolute bottom-0.5 right-0.5 rounded-md bg-[#070913]/90 border border-[#FCE9A6]/80 px-1 py-[1px] text-[9px] font-semibold font-mono-num text-[#FCE9A6]">
                                     ×{strikeMult}
                                   </span>
                                 )}
@@ -1970,7 +1970,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                 >
                   {lastResult.payout > 0 ? (
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#FCE9A6]">
+                      <div className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#FCE9A6]">
                         <Sparkles className="w-4 h-4 text-[#F3D37A] shrink-0" />
                         <span>
                           {lastResult.jackpotHit
@@ -1979,7 +1979,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                         </span>
                       </div>
                       <div className="text-left font-mono-num shrink-0">
-                        <span className="text-sm sm:text-xl font-extrabold text-emerald-300">
+                        <span className="text-sm sm:text-xl font-semibold text-emerald-300">
                           +{lastResult.payout.toLocaleString('en-US')}
                         </span>
                         <span className="text-[10px] text-[#FCE9A6] mr-1.5">
@@ -2004,7 +2004,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
               >
                 {!compactRoomMode && (
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                       <Flame className="w-4 h-4 text-[#D4AF37]" />
                       <span>قيمة الرهان للدورة (كوينز):</span>
                     </span>
@@ -2023,7 +2023,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                       onClick={() => setBet(val)}
                       className={`${
                         compactRoomMode ? 'min-h-[30px] text-[10px]' : 'min-h-[40px] text-xs'
-                      } rounded-xl font-extrabold font-mono-num border transition cursor-pointer disabled:opacity-50 ${
+                      } rounded-xl font-semibold font-mono-num border transition cursor-pointer disabled:opacity-50 ${
                         bet === val
                           ? 'bg-[#D4AF37] text-[#070913] border-[#FCE9A6] shadow-[0_0_14px_rgba(212,175,55,0.4)]'
                           : 'bg-white/5 border-white/15 text-slate-200 hover:border-[#D4AF37]/50'
@@ -2040,7 +2040,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                   onClick={handleSpin}
                   className={`w-full ${
                     compactRoomMode ? 'min-h-[40px] text-xs sm:text-sm' : 'min-h-[52px] text-base'
-                  } rounded-xl sm:rounded-2xl font-extrabold flex items-center justify-center gap-2 cursor-pointer transition active:scale-[0.99] disabled:opacity-45 disabled:cursor-not-allowed ${activeMachine.spinButtonClass}`}
+                  } rounded-xl sm:rounded-2xl font-semibold flex items-center justify-center gap-2 cursor-pointer transition active:scale-[0.99] disabled:opacity-45 disabled:cursor-not-allowed ${activeMachine.spinButtonClass}`}
                 >
                   <RotateCw className={`${compactRoomMode ? 'w-4 h-4' : 'w-5 h-5'} ${isSpinning ? 'animate-spin' : ''}`} />
                   <span>
@@ -2060,7 +2060,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 text-[#FCE9A6]">
                       <Zap className="w-4 h-4 text-[#D4AF37]" />
-                      <h3 className="text-sm font-extrabold">قواعد ومضاعفات {activeMachine.title}</h3>
+                      <h3 className="text-sm font-semibold">قواعد ومضاعفات {activeMachine.title}</h3>
                     </div>
                     <button
                       type="button"
@@ -2075,7 +2075,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                   {showRules && (
                     <>
                       <div className="rounded-2xl bg-[#070913]/85 border border-[#D4AF37]/30 p-3.5 space-y-1">
-                        <p className="text-xs font-extrabold text-[#FCE9A6]">
+                        <p className="text-xs font-semibold text-[#FCE9A6]">
                           نسب نتائج السلوت
                         </p>
                         <p className="text-xs text-slate-300 leading-relaxed">
@@ -2090,12 +2090,12 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                             className="rounded-xl bg-[#070913]/75 border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
                           >
                             <div className="min-w-0">
-                              <span className="font-bold text-white block">{row.combo}</span>
+                              <span className="font-semibold text-white block">{row.combo}</span>
                               {row.note && (
                                 <span className="text-[11px] text-slate-400">{row.note}</span>
                               )}
                             </div>
-                            <span className="font-extrabold font-mono-num text-[#FCE9A6] shrink-0">
+                            <span className="font-semibold font-mono-num text-[#FCE9A6] shrink-0">
                               {row.mult}
                             </span>
                           </div>
@@ -2130,7 +2130,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                     type="button"
                     disabled={isDiceRolling || roomBetControlsDisabled}
                     onClick={() => handleSelectDiceGame(d.id)}
-                    className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-bold border transition cursor-pointer flex items-center gap-1 ${
+                    className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-semibold border transition cursor-pointer flex items-center gap-1 ${
                       selected
                         ? 'bg-[#D4AF37]/25 border-[#FCE9A6] text-[#FCE9A6]'
                         : 'bg-white/5 border-white/10 text-slate-300'
@@ -2187,12 +2187,12 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-extrabold font-mono-num text-[#FCE9A6]">
+                      <span className="text-[11px] font-semibold font-mono-num text-[#FCE9A6]">
                         {d.badge}
                       </span>
                       <Fluent3DAsset glyph="🎲" alt={d.title} priority sizeClass="w-7 h-7" />
                     </div>
-                    <h3 className="text-base font-extrabold text-white">{d.title}</h3>
+                    <h3 className="text-base font-semibold text-white">{d.title}</h3>
                     <p className="text-xs text-slate-300 leading-relaxed">{d.desc}</p>
                   </button>
                 );
@@ -2210,7 +2210,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                 {!compactRoomMode && (
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <h2 className="text-xl font-extrabold text-[#FCE9A6]">
+                      <h2 className="text-xl font-semibold text-[#FCE9A6]">
                         {diceGame === 'double_dice'
                           ? 'نرد الحظ المزدوج 3D (نردان)'
                           : diceGame === 'prediction_dice'
@@ -2271,7 +2271,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                             : 'bg-[#070913]/75 border-white/15 text-slate-200 hover:border-[#D4AF37]/45'
                         }`}
                       >
-                        <span className="block text-xs font-extrabold">{opt.label}</span>
+                        <span className="block text-xs font-semibold">{opt.label}</span>
                         <span className="block text-xs font-mono-num text-[#F3D37A] mt-0.5">
                           {opt.mult}
                         </span>
@@ -2298,7 +2298,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                               : 'bg-[#070913]/75 border-white/15 text-slate-200 hover:border-[#D4AF37]/45'
                           }`}
                         >
-                          <span className="block text-xs font-extrabold">{opt.label}</span>
+                          <span className="block text-xs font-semibold">{opt.label}</span>
                           <span className="block text-xs font-mono-num text-[#F3D37A] mt-0.5">
                             {opt.mult}
                           </span>
@@ -2315,7 +2315,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                             type="button"
                             disabled={isDiceRolling || roomBetControlsDisabled}
                             onClick={() => setPredPick(key)}
-                            className={`rounded-xl py-2.5 px-2 border text-xs font-extrabold font-mono-num cursor-pointer transition ${
+                            className={`rounded-xl py-2.5 px-2 border text-xs font-semibold font-mono-num cursor-pointer transition ${
                               predPick === key
                                 ? 'bg-[#D4AF37] text-[#070913] border-[#FCE9A6]'
                                 : 'bg-[#070913]/75 border-white/15 text-white hover:border-[#D4AF37]/45'
@@ -2350,7 +2350,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                             : 'bg-[#070913]/75 border-white/15 text-slate-200 hover:border-[#D4AF37]/45'
                         }`}
                       >
-                        <span className="block text-xs font-extrabold">{opt.label}</span>
+                        <span className="block text-xs font-semibold">{opt.label}</span>
                         <span className="block text-xs font-mono-num text-[#F3D37A] mt-0.5">
                           {opt.mult}
                         </span>
@@ -2368,18 +2368,18 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                     }`}
                   >
                     <div>
-                      <p className="text-sm font-extrabold text-[#FCE9A6]">{diceResult.label}</p>
+                      <p className="text-sm font-semibold text-[#FCE9A6]">{diceResult.label}</p>
                       <p className="text-xs text-slate-300 font-mono-num">
                         +{diceResult.xpGain} XP مضافة لحسابك
                       </p>
                     </div>
                     <div className="text-left font-mono-num">
                       {diceResult.won ? (
-                        <span className="text-xl font-extrabold text-emerald-300">
+                        <span className="text-xl font-semibold text-emerald-300">
                           +{diceResult.payout.toLocaleString('en-US')} كوينز (×{diceResult.multiplier})
                         </span>
                       ) : (
-                        <span className="text-sm font-bold text-slate-400">
+                        <span className="text-sm font-semibold text-slate-400">
                           -{diceResult.bet.toLocaleString('en-US')} كوينز
                         </span>
                       )}
@@ -2397,7 +2397,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                         onClick={() => setBet(val)}
                         className={`${
                           compactRoomMode ? 'min-h-[30px] text-[10px]' : 'min-h-[40px] text-xs'
-                        } rounded-xl font-extrabold font-mono-num border cursor-pointer transition ${
+                        } rounded-xl font-semibold font-mono-num border cursor-pointer transition ${
                           bet === val
                             ? 'bg-[#D4AF37] text-[#070913] border-[#FCE9A6]'
                             : 'bg-white/5 border-white/15 text-slate-200 hover:border-[#D4AF37]/45'
@@ -2419,7 +2419,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                     onClick={roomRoundEnabled ? handlePlaceRoomBet : handlePlayStandardDice}
                     className={`gold-btn w-full ${
                       compactRoomMode ? 'min-h-[40px] text-xs sm:text-sm' : 'min-h-[52px] text-base'
-                    } rounded-xl sm:rounded-2xl font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed`}
+                    } rounded-xl sm:rounded-2xl font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed`}
                   >
                     <Dices className={`${compactRoomMode ? 'w-4 h-4' : 'w-5 h-5'} ${isDiceRolling ? 'animate-spin' : ''}`} />
                     <span>
@@ -2445,7 +2445,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
               <div className="space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-xl font-extrabold text-[#FCE9A6]">
+                    <h2 className="text-xl font-semibold text-[#FCE9A6]">
                       نرد السلم التفاعلي (5 درجات حتى ×12.0)
                     </h2>
                     <p className="text-xs text-slate-300 mt-0.5">
@@ -2481,7 +2481,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                         >
                           <div className="flex items-center gap-3">
                             <span
-                              className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold font-mono-num ${
+                              className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-semibold font-mono-num ${
                                 current
                                   ? 'bg-[#D4AF37] text-[#070913]'
                                   : reached
@@ -2491,9 +2491,9 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                             >
                               {tier.step}
                             </span>
-                            <span className="text-sm font-bold">{tier.label}</span>
+                            <span className="text-sm font-semibold">{tier.label}</span>
                           </div>
-                          <span className="text-base font-extrabold font-mono-num text-[#FCE9A6]">
+                          <span className="text-base font-semibold font-mono-num text-[#FCE9A6]">
                             ×{tier.mult}
                           </span>
                         </div>
@@ -2505,7 +2505,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                     <Royal3DDieCube value={ladderDie} rolling={isDiceRolling} compact={compactRoomMode} />
                     {ladderMessage && (
                       <div
-                        className={`w-full rounded-2xl border p-3 text-center text-xs font-bold ${
+                        className={`w-full rounded-2xl border p-3 text-center text-xs font-semibold ${
                           ladderOutcome === 'fell'
                             ? 'border-rose-500/45 bg-rose-950/50 text-rose-200'
                             : 'border-[#D4AF37]/45 bg-[#D4AF37]/15 text-[#FCE9A6]'
@@ -2523,7 +2523,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                             type="button"
                             disabled={isDiceRolling}
                             onClick={() => setBet(val)}
-                            className={`rounded-xl py-2 text-xs font-extrabold font-mono-num border cursor-pointer ${
+                            className={`rounded-xl py-2 text-xs font-semibold font-mono-num border cursor-pointer ${
                               bet === val
                                 ? 'bg-[#D4AF37] text-[#070913] border-[#FCE9A6]'
                                 : 'bg-white/5 border-white/15 text-slate-200'
@@ -2540,7 +2540,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                         type="button"
                         disabled={isDiceRolling || (!ladderSession && user.coins < bet)}
                         onClick={() => handleLadderAction('roll')}
-                        className="gold-btn w-full min-h-[48px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45"
+                        className="gold-btn w-full min-h-[48px] rounded-2xl text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45"
                       >
                         <Dices className={`w-4 h-4 ${isDiceRolling ? 'animate-spin' : ''}`} />
                         <span>
@@ -2555,7 +2555,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                           type="button"
                           disabled={isDiceRolling}
                           onClick={() => handleLadderAction('cashout')}
-                          className="w-full min-h-[46px] rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer transition"
+                          className="w-full min-h-[46px] rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition"
                         >
                           <ShieldCheck className="w-4 h-4" />
                           <span>
@@ -2684,7 +2684,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                     <>
                       <span className="text-[10px] text-slate-400">الرقم</span>
                       <span
-                        className={`text-xl font-extrabold font-mono-num ${
+                        className={`text-xl font-semibold font-mono-num ${
                           rouletteResult.winningColor === 'red'
                             ? 'text-rose-400'
                             : rouletteResult.winningColor === 'green'
@@ -2711,7 +2711,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                 }`}
               >
                 {rouletteResult.won ? (
-                  <p className="text-sm font-extrabold text-emerald-300 font-mono-num">
+                  <p className="text-sm font-semibold text-emerald-300 font-mono-num">
                     فوز الروليت الملكية! +{rouletteResult.payout.toLocaleString('en-US')} كوينز (×
                     {rouletteResult.multiplier})
                   </p>
@@ -2727,7 +2727,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
           {/* Betting Controls */}
           <div className="w-full min-h-0 space-y-1.5 pb-4">
             <div className="mt-3">
-              <h2 className="text-sm font-extrabold text-[#FCE9A6] mb-4">لوحة رهانات الروليت الملكية</h2>
+              <h2 className="text-sm font-semibold text-[#FCE9A6] mb-4">لوحة رهانات الروليت الملكية</h2>
               <p className="text-[10px] text-slate-300 mt-0.5">
                 اختر عدة رهانات في الجولة نفسها؛ قيمة الرهان لكل خيار {bet.toLocaleString('en-US')} كوينز
               </p>
@@ -2759,12 +2759,12 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                       : 'opacity-85 hover:opacity-100'
                   }`}
                 >
-                  <span className="block text-[10px] font-extrabold text-white">{opt.label}</span>
+                  <span className="block text-[10px] font-semibold text-white">{opt.label}</span>
                   <span className="block text-[10px] font-mono-num text-[#FCE9A6]">
                     {opt.mult}
                   </span>
                   {rouletteBetTypes.includes(opt.id) && (
-                    <span className="mt-1 inline-block rounded bg-[#FCE9A6] px-1 text-[8px] font-extrabold text-[#070913]">
+                    <span className="mt-1 inline-block rounded bg-[#FCE9A6] px-1 text-[8px] font-semibold text-[#070913]">
                       رهانك
                     </span>
                   )}
@@ -2779,7 +2779,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                   type="button"
                   disabled={isRouletteSpinning || roomBetControlsDisabled}
                   onClick={() => toggleRouletteBetType('straight')}
-                  className={`text-[10px] font-extrabold cursor-pointer ${
+                  className={`text-[10px] font-semibold cursor-pointer ${
                     rouletteBetTypes.includes('straight') ? 'text-[#FCE9A6]' : 'text-slate-300'
                   }`}
                 >
@@ -2803,7 +2803,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                         );
                         setRouletteStraightNum(n);
                       }}
-                      className={`h-6 rounded-md text-[9px] font-extrabold font-mono-num border cursor-pointer transition ${
+                      className={`h-6 rounded-md text-[9px] font-semibold font-mono-num border cursor-pointer transition ${
                         isRed ? 'bg-rose-900/75 border-rose-400/35' : 'bg-[#0B0F20] border-white/15'
                       } ${isPicked ? 'ring-2 ring-[#FCE9A6] text-[#FCE9A6] scale-105' : 'text-white'}`}
                     >
@@ -2822,7 +2822,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                   type="button"
                   disabled={isRouletteSpinning || roomBetControlsDisabled}
                   onClick={() => setBet(val)}
-                  className={`min-h-[32px] rounded-lg text-[10px] font-extrabold font-mono-num border cursor-pointer transition ${
+                  className={`min-h-[32px] rounded-lg text-[10px] font-semibold font-mono-num border cursor-pointer transition ${
                     bet === val
                       ? 'bg-[#D4AF37] text-[#070913] border-[#FCE9A6]'
                       : 'bg-white/5 border-white/15 text-slate-200 hover:border-[#D4AF37]/45'
@@ -2843,7 +2843,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                 user.coins <= 0
               }
               onClick={roomRoundEnabled ? handlePlaceRoomBet : handleSpinRoulette}
-              className="gold-btn w-full min-h-[42px] rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45"
+              className="gold-btn w-full min-h-[42px] rounded-xl text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45"
             >
               <Disc3 className={`w-5 h-5 ${isRouletteSpinning ? 'animate-spin' : ''}`} />
               <span>
@@ -2870,7 +2870,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
         <section className="royal-glass rounded-[2rem] border border-[#D4AF37]/35 p-5 sm:p-7 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl font-extrabold text-[#FCE9A6]">
+              <h2 className="text-xl font-semibold text-[#FCE9A6]">
                 صناديق الحظ الملكية (9 صناديق مغلقة)
               </h2>
               <p className="text-xs text-slate-300 mt-0.5">
@@ -2881,7 +2881,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
               <button
                 type="button"
                 onClick={() => setMysteryResult(null)}
-                className="gold-btn min-h-[42px] rounded-xl px-5 py-2 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer shrink-0"
+                className="gold-btn min-h-[42px] rounded-xl px-5 py-2 text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0"
               >
                 <RotateCw className="w-4 h-4" />
                 <span>صناديق جديدة</span>
@@ -2918,11 +2918,11 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                         sizeClass="w-12 h-12 sm:w-14 sm:h-14"
                         fallbackTextClass="text-3xl sm:text-4xl"
                       />
-                      <span className="text-[11px] sm:text-xs font-extrabold text-white text-center">
+                      <span className="text-[11px] sm:text-xs font-semibold text-white text-center">
                         {revealed.label}
                       </span>
                       <span
-                        className={`text-xs font-extrabold font-mono-num ${
+                        className={`text-xs font-semibold font-mono-num ${
                           revealed.multiplier > 0 ? 'text-[#FCE9A6]' : 'text-slate-400'
                         }`}
                       >
@@ -2941,7 +2941,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                         fallbackTextClass="text-3xl sm:text-5xl"
                         className="drop-shadow-[0_6px_12px_rgba(212,175,55,0.4)]"
                       />
-                      <span className="text-xs font-extrabold text-[#FCE9A6]">
+                      <span className="text-xs font-semibold text-[#FCE9A6]">
                         صندوق #{idx + 1}
                       </span>
                       <span className="text-[10px] text-slate-400">اضغط للفتح</span>
@@ -2959,7 +2959,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                 type="button"
                 disabled={isOpeningBox || Boolean(mysteryResult)}
                 onClick={() => setBet(val)}
-                className={`min-h-[42px] rounded-xl text-xs font-extrabold font-mono-num border cursor-pointer transition disabled:opacity-60 ${
+                className={`min-h-[42px] rounded-xl text-xs font-semibold font-mono-num border cursor-pointer transition disabled:opacity-60 ${
                   bet === val
                     ? 'bg-[#D4AF37] text-[#070913] border-[#FCE9A6]'
                     : 'bg-white/5 border-white/15 text-slate-200 hover:border-[#D4AF37]/45'
@@ -2979,7 +2979,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
               }`}
             >
               {mysteryResult.won ? (
-                <p className="text-base font-extrabold text-emerald-300 font-mono-num">
+                <p className="text-base font-semibold text-emerald-300 font-mono-num">
                   كنز مذهل! ربحت +{mysteryResult.payout.toLocaleString('en-US')} كوينز (×
                   {mysteryResult.multiplier}) · +{mysteryResult.xpGain} XP
                 </p>
@@ -3003,14 +3003,14 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
           {!compactRoomMode && (
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h2 className="text-xl font-extrabold text-[#FCE9A6]">
+                <h2 className="text-xl font-semibold text-[#FCE9A6]">
                   تحدي حجر ورقة مقص 3D الملكي
                 </h2>
                 <p className="text-xs text-slate-300 mt-0.5">
                   احتمالات متساوية للفوز والتعادل والخسارة؛ الفوز ×1.8 والتعادل يعيد الرهان
                 </p>
               </div>
-              <span className="rounded-xl bg-[#070913]/85 border border-[#D4AF37]/35 px-3.5 py-2 text-xs font-mono-num font-extrabold text-[#FCE9A6] shrink-0">
+              <span className="rounded-xl bg-[#070913]/85 border border-[#D4AF37]/35 px-3.5 py-2 text-xs font-mono-num font-semibold text-[#FCE9A6] shrink-0">
                 مضاعف الفوز ×1.8
               </span>
             </div>
@@ -3026,7 +3026,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
 
             {/* Player Side */}
             <div className="relative flex flex-col items-center gap-1.5 perspective-dice">
-              <span className="text-[10px] font-bold text-emerald-200 bg-black/50 px-2 py-0.5 rounded-full border border-emerald-400/35">
+              <span className="text-[10px] font-semibold text-emerald-200 bg-black/50 px-2 py-0.5 rounded-full border border-emerald-400/35">
                 اختيارك
               </span>
               <motion.div
@@ -3056,13 +3056,13 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
             {/* VS Badge */}
             <div className="relative flex flex-col items-center justify-center gap-1">
               <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#FEF08A] via-[#D4AF37] to-[#78350F] border-2 border-[#FFFBEB] flex items-center justify-center shadow-[0_0_24px_rgba(251,191,36,0.6)]">
-                <span dir="ltr" className="text-xs sm:text-base font-black text-[#070913]">
+                <span dir="ltr" className="text-xs sm:text-base font-semibold text-[#070913]">
                   VS
                 </span>
               </div>
               {rpsResult && !isRpsPlaying && (
                 <span
-                  className={`text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-full ${
+                  className={`text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full ${
                     rpsResult.outcome === 'win'
                       ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/50'
                       : rpsResult.outcome === 'draw'
@@ -3081,7 +3081,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
 
             {/* Bot Side */}
             <div className="relative flex flex-col items-center gap-1.5 perspective-dice">
-              <span className="text-[10px] font-bold text-amber-200 bg-black/50 px-2 py-0.5 rounded-full border border-[#D4AF37]/35">
+              <span className="text-[10px] font-semibold text-amber-200 bg-black/50 px-2 py-0.5 rounded-full border border-[#D4AF37]/35">
                 المنافس
               </span>
               <motion.div
@@ -3150,7 +3150,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                     sizeClass={compactRoomMode ? 'w-9 h-9' : 'w-12 h-12'}
                     fallbackTextClass="text-3xl"
                   />
-                  <span className="text-xs font-extrabold text-white">{opt.label}</span>
+                  <span className="text-xs font-semibold text-white">{opt.label}</span>
                 </button>
               );
             })}
@@ -3166,7 +3166,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                   : 'border-white/10 bg-[#070913]/80 text-slate-300'
               }`}
             >
-              <span className="font-extrabold">
+              <span className="font-semibold">
                 {rpsResult.outcome === 'win'
                   ?                   `فوز رائع! ربحت +${rpsResult.payout.toLocaleString('en-US')} كوينز (×1.8)`
                   : rpsResult.outcome === 'draw'
@@ -3188,7 +3188,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                   onClick={() => setBet(val)}
                   className={`${
                     compactRoomMode ? 'min-h-[30px] text-[10px]' : 'min-h-[40px] text-xs'
-                  } rounded-xl font-extrabold font-mono-num border cursor-pointer transition ${
+                  } rounded-xl font-semibold font-mono-num border cursor-pointer transition ${
                     bet === val
                       ? 'bg-[#D4AF37] text-[#070913] border-[#FCE9A6]'
                       : 'bg-white/5 border-white/15 text-slate-200 hover:border-[#D4AF37]/45'
@@ -3205,7 +3205,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
               onClick={() => void handlePlayRps()}
               className={`gold-btn w-full ${
                 compactRoomMode ? 'min-h-[40px] text-xs sm:text-sm' : 'min-h-[52px] text-base'
-              } rounded-xl sm:rounded-2xl font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45`}
+              } rounded-xl sm:rounded-2xl font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45`}
             >
               <Hand className={compactRoomMode ? 'w-4 h-4' : 'w-5 h-5'} />
               <span>
@@ -3225,7 +3225,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
         <section className="royal-glass rounded-3xl p-5 space-y-3 border border-[#D4AF37]/20">
           <div className="flex items-center gap-2 text-[#F3D37A]">
             <History className="w-4 h-4" />
-            <h3 className="text-sm font-extrabold">سجل الدورات والألعاب الفوري</h3>
+            <h3 className="text-sm font-semibold">سجل الدورات والألعاب الفوري</h3>
           </div>
           {history.length === 0 ? (
             <p className="text-xs text-slate-400 py-3 text-center">
@@ -3239,14 +3239,14 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                   className="rounded-2xl bg-[#070913]/75 border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
                 >
                   <div className="min-w-0">
-                    <p className="font-bold text-white truncate">{item.gameTitle}</p>
+                    <p className="font-semibold text-white truncate">{item.gameTitle}</p>
                     <p className="text-[11px] text-slate-400 font-mono-num">
                       رهان {item.bet.toLocaleString('en-US')} · {item.timestamp}
                     </p>
                   </div>
                   <div className="text-left shrink-0 font-mono-num">
                     {item.payout > 0 ? (
-                      <span className="font-extrabold text-emerald-300">
+                      <span className="font-semibold text-emerald-300">
                         +{item.payout.toLocaleString('en-US')} (×{item.multiplier})
                       </span>
                     ) : (

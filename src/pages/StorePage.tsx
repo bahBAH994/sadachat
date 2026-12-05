@@ -79,8 +79,8 @@ export const StorePage: React.FC = () => {
     <div className="min-h-full bg-[#080B14] text-white pb-28">
       <div className="max-w-4xl mx-auto px-4 pt-4 space-y-4">
         <div className="flex items-center justify-between rounded-2xl border border-[#D4AF37]/25 bg-[#141927] px-4 py-3">
-          <span className="text-sm font-extrabold text-slate-200">رصيد الكوينز المتاح</span>
-          <span className="inline-flex items-center gap-2 text-lg font-black text-[#FCE9A6]">
+          <span className="text-sm font-semibold text-slate-200">رصيد الكوينز المتاح</span>
+          <span className="inline-flex items-center gap-2 text-lg font-semibold text-[#FCE9A6]">
             <Coins className="h-5 w-5 text-[#D4AF37]" />
             {user.coins.toLocaleString('en-US')}
           </span>
@@ -91,10 +91,10 @@ export const StorePage: React.FC = () => {
           className="flex items-center justify-between gap-3 rounded-2xl border border-amber-300/30 bg-gradient-to-r from-amber-500/15 via-[#141927] to-violet-500/10 p-4"
         >
           <div>
-            <h2 className="text-sm font-black text-amber-100">باقات VIP وSVIP الشهرية</h2>
+            <h2 className="text-sm font-semibold text-amber-100">باقات VIP وSVIP الشهرية</h2>
             <p className="mt-1 text-[10px] text-slate-300">إطار حصري، دخولية مميزة، وامتيازات العضوية لمدة 30 يوماً</p>
           </div>
-          <span className="shrink-0 rounded-xl bg-amber-300 px-3 py-2 text-xs font-black text-slate-950">استكشف</span>
+          <span className="shrink-0 rounded-xl bg-amber-300 px-3 py-2 text-xs font-semibold text-slate-950">استكشف</span>
         </Link>
 
         <nav
@@ -107,7 +107,7 @@ export const StorePage: React.FC = () => {
               type="button"
               onClick={() => setActiveTab(tab.id)}
               aria-pressed={activeTab === tab.id}
-              className={`min-h-[44px] rounded-xl px-2 text-sm font-extrabold transition ${
+              className={`min-h-[44px] rounded-xl px-2 text-sm font-semibold transition ${
                 activeTab === tab.id
                   ? 'bg-[#D4AF37] text-[#111318]'
                   : 'text-slate-300 hover:bg-white/5'
@@ -121,7 +121,7 @@ export const StorePage: React.FC = () => {
         {feedback && (
           <div
             role="status"
-            className={`rounded-xl border px-4 py-3 text-sm font-bold ${
+            className={`rounded-xl border px-4 py-3 text-sm font-semibold ${
               feedback.type === 'ok'
                 ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
                 : 'border-rose-500/30 bg-rose-500/10 text-rose-200'
@@ -141,7 +141,7 @@ export const StorePage: React.FC = () => {
             ))}
           </div>
         ) : items.length === 0 ? (
-          <div className="rounded-3xl border border-white/10 bg-[#141927] px-5 py-12 text-center text-sm font-bold text-slate-300">
+          <div className="rounded-3xl border border-white/10 bg-[#141927] px-5 py-12 text-center text-sm font-semibold text-slate-300">
             لا توجد عناصر مضافة في هذا القسم حالياً
           </div>
         ) : (
@@ -192,10 +192,10 @@ export const StorePage: React.FC = () => {
                     )}
                   </div>
                   <div className="space-y-3 p-4">
-                    <h2 className="truncate text-base font-extrabold">{item.name}</h2>
+                    <h2 className="truncate text-base font-semibold">{item.name}</h2>
                     <div className="flex items-center justify-between text-sm">
                       <span className="text-slate-400">السعر</span>
-                      <span className="inline-flex items-center gap-1 font-black text-[#FCE9A6]">
+                      <span className="inline-flex items-center gap-1 font-semibold text-[#FCE9A6]">
                         {item.priceCoins.toLocaleString('en-US')}
                         <Coins className="h-4 w-4 text-[#D4AF37]" />
                       </span>
@@ -204,7 +204,7 @@ export const StorePage: React.FC = () => {
                       type="button"
                       disabled={isOwned || busyId === item.id}
                       onClick={() => void handlePurchase(item)}
-                      className={`flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl text-sm font-extrabold ${
+                      className={`flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold ${
                         isOwned
                           ? 'border border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
                           : 'bg-[#D4AF37] text-[#111318] disabled:opacity-60'
