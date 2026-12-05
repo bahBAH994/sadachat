@@ -308,8 +308,10 @@ export const TransparentAssetVideo: React.FC<TransparentAssetProps> = ({
         muted
         loop
         playsInline
+        preload="auto"
+        controls={false}
         aria-hidden="true"
-        className="hidden"
+        className="hidden pointer-events-none mix-blend-screen bg-transparent"
       />
     </>
   );

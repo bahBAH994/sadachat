@@ -40,21 +40,19 @@ export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry })
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 1.08, y: -24 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-none fixed inset-0 z-[80] flex items-center justify-center overflow-hidden"
+          className="pointer-events-none fixed inset-0 z-[80] flex items-center justify-center overflow-hidden bg-transparent"
           aria-label={`${entry.displayName} دخل الغرفة`}
         >
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.22)_0%,rgba(0,0,0,0.12)_48%,rgba(0,0,0,0.46)_100%)]"
-          />
           {/(\.mp4|\.webm|\.mov|\.m4v)(?:[?#]|$)/i.test(entry.entranceAssetUrl) ? (
             <video
               src={entry.entranceAssetUrl}
               autoPlay
               muted
               playsInline
+              preload="auto"
+              controls={false}
               aria-hidden="true"
-              className="fixed inset-0 z-40 h-full w-full object-cover pointer-events-none mix-blend-screen"
+              className="fixed inset-0 z-40 h-full w-full object-cover pointer-events-none mix-blend-screen bg-transparent"
             />
           ) : (
             <TransparentAssetImage

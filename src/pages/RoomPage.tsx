@@ -2866,8 +2866,10 @@ export const RoomPage: React.FC = () => {
                   loop
                   muted
                   playsInline
+                  preload="auto"
+                  controls={false}
                   aria-hidden="true"
-                  className="fixed inset-0 z-0 h-full w-full object-cover"
+                  className="fixed inset-0 z-0 h-full w-full object-cover bg-transparent"
                 />
               ) : (
                 <img

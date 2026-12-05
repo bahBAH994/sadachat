@@ -1,4 +1,5 @@
 @import "tailwindcss";
+
 * {
   font-family: 'Cairo', sans-serif !important;
 }
@@ -14,6 +15,12 @@ h4,
 button,
 strong {
   font-weight: 600;
+}
+
+video::-webkit-media-controls,
+video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none !important;
 }
 
 @layer base {

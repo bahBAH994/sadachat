@@ -174,7 +174,7 @@ export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
   const animationUrl = event?.gift.animationUrl || event?.gift.imageUrl;
 
   return (
-    <div className="fixed inset-0 z-[55] pointer-events-none overflow-hidden flex flex-col items-center justify-center">
+    <div className="fixed inset-0 z-[55] pointer-events-none overflow-hidden flex flex-col items-center justify-center bg-transparent">
       <GoldRainCanvas active={Boolean(event)} />
 
       <AnimatePresence>
@@ -185,18 +185,8 @@ export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
             animate={{ opacity: [0, 1, 1, 0.96, 0] }}
             exit={{ opacity: 0 }}
             transition={{ duration: 4.5, times: [0, 0.08, 0.8, 0.92, 1] }}
-            className="relative z-[57] w-full h-full flex flex-col items-center justify-center px-4"
+            className="relative z-[57] w-full h-full flex flex-col items-center justify-center px-4 bg-transparent"
           >
-            {/* Dark Royal Glowing Spotlight Backdrop */}
-            <div
-              className="absolute inset-0"
-              style={{
-                background: isVehicle
-                  ? 'radial-gradient(circle at 50% 44%, rgba(251, 191, 36, 0.36) 0%, rgba(180, 83, 9, 0.38) 34%, rgba(4, 6, 15, 0.86) 82%)'
-                  : 'radial-gradient(circle at 50% 44%, rgba(245, 158, 11, 0.38) 0%, rgba(127, 29, 29, 0.36) 36%, rgba(5, 7, 15, 0.86) 84%)',
-              }}
-            />
-
             {/* Rotating Volumetric Golden Sunburst Rays */}
             <motion.div
               animate={{ rotate: 360 }}
@@ -265,7 +255,7 @@ export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
                 <TransparentAssetVideo
                   src={animationUrl}
                   alt={event.gift.name}
-                  className="fixed inset-0 z-40 h-full w-full object-cover pointer-events-none mix-blend-screen"
+                  className="fixed inset-0 z-40 h-full w-full object-cover pointer-events-none mix-blend-screen bg-transparent"
                 />
               ) : (
                 <Fluent3DAsset
