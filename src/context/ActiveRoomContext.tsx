@@ -177,10 +177,14 @@ interface ActiveRoomContextValue {
     segment: LuckyWheelSegment;
   } | null;
   entryBanner: RoomEntryEvent | null;
+  onEntryVideoStarted: (entry: RoomEntryEvent) => void;
+  dismissEntryBanner: (entry: RoomEntryEvent) => void;
   flyingGifts: RoomFlyingGiftEvent[];
   tier1SideNotices: Tier1SideNotice[];
   mediumCelebrationGift: RoomFlyingGiftEvent | null;
   fullscreenGift: RoomFlyingGiftEvent | null;
+  onFullscreenGiftVideoStarted: (giftId: string) => void;
+  dismissFullscreenGift: (giftId: string) => void;
   globalRoyalGift: GlobalRoyalGiftAnnouncement | null;
   dismissGlobalRoyalGift: () => void;
   adminAnnouncement: GlobalAdminAnnouncement | null;
@@ -343,6 +347,9 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const adminAnnouncementTimerRef = useRef<number | null>(null);
   const globalChannelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
   const entryTimerRef = useRef<number | null>(null);
+  const entryBannerRef = useRef<RoomEntryEvent | null>(null);
+  const fullscreenGiftTimerRef = useRef<number | null>(null);
+  const fullscreenGiftIdRef = useRef<string | null>(null);
 
   const dismissGlobalRoyalGift = useCallback(() => {
     if (globalAnnouncementTimerRef.current) {
@@ -358,6 +365,58 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       adminAnnouncementTimerRef.current = null;
     }
     setAdminAnnouncement(null);
+  }, []);
+
+  const dismissEntryBanner = useCallback((entry: RoomEntryEvent) => {
+    const activeEntry = entryBannerRef.current;
+    if (
+      !activeEntry ||
+      activeEntry.userId !== entry.userId ||
+      activeEntry.timestamp !== entry.timestamp
+    ) {
+      return;
+    }
+
+    if (entryTimerRef.current) {
+      window.clearTimeout(entryTimerRef.current);
+      entryTimerRef.current = null;
+    }
+    entryBannerRef.current = null;
+    setEntryBanner(null);
+  }, []);
+
+  const onEntryVideoStarted = useCallback((entry: RoomEntryEvent) => {
+    const activeEntry = entryBannerRef.current;
+    if (
+      !activeEntry ||
+      activeEntry.userId !== entry.userId ||
+      activeEntry.timestamp !== entry.timestamp
+    ) {
+      return;
+    }
+
+    if (entryTimerRef.current) {
+      window.clearTimeout(entryTimerRef.current);
+      entryTimerRef.current = null;
+    }
+  }, []);
+
+  const onFullscreenGiftVideoStarted = useCallback((giftId: string) => {
+    if (fullscreenGiftIdRef.current !== giftId) return;
+    if (fullscreenGiftTimerRef.current) {
+      window.clearTimeout(fullscreenGiftTimerRef.current);
+      fullscreenGiftTimerRef.current = null;
+    }
+  }, []);
+
+  const dismissFullscreenGift = useCallback((giftId: string) => {
+    if (fullscreenGiftIdRef.current !== giftId) return;
+    if (fullscreenGiftTimerRef.current) {
+      window.clearTimeout(fullscreenGiftTimerRef.current);
+      fullscreenGiftTimerRef.current = null;
+    }
+    fullscreenGiftIdRef.current = null;
+    setFullscreenGift(null);
   }, []);
 
   const showAdminAnnouncement = useCallback((announcement: GlobalAdminAnnouncement) => {
@@ -480,9 +539,15 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       window.clearTimeout(entryTimerRef.current);
       entryTimerRef.current = null;
     }
+    entryBannerRef.current = ev;
     setEntryBanner(ev);
+    const isVideoEntry = Boolean(
+      ev.entranceAssetUrl && /\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(ev.entranceAssetUrl)
+    );
     const duration = ev.entranceAssetUrl
-      ? 4000
+      ? isVideoEntry
+        ? 15000
+        : 4000
       : ev.vipLevel === 'svip'
         ? 3500
         : ev.vipLevel === 'vip3'
@@ -491,9 +556,13 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
             ? 3200
             : 4500;
     entryTimerRef.current = window.setTimeout(() => {
-      setEntryBanner((prev) =>
-        prev && prev.userId === ev.userId && prev.timestamp === ev.timestamp ? null : prev
-      );
+      if (
+        entryBannerRef.current?.userId === ev.userId &&
+        entryBannerRef.current.timestamp === ev.timestamp
+      ) {
+        entryBannerRef.current = null;
+        setEntryBanner(null);
+      }
       entryTimerRef.current = null;
     }, duration);
   }, []);
@@ -538,7 +607,21 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     window.setTimeout(() => {
       setFlyingGifts((prev) => prev.filter((item) => item.id !== flyData.id));
     }, 2500);
-  }, []);
+
+    if (flyData.isFullscreen) {
+      if (fullscreenGiftTimerRef.current) {
+        window.clearTimeout(fullscreenGiftTimerRef.current);
+      }
+      fullscreenGiftIdRef.current = flyData.id;
+      setFullscreenGift(flyData);
+      const animationUrl = flyData.gift.animationUrl || flyData.gift.imageUrl || '';
+      const isVideo = /\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(animationUrl);
+      fullscreenGiftTimerRef.current = window.setTimeout(
+        () => dismissFullscreenGift(flyData.id),
+        isVideo ? 15000 : 4500
+      );
+    }
+  }, [dismissFullscreenGift]);
 
   const pendingLuckyGiftBonusRef = useRef(0);
   const updateGiftSenderBalance = useCallback(
@@ -690,6 +773,11 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setFlyingGifts([]);
     setTier1SideNotices([]);
     setMediumCelebrationGift(null);
+    if (fullscreenGiftTimerRef.current) {
+      window.clearTimeout(fullscreenGiftTimerRef.current);
+      fullscreenGiftTimerRef.current = null;
+    }
+    fullscreenGiftIdRef.current = null;
     setFullscreenGift(null);
     setSeatGiftReactions({});
     setSeatHaloEffects({});
@@ -727,6 +815,11 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       setFlyingGifts([]);
       setTier1SideNotices([]);
       setMediumCelebrationGift(null);
+      if (fullscreenGiftTimerRef.current) {
+        window.clearTimeout(fullscreenGiftTimerRef.current);
+        fullscreenGiftTimerRef.current = null;
+      }
+      fullscreenGiftIdRef.current = null;
       setFullscreenGift(null);
       setSeatGiftReactions({});
       setSeatHaloEffects({});
@@ -2002,10 +2095,14 @@ export const ActiveRoomProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         giftBanner,
         wheelBanner,
         entryBanner,
+        onEntryVideoStarted,
+        dismissEntryBanner,
         flyingGifts,
         tier1SideNotices,
         mediumCelebrationGift,
         fullscreenGift,
+        onFullscreenGiftVideoStarted,
+        dismissFullscreenGift,
         globalRoyalGift,
         dismissGlobalRoyalGift,
         adminAnnouncement,

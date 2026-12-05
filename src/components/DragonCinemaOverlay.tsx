@@ -12,6 +12,8 @@ import { TransparentAssetVideo } from './TransparentAssetImage';
 interface DragonCinemaOverlayProps {
   event: RoomFlyingGiftEvent | null;
   hostName: string;
+  onVideoStarted: (giftId: string) => void;
+  onVideoEnded: (giftId: string) => void;
 }
 
 interface GoldParticle {
@@ -151,12 +153,14 @@ const GoldRainCanvas: React.FC<{ active: boolean }> = ({ active }) => {
 };
 
 /**
- * Tier 3 Full-Screen 4.5-Second Luxury & Royal Gift Cinema Overlay (>= 1000 coins).
+ * Tier 3 Full-Screen Luxury & Royal Gift Cinema Overlay (>= 1000 coins).
  * Non-blocking (pointer-events-none) so users can continue interacting with Combo, Chat, and Mic.
  */
 export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
   event,
   hostName,
+  onVideoStarted,
+  onVideoEnded,
 }) => {
   useEffect(() => {
     if (!event) return;
@@ -172,6 +176,7 @@ export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
   );
   const isDragon = Boolean(event && event.gift.glyph.trim() === '🐉');
   const animationUrl = event?.gift.animationUrl || event?.gift.imageUrl;
+  const isVideo = Boolean(animationUrl && /\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(animationUrl));
 
   return (
     <div className="fixed inset-0 z-[55] pointer-events-none overflow-hidden flex flex-col items-center justify-center bg-transparent">
@@ -182,9 +187,13 @@ export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
           <motion.div
             key={event.id}
             initial={{ opacity: 0 }}
-            animate={{ opacity: [0, 1, 1, 0.96, 0] }}
+            animate={isVideo ? { opacity: 1 } : { opacity: [0, 1, 1, 0.96, 0] }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 4.5, times: [0, 0.08, 0.8, 0.92, 1] }}
+            transition={
+              isVideo
+                ? { duration: 0.2 }
+                : { duration: 4.5, times: [0, 0.08, 0.8, 0.92, 1] }
+            }
             className="relative z-[57] w-full h-full flex flex-col items-center justify-center px-4 bg-transparent"
           >
             {/* Rotating Volumetric Golden Sunburst Rays */}
@@ -257,8 +266,11 @@ export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
                   alt={event.gift.name}
                   className="fixed inset-0 z-40 h-full w-full object-cover pointer-events-none mix-blend-screen bg-transparent"
                   poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                  loop={false}
+                  onEnded={() => onVideoEnded(event.id)}
                   onPlay={(e) => {
                     const vid = e.currentTarget;
+                    onVideoStarted(event.id);
                     setTimeout(() => {
                       vid.muted = false;
                       vid.volume = 1.0;

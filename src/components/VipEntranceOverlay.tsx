@@ -8,9 +8,15 @@ import { TransparentAssetImage, TransparentAssetVideo } from './TransparentAsset
 
 interface VipEntranceOverlayProps {
   entry: RoomEntryEvent | null;
+  onVideoStarted: (entry: RoomEntryEvent) => void;
+  onVideoEnded: (entry: RoomEntryEvent) => void;
 }
 
-export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry }) => { if (!entry) return null;
+export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({
+  entry,
+  onVideoStarted,
+  onVideoEnded,
+}) => { if (!entry) return null;
   const vipLevel = entry?.vipLevel || 'none';
 
   useEffect(() => {
@@ -50,9 +56,11 @@ export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry })
               muted
               playsInline
               preload="auto"
+              onEnded={() => onVideoEnded(entry)}
               poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
               onPlay={(e) => {
                 const vid = e.currentTarget;
+                onVideoStarted(entry);
                 setTimeout(() => {
                   vid.muted = false;
                   vid.volume = 1.0;

@@ -1525,10 +1525,14 @@ export const RoomPage: React.FC = () => {
     giftBanner,
     wheelBanner,
     entryBanner,
+    onEntryVideoStarted,
+    dismissEntryBanner,
     flyingGifts,
     tier1SideNotices,
     mediumCelebrationGift,
     fullscreenGift,
+    onFullscreenGiftVideoStarted,
+    dismissFullscreenGift,
     seatGiftReactions,
     seatHaloEffects,
     seatEmojis,
@@ -3621,8 +3625,17 @@ export const RoomPage: React.FC = () => {
       />
 
       {/* TIER 3 FULLSCREEN 4.5-SECOND ROYAL GIFT CINEMA OVERLAY */}
-      <DragonCinemaOverlay event={fullscreenGift} hostName={room.hostName} />
-      <VipEntranceOverlay entry={entryBanner} />
+      <DragonCinemaOverlay
+        event={fullscreenGift}
+        hostName={room.hostName}
+        onVideoStarted={onFullscreenGiftVideoStarted}
+        onVideoEnded={dismissFullscreenGift}
+      />
+      <VipEntranceOverlay
+        entry={entryBanner}
+        onVideoStarted={onEntryVideoStarted}
+        onVideoEnded={dismissEntryBanner}
+      />
 
       {/* SEAT INTERACTION SHEET */}
       <AnimatePresence>

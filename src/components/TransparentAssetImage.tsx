@@ -34,7 +34,9 @@ interface TransparentAssetProps {
 
 interface TransparentAssetVideoProps extends TransparentAssetProps {
   poster?: string;
+  loop?: boolean;
   onPlay?: React.ReactEventHandler<HTMLVideoElement>;
+  onEnded?: React.ReactEventHandler<HTMLVideoElement>;
 }
 
 const getDominantColor = (imageData: ImageData): string | null => {
@@ -227,7 +229,9 @@ export const TransparentAssetVideo: React.FC<TransparentAssetVideoProps> = ({
   className,
   onDominantColor,
   poster,
+  loop = true,
   onPlay,
+  onEnded,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -313,11 +317,12 @@ export const TransparentAssetVideo: React.FC<TransparentAssetVideoProps> = ({
         ref={videoRef}
         autoPlay
         muted
-        loop
+        loop={loop}
         playsInline
         preload="auto"
         poster={poster}
         onPlay={onPlay}
+        onEnded={onEnded}
         controls={false}
         aria-hidden="true"
         className="hidden pointer-events-none mix-blend-screen bg-transparent"
