@@ -65,24 +65,24 @@ interface PresenceUser {
 }
 
 const COUNTRY_FILTERS = [
-  { code: 'ALL', label: 'الكل', flag: 'تم مسح الدردشة' },
-  { code: 'SY', label: 'سوريا', flag: 'تم مسح الدردشة' },
-  { code: 'SA', label: 'السعودية', flag: 'تم مسح الدردشة' },
-  { code: 'AE', label: 'الإمارات', flag: 'تم مسح الدردشة' },
-  { code: 'EG', label: 'مصر', flag: 'تم مسح الدردشة' },
-  { code: 'IQ', label: 'العراق', flag: 'تم مسح الدردشة' },
-  { code: 'JO', label: 'الأردن', flag: 'تم مسح الدردشة' },
-  { code: 'LB', label: 'لبنان', flag: 'تم مسح الدردشة' },
-  { code: 'KW', label: 'الكويت', flag: 'تم مسح الدردشة' },
-  { code: 'QA', label: 'قطر', flag: 'تم مسح الدردشة' },
-  { code: 'MA', label: 'المغرب', flag: 'تم مسح الدردشة' },
-  { code: 'TR', label: 'تركيا', flag: 'تم مسح الدردشة' },
-  { code: 'US', label: 'أمريكا', flag: 'تم مسح الدردشة' },
-  { code: 'DE', label: 'ألمانيا', flag: 'تم مسح الدردشة' },
-  { code: 'GB', label: 'بريطانيا', flag: 'تم مسح الدردشة' },
-  { code: 'FR', label: 'فرنسا', flag: 'تم مسح الدردشة' },
-  { code: 'CA', label: 'كندا', flag: 'تم مسح الدردشة' },
-  { code: 'SE', label: 'السويد', flag: 'تم مسح الدردشة' },
+  { code: 'ALL', label: 'الكل', flag: '🌍' },
+  { code: 'SY', label: 'سوريا', flag: '🇸🇾' },
+  { code: 'SA', label: 'السعودية', flag: '🇸🇦' },
+  { code: 'AE', label: 'الإمارات', flag: '🇦🇪' },
+  { code: 'EG', label: 'مصر', flag: '🇪🇬' },
+  { code: 'IQ', label: 'العراق', flag: '🇮🇶' },
+  { code: 'JO', label: 'الأردن', flag: '🇯🇴' },
+  { code: 'LB', label: 'لبنان', flag: '🇱🇧' },
+  { code: 'KW', label: 'الكويت', flag: '🇰🇼' },
+  { code: 'QA', label: 'قطر', flag: '🇶🇦' },
+  { code: 'MA', label: 'المغرب', flag: '🇲🇦' },
+  { code: 'TR', label: 'تركيا', flag: '🇹🇷' },
+  { code: 'US', label: 'أمريكا', flag: '🇺🇸' },
+  { code: 'DE', label: 'ألمانيا', flag: '🇩🇪' },
+  { code: 'GB', label: 'بريطانيا', flag: '🇬🇧' },
+  { code: 'FR', label: 'فرنسا', flag: '🇫🇷' },
+  { code: 'CA', label: 'كندا', flag: '🇨🇦' },
+  { code: 'SE', label: 'السويد', flag: '🇸🇪' },
 ];
 
 const LOBBY_NAVIGATION_STATE_KEY = 'sada_lobby_navigation_state';
@@ -131,7 +131,7 @@ const getCountryFlag = (country?: string) => {
     COUNTRY_FILTERS.find(
       (c) =>
         c.code === normalizedCountry?.toUpperCase() || c.label === normalizedCountry
-    )?.flag || 'تم مسح الدردشة'
+    )?.flag || '🎙️'
   );
 };
 
@@ -182,7 +182,7 @@ const LobbyRoomCard = memo<LobbyRoomCardProps>(
           </div>
           {isPinned && (
             <div className="absolute bottom-1.5 right-1.5 rounded-md bg-gradient-to-r from-[#FDE047] to-[#D4AF37] px-1.5 py-0.5 text-[9px] font-semibold text-[#070913] shadow">
-              مثبتة تم مسح الدردشة
+              مثبتة 📌
             </div>
           )}
           {room.hasPassword && (
@@ -1072,7 +1072,7 @@ export const LobbyPage: React.FC = () => {
                               )}
                             </div>
                             <p className="text-[10px] text-slate-500 truncate font-mono-num">
-                              {live ? 'تم مسح الدردشة متصل الآن' : `ID: ${formatShortNumericId(u.id)}`}
+                              {live ? '🟢 متصل الآن' : `ID: ${formatShortNumericId(u.id)}`}
                               {u.age ? ` · ${u.age} سنة` : ''}
                               {countryInfo ? ` · ${countryInfo.flag} ${countryInfo.label}` : ''}
                             </p>
@@ -1106,7 +1106,7 @@ export const LobbyPage: React.FC = () => {
                             {rel.isMutual ? (
                               <>
                                 <UserCheck className="w-3 h-3" />
-                                <span>أصدقاء تم مسح الدردشة</span>
+                                <span>أصدقاء 🤝</span>
                               </>
                             ) : rel.iFollowThem ? (
                               <>

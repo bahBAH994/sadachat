@@ -142,7 +142,7 @@ export const CpRelationshipCard: React.FC<CpRelationshipCardProps> = ({
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{partner.displayName}</p>
           <p className={`mt-0.5 text-xs font-semibold ${isDark ? 'text-pink-200/80' : 'text-pink-700'}`}>
-            تم مسح الدردشة المستوى {level} · {Number(link.cp_points).toLocaleString('en-US')} نقطة
+            💖 المستوى {level} · {Number(link.cp_points).toLocaleString('en-US')} نقطة
           </p>
         </div>
       </div>

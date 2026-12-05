@@ -103,20 +103,20 @@ const SLOT_MACHINES: SlotMachineConfig[] = [
     id: 'jungle_hunt',
     title: 'مطاردة الأدغال',
     subtitle: '15 خط ربح ذهبي (5×3) + تبديل WILD المضاعف في أعماق الغابة',
-    badge: '5×3 أدغال تم مسح الدردشة',
+    badge: '5×3 أدغال 🔥',
     cols: 5,
     rows: 3,
     maxMultiplier: '×8',
-    symbols: ['10', 'J', 'K', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'WILD'],
+    symbols: ['10', 'J', 'K', '🐊', '🐘', '🦍', '🦁', 'WILD'],
     specialRuleTitle: 'برية الأدغال (WILD ×1.5)',
     specialRuleDesc:
       '15 خط دفع متقاطع على لوحة 5×3! يستبدل رمز WILD أي رمز على الخط الفائز ويضاعف قيمته ×1.5 فوراً.',
     paytable: [
       { combo: 'WILD ×5', mult: '×100', note: 'الجاكبوت الأعظم للأدغال' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×10 / ×28 / ×75', note: 'أسد الأدغال الملكي' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×6 / ×18 / ×45' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×4 / ×12 / ×32' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×3 / ×8 / ×22' },
+      { combo: '🦁 ×3 / ×4 / ×5', mult: '×10 / ×28 / ×75', note: 'أسد الأدغال الملكي' },
+      { combo: '🦍 ×3 / ×4 / ×5', mult: '×6 / ×18 / ×45' },
+      { combo: '🐘 ×3 / ×4 / ×5', mult: '×4 / ×12 / ×32' },
+      { combo: '🐊 ×3 / ×4 / ×5', mult: '×3 / ×8 / ×22' },
       { combo: 'K / J / 10 ×5', mult: '×8 – ×15' },
     ],
     cardGradient: 'from-[#0B2E16]/95 via-[#071A0E]/95 to-[#2D1D06]/95',
@@ -138,17 +138,17 @@ const SLOT_MACHINES: SlotMachineConfig[] = [
     cols: 5,
     rows: 3,
     maxMultiplier: '×8',
-    symbols: ['تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', '⭐', '7تم مسح الدردشة'],
+    symbols: ['🍒', '🍋', '🍇', '🔔', '⭐', '7️⃣'],
     specialRuleTitle: 'ثلاثي الكرز الذهبي (+×2)',
     specialRuleDesc:
-      '15 خط ربح أفقي ومتعرج على 5 بكرات، وظهور 3+ كرز تم مسح الدردشة في الصف الأوسط يضيف مكافأة +×2 فورية.',
+      '15 خط ربح أفقي ومتعرج على 5 بكرات، وظهور 3+ كرز 🍒 في الصف الأوسط يضيف مكافأة +×2 فورية.',
     paytable: [
-      { combo: '7تم مسح الدردشة ×3 / ×4 / ×5', mult: '×14 / ×35 / ×85', note: 'الجاكبوت الكلاسيكي' },
+      { combo: '7️⃣ ×3 / ×4 / ×5', mult: '×14 / ×35 / ×85', note: 'الجاكبوت الكلاسيكي' },
       { combo: '⭐ ×3 / ×4 / ×5', mult: '×8 / ×22 / ×50' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×5 / ×14 / ×32' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×3 / ×8 / ×20' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×2 / ×5 / ×14' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×1.5 / ×3.5 / ×9' },
+      { combo: '🔔 ×3 / ×4 / ×5', mult: '×5 / ×14 / ×32' },
+      { combo: '🍇 ×3 / ×4 / ×5', mult: '×3 / ×8 / ×20' },
+      { combo: '🍋 ×3 / ×4 / ×5', mult: '×2 / ×5 / ×14' },
+      { combo: '🍒 ×3 / ×4 / ×5', mult: '×1.5 / ×3.5 / ×9' },
     ],
     cardGradient: 'from-[#3A0C1B]/90 via-[#190A16]/95 to-[#2D1808]/90',
     cabinetClass:
@@ -169,17 +169,17 @@ const SLOT_MACHINES: SlotMachineConfig[] = [
     cols: 5,
     rows: 3,
     maxMultiplier: '×8',
-    symbols: ['تم مسح الدردشة', 'تم مسح الدردشة', '⚱تم مسح الدردشة', '☀تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
-    specialRuleTitle: 'جعران الحظ المتناثر (Scatter تم مسح الدردشة)',
+    symbols: ['🏺', '🐍', '⚱️', '☀️', '👁️', '🪲'],
+    specialRuleTitle: 'جعران الحظ المتناثر (Scatter 🪲)',
     specialRuleDesc:
-      '15 خط ربح فرعوني على 5×3، وظهور 3+ جعارين تم مسح الدردشة في أي مكان يمنح مكافأة فورية +×6 إلى +×18.',
+      '15 خط ربح فرعوني على 5×3، وظهور 3+ جعارين 🪲 في أي مكان يمنح مكافأة فورية +×6 إلى +×18.',
     paytable: [
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×12 / ×30 / ×75', note: 'عين حورس الملكية' },
-      { combo: 'تم مسح الدردشة متناثر 3 / 4+', mult: '+×6 / +×18', note: 'في أي مكان باللوحة' },
-      { combo: '☀تم مسح الدردشة ×3 / ×4 / ×5', mult: '×7 / ×18 / ×42', note: 'قرص الشمس الذهبي' },
-      { combo: '⚱تم مسح الدردشة ×3 / ×4 / ×5', mult: '×4 / ×11 / ×25' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×2.5 / ×7 / ×16' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×1.5 / ×4 / ×10' },
+      { combo: '👁️ ×3 / ×4 / ×5', mult: '×12 / ×30 / ×75', note: 'عين حورس الملكية' },
+      { combo: '🪲 متناثر 3 / 4+', mult: '+×6 / +×18', note: 'في أي مكان باللوحة' },
+      { combo: '☀️ ×3 / ×4 / ×5', mult: '×7 / ×18 / ×42', note: 'قرص الشمس الذهبي' },
+      { combo: '⚱️ ×3 / ×4 / ×5', mult: '×4 / ×11 / ×25' },
+      { combo: '🐍 ×3 / ×4 / ×5', mult: '×2.5 / ×7 / ×16' },
+      { combo: '🏺 ×3 / ×4 / ×5', mult: '×1.5 / ×4 / ×10' },
     ],
     cardGradient: 'from-[#2D1F08]/95 via-[#140E05]/95 to-[#291B07]/95',
     cabinetClass:
@@ -200,16 +200,16 @@ const SLOT_MACHINES: SlotMachineConfig[] = [
     cols: 5,
     rows: 3,
     maxMultiplier: '×8',
-    symbols: ['تم مسح الدردشة', '☄تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', '⚡'],
+    symbols: ['👾', '☄️', '🌌', '🪐', '🛸', '⚡'],
     specialRuleTitle: 'البرق الكوني (Wild ⚡ ×2)',
     specialRuleDesc:
       'يستبدل رمز ⚡ أي رمز آخر على خطوط الدفع الـ 4 (من اليسار لليمين 3 أو 4 أو 5 رموز) ويضاعف الربح فوراً ×2!',
     paytable: [
-      { combo: 'تم مسح الدردشة ×5 (مع ⚡)', mult: '×100', note: 'انفجار المجرة الأعلى' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×10 / ×25 / ×50' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×6 / ×16 / ×36' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×4 / ×11 / ×28' },
-      { combo: '☄تم مسح الدردشة ×3 / ×4 / ×5', mult: '×3 / ×8 / ×20' },
+      { combo: '🛸 ×5 (مع ⚡)', mult: '×100', note: 'انفجار المجرة الأعلى' },
+      { combo: '🛸 ×3 / ×4 / ×5', mult: '×10 / ×25 / ×50' },
+      { combo: '🪐 ×3 / ×4 / ×5', mult: '×6 / ×16 / ×36' },
+      { combo: '🌌 ×3 / ×4 / ×5', mult: '×4 / ×11 / ×28' },
+      { combo: '☄️ ×3 / ×4 / ×5', mult: '×3 / ×8 / ×20' },
       { combo: '⚡ بديل مضاعف', mult: '×2 إضافي', note: 'يُضاعف أي خط يدخل فيه' },
     ],
     cardGradient: 'from-[#061838]/95 via-[#13082C]/95 to-[#062235]/95',
@@ -231,17 +231,17 @@ const SLOT_MACHINES: SlotMachineConfig[] = [
     cols: 5,
     rows: 3,
     maxMultiplier: '×8',
-    symbols: ['تم مسح الدردشة', '⚜تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
+    symbols: ['🪙', '⚜️', '🏆', '🦅', '💎', '👑'],
     specialRuleTitle: 'الرموز الملكية + 15 خط دفع إمبراطوري',
     specialRuleDesc:
       '15 خط ربح لاصطفاف التاج المرصع والألماسة الزرقاء والصقر الذهبي وسبيكة الذهب عبر 5 بكرات أسطوانية فاخرة!',
     paytable: [
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×15 / ×38 / ×90', note: 'التاج المرصع الأعظم' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×9 / ×24 / ×55', note: 'الألماسة الزرقاء النادرة' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×6 / ×16 / ×38', note: 'الصقر الذهبي الملكي' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×4 / ×11 / ×26', note: 'كأس القصر' },
-      { combo: '⚜تم مسح الدردشة ×3 / ×4 / ×5', mult: '×2.5 / ×7 / ×18' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×1.5 / ×4 / ×12', note: 'سبيكة الذهب 999.9' },
+      { combo: '👑 ×3 / ×4 / ×5', mult: '×15 / ×38 / ×90', note: 'التاج المرصع الأعظم' },
+      { combo: '💎 ×3 / ×4 / ×5', mult: '×9 / ×24 / ×55', note: 'الألماسة الزرقاء النادرة' },
+      { combo: '🦅 ×3 / ×4 / ×5', mult: '×6 / ×16 / ×38', note: 'الصقر الذهبي الملكي' },
+      { combo: '🏆 ×3 / ×4 / ×5', mult: '×4 / ×11 / ×26', note: 'كأس القصر' },
+      { combo: '⚜️ ×3 / ×4 / ×5', mult: '×2.5 / ×7 / ×18' },
+      { combo: '🪙 ×3 / ×4 / ×5', mult: '×1.5 / ×4 / ×12', note: 'سبيكة الذهب 999.9' },
     ],
     cardGradient: 'from-[#2A1D08]/95 via-[#131937]/95 to-[#231036]/95',
     cabinetClass:
@@ -262,17 +262,17 @@ const SLOT_MACHINES: SlotMachineConfig[] = [
     cols: 5,
     rows: 3,
     maxMultiplier: '×8',
-    symbols: ['تم مسح الدردشة', '⏳', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', '⚡'],
+    symbols: ['🏛️', '⏳', '💍', '🏆', '👑', '⚡'],
     specialRuleTitle: 'صواعق زيوس العشوائية (⚡ ×2 إلى ×25)',
     specialRuleDesc:
       'تربح عند تجمّع 4 رموز متشابهة أو أكثر في أي مكان باللوحة! وتُطلق كل صاعقة ⚡ مضاعفاً عشوائياً (×2 حتى ×25) يُجمع ويُضرب في كامل ربح الدورة.',
     paytable: [
       { combo: '⚡ صواعق زيوس', mult: '×2 – ×25 لكل صاعقة', note: 'تُجمع وتضاعف كامل الربح' },
-      { combo: 'تم مسح الدردشة ×4 / ×6 / ×8+', mult: '×5 / ×16 / ×45' },
-      { combo: 'تم مسح الدردشة ×4 / ×6 / ×8+', mult: '×3.5 / ×11 / ×30' },
-      { combo: 'تم مسح الدردشة ×4 / ×6 / ×8+', mult: '×2.5 / ×8 / ×22' },
+      { combo: '👑 ×4 / ×6 / ×8+', mult: '×5 / ×16 / ×45' },
+      { combo: '🏆 ×4 / ×6 / ×8+', mult: '×3.5 / ×11 / ×30' },
+      { combo: '💍 ×4 / ×6 / ×8+', mult: '×2.5 / ×8 / ×22' },
       { combo: '⏳ ×4 / ×6 / ×8+', mult: '×2 / ×6 / ×16' },
-      { combo: 'تم مسح الدردشة ×4 / ×6 / ×8+', mult: '×1.5 / ×4 / ×12' },
+      { combo: '🏛️ ×4 / ×6 / ×8+', mult: '×1.5 / ×4 / ×12' },
     ],
     cardGradient: 'from-[#2A1459]/95 via-[#131036]/95 to-[#33220B]/95',
     cabinetClass:
@@ -289,21 +289,21 @@ const SLOT_MACHINES: SlotMachineConfig[] = [
     id: 'sea_pirates',
     title: 'قراصنة البحار',
     subtitle: 'أسطول الأعماق (5×3) + صندوق الكنز Wild وقصف المدافع المتفجر',
-    badge: '5×3 بحري تم مسح الدردشة☠تم مسح الدردشة',
+    badge: '5×3 بحري 🏴‍☠️',
     cols: 5,
     rows: 3,
     maxMultiplier: '×8',
-    symbols: ['⚓', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة☠تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
-    specialRuleTitle: 'صندوق الكنز تم مسح الدردشة + قصف المدافع تم مسح الدردشة',
+    symbols: ['⚓', '🧭', '🦜', '🏴‍☠️', '💣', '💰'],
+    specialRuleTitle: 'صندوق الكنز 💰 + قصف المدافع 💣',
     specialRuleDesc:
-      'يستبدل صندوق الكنز تم مسح الدردشة أي رمز على 5 خطوط إبحار (الصفوف + V + تم مسح الدردشة)، وظهور 3 قنابل مدفع تم مسح الدردشة في أي مكان يمنح غنيمة فورية (+×4 إلى ×18)!',
+      'يستبدل صندوق الكنز 💰 أي رمز على 5 خطوط إبحار (الصفوف + V + Λ)، وظهور 3 قنابل مدفع 💣 في أي مكان يمنح غنيمة فورية (+×4 إلى ×18)!',
     paytable: [
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×10 / ×24 / ×60', note: 'صندوق الكنز Wild' },
-      { combo: 'تم مسح الدردشة☠تم مسح الدردشة ×3 / ×4 / ×5', mult: '×6 / ×18 / ×42' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×4 / ×11 / ×28' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×3 / ×8 / ×20' },
+      { combo: '💰 ×3 / ×4 / ×5', mult: '×10 / ×24 / ×60', note: 'صندوق الكنز Wild' },
+      { combo: '🏴‍☠️ ×3 / ×4 / ×5', mult: '×6 / ×18 / ×42' },
+      { combo: '🦜 ×3 / ×4 / ×5', mult: '×4 / ×11 / ×28' },
+      { combo: '🧭 ×3 / ×4 / ×5', mult: '×3 / ×8 / ×20' },
       { combo: '⚓ ×3 / ×4 / ×5', mult: '×2 / ×5 / ×14' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5+ متناثر', mult: '+×4 / +×9 / +×18', note: 'قصف المدافع الذهبي' },
+      { combo: '💣 ×3 / ×4 / ×5+ متناثر', mult: '+×4 / +×9 / +×18', note: 'قصف المدافع الذهبي' },
     ],
     cardGradient: 'from-[#062836]/95 via-[#071526]/95 to-[#241A0B]/95',
     cabinetClass:
@@ -320,21 +320,21 @@ const SLOT_MACHINES: SlotMachineConfig[] = [
     id: 'turbo_racing',
     title: 'سباق التوربو',
     subtitle: 'حلبة التوربو الليلية (5×3) + شعلات نايترو تضاعف سرعة الأرباح',
-    badge: '5×3 توربو تم مسح الدردشة',
+    badge: '5×3 توربو 🏎️',
     cols: 5,
     rows: 3,
     maxMultiplier: '×8',
-    symbols: ['تم مسح الدردشة', '⛽', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
-    specialRuleTitle: 'شعلة النايترو تم مسح الدردشة (×1.5) + انطلاقة التوربو',
+    symbols: ['🛞', '⛽', '🏁', '🏆', '🔥', '🏎️'],
+    specialRuleTitle: 'شعلة النايترو 🔥 (×1.5) + انطلاقة التوربو',
     specialRuleDesc:
-      '15 خط سباق! أي شعلة نايترو تم مسح الدردشة في الخط الفائز تزيد الربح ×1.5، وظهور 3+ سيارات تم مسح الدردشة في أي مكان يمنح دفعة +×8.',
+      '15 خط سباق! أي شعلة نايترو 🔥 في الخط الفائز تزيد الربح ×1.5، وظهور 3+ سيارات 🏎️ في أي مكان يمنح دفعة +×8.',
     paytable: [
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×12 / ×32 / ×80', note: 'انطلاقة الجائزة الكبرى' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×7 / ×18 / ×44' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×4 / ×11 / ×28' },
+      { combo: '🏎️ ×3 / ×4 / ×5', mult: '×12 / ×32 / ×80', note: 'انطلاقة الجائزة الكبرى' },
+      { combo: '🏆 ×3 / ×4 / ×5', mult: '×7 / ×18 / ×44' },
+      { combo: '🏁 ×3 / ×4 / ×5', mult: '×4 / ×11 / ×28' },
       { combo: '⛽ ×3 / ×4 / ×5', mult: '×2.5 / ×7 / ×18' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×1.5 / ×4.5 / ×12' },
-      { combo: 'تم مسح الدردشة نايترو + تم مسح الدردشة متناثر', mult: '×1.5 و +×8' },
+      { combo: '🛞 ×3 / ×4 / ×5', mult: '×1.5 / ×4.5 / ×12' },
+      { combo: '🔥 نايترو + 🏎️ متناثر', mult: '×1.5 و +×8' },
     ],
     cardGradient: 'from-[#36090B]/95 via-[#101320]/95 to-[#2D1506]/95',
     cabinetClass:
@@ -351,21 +351,21 @@ const SLOT_MACHINES: SlotMachineConfig[] = [
     id: 'desert_gold',
     title: 'ذهب الصحراء',
     subtitle: 'واحة الرمال العربية (5×3) + مضاعفة المصباح السحري ×2',
-    badge: '5×3 صحراوي تم مسح الدردشة',
+    badge: '5×3 صحراوي 🏜️',
     cols: 5,
     rows: 3,
     maxMultiplier: '×8',
-    symbols: ['تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
-    specialRuleTitle: 'مصباح الواحة تم مسح الدردشة (×2)',
+    symbols: ['🌴', '🐪', '🗡️', '🏜️', '🪔', '🪙'],
+    specialRuleTitle: 'مصباح الواحة 🪔 (×2)',
     specialRuleDesc:
-      '15 خط ربح عربي على 5×3، وإذا ظهر المصباح السحري تم مسح الدردشة في الخانة الوسطى عند أي فوز يتضاعف ربح الدورة بالكامل ×2!',
+      '15 خط ربح عربي على 5×3، وإذا ظهر المصباح السحري 🪔 في الخانة الوسطى عند أي فوز يتضاعف ربح الدورة بالكامل ×2!',
     paytable: [
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×12 / ×30 / ×80', note: 'دنانير الذهب الملكية' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×9 / ×24 / ×58', note: 'في المنتصف يضاعف الربح ×2' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×6 / ×16 / ×36' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×4 / ×10 / ×24' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×2.5 / ×6 / ×15' },
-      { combo: 'تم مسح الدردشة ×3 / ×4 / ×5', mult: '×1.5 / ×4 / ×10' },
+      { combo: '🪙 ×3 / ×4 / ×5', mult: '×12 / ×30 / ×80', note: 'دنانير الذهب الملكية' },
+      { combo: '🪔 ×3 / ×4 / ×5', mult: '×9 / ×24 / ×58', note: 'في المنتصف يضاعف الربح ×2' },
+      { combo: '🏜️ ×3 / ×4 / ×5', mult: '×6 / ×16 / ×36' },
+      { combo: '🗡️ ×3 / ×4 / ×5', mult: '×4 / ×10 / ×24' },
+      { combo: '🐪 ×3 / ×4 / ×5', mult: '×2.5 / ×6 / ×15' },
+      { combo: '🌴 ×3 / ×4 / ×5', mult: '×1.5 / ×4 / ×10' },
     ],
     cardGradient: 'from-[#2E1B07]/95 via-[#181007]/95 to-[#0B231B]/95',
     cabinetClass:
@@ -1840,7 +1840,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                     {lastResult && !isSpinning && (lastResult.jackpotHit || lastResult.multiplier >= 10) && (
                       <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-black/40 backdrop-blur-[1px]">
                         <div className="rounded-2xl border-2 border-[#FEF08A] bg-gradient-to-r from-[#451A03]/95 via-[#B45309]/95 to-[#451A03]/95 px-5 py-2.5 flex items-center gap-2.5 shadow-[0_0_40px_rgba(250,204,21,0.92)] animate-bounce">
-                          <Fluent3DAsset glyph="تم مسح الدردشة" alt="Jackpot" priority sizeClass="w-9 h-9" />
+                          <Fluent3DAsset glyph="👑" alt="Jackpot" priority sizeClass="w-9 h-9" />
                           <div className="text-center">
                             <span dir="ltr" className="block text-sm font-semibold tracking-widest text-[#FEF08A]">
                               JACKPOT! ×{lastResult.multiplier}
@@ -1974,7 +1974,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                         <Sparkles className="w-4 h-4 text-[#F3D37A] shrink-0" />
                         <span>
                           {lastResult.jackpotHit
-                            ? 'جاكبوت ملكي فائق! تم مسح الدردشة'
+                            ? 'جاكبوت ملكي فائق! 🎉'
                             : 'فوز ملكي! أُضيف لمحفظتك'}
                         </span>
                       </div>
@@ -2190,7 +2190,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                       <span className="text-[11px] font-semibold font-mono-num text-[#FCE9A6]">
                         {d.badge}
                       </span>
-                      <Fluent3DAsset glyph="تم مسح الدردشة" alt={d.title} priority sizeClass="w-7 h-7" />
+                      <Fluent3DAsset glyph="🎲" alt={d.title} priority sizeClass="w-7 h-7" />
                     </div>
                     <h3 className="text-base font-semibold text-white">{d.title}</h3>
                     <p className="text-xs text-slate-300 leading-relaxed">{d.desc}</p>
@@ -2934,7 +2934,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                   ) : (
                     <>
                       <Fluent3DAsset
-                        glyph="تم مسح الدردشة"
+                        glyph="🎁"
                         alt={`صندوق #${idx + 1}`}
                         priority
                         sizeClass="w-12 h-12 sm:w-14 sm:h-14"
@@ -3044,7 +3044,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                 className="p-2 rounded-2xl bg-black/35 border border-[#FCE9A6]/35 shadow-[0_0_20px_rgba(251,191,36,0.25)] preserve-3d"
               >
                 <Fluent3DAsset
-                  glyph={rpsChoice === 'rock' ? '✊' : rpsChoice === 'paper' ? '✋' : '✌تم مسح الدردشة'}
+                  glyph={rpsChoice === 'rock' ? '✊' : rpsChoice === 'paper' ? '✋' : '✌️'}
                   alt="اختيارك"
                   priority
                   sizeClass={compactRoomMode ? 'w-12 h-12' : 'w-16 h-16 sm:w-20 sm:h-20'}
@@ -3103,12 +3103,12 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
                     isRpsPlaying
                       ? '✊'
                       : !rpsResult
-                      ? 'تم مسح الدردشة'
+                      ? '🔮'
                       : rpsResult.botMove === 'rock'
                       ? '✊'
                       : rpsResult.botMove === 'paper'
                       ? '✋'
-                      : '✌تم مسح الدردشة'
+                      : '✌️'
                   }
                   alt="المنافس"
                   priority
@@ -3125,7 +3125,7 @@ export const GamesCenterPage: React.FC<GamesCenterPageProps> = ({
               [
                 { id: 'rock', label: 'حجر 3D', glyph: '✊' },
                 { id: 'paper', label: 'ورقة 3D', glyph: '✋' },
-                { id: 'scissors', label: 'مقص 3D', glyph: '✌تم مسح الدردشة' },
+                { id: 'scissors', label: 'مقص 3D', glyph: '✌️' },
               ] as const
             ).map((opt) => {
               const active = rpsChoice === opt.id;

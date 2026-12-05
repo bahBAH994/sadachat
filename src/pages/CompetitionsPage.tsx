@@ -391,10 +391,10 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
 
             <div className="flex items-center gap-3 shrink-0 font-mono-num text-xs">
               <div className="royal-capsule rounded-xl px-3.5 py-2 text-[#FCE9A6] font-semibold">
-                تم مسح الدردشة سلسلة الفوز: {quizStreak}
+                🔥 سلسلة الفوز: {quizStreak}
               </div>
               <div className="royal-capsule rounded-xl px-3.5 py-2 text-emerald-300 font-semibold">
-                ⏱تم مسح الدردشة مؤقت 8 ثوانٍ
+                ⏱️ مؤقت 8 ثوانٍ
               </div>
             </div>
           </section>
@@ -533,7 +533,7 @@ export const CompetitionsPage: React.FC<CompetitionsPageProps> = ({
                     <div>
                       <p className="text-sm font-semibold">
                         {quizResult.isCorrect
-                          ? `إجابة صحيحة! +${quizResult.xpGained} XP و +${quizResult.coinsGained} كوينز تم مسح الدردشة`
+                          ? `إجابة صحيحة! +${quizResult.xpGained} XP و +${quizResult.coinsGained} كوينز 🎉`
                           : quizResult.timedOut
                           ? 'انتهى مؤقت الـ 8 ثوانٍ — تم قفل الخيارات تلقائياً لمنع الغش!'
                           : `إجابة غير موفقة! حصلت على +${quizResult.xpGained} XP للمشاركة`}

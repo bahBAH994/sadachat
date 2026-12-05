@@ -15,9 +15,9 @@ interface DailyRewardsModalProps {
 }
 
 const MISSIONS = [
-  { key: 'voice_15', title: 'اجلس في غرفة صوتية 15 دقيقة', reward: 15, emoji: 'تم مسح الدردشة' },
-  { key: 'first_gift', title: 'أرسل أول هدية اليوم', reward: 25, emoji: 'تم مسح الدردشة' },
-  { key: 'invite_friend', title: 'ادعُ صديقاً جديداً إلى صَدَى', reward: 30, emoji: 'تم مسح الدردشة' },
+  { key: 'voice_15', title: 'اجلس في غرفة صوتية 15 دقيقة', reward: 15, emoji: '🎙️' },
+  { key: 'first_gift', title: 'أرسل أول هدية اليوم', reward: 25, emoji: '🎁' },
+  { key: 'invite_friend', title: 'ادعُ صديقاً جديداً إلى صَدَى', reward: 30, emoji: '🤝' },
 ] as const;
 
 export const DailyRewardsModal: React.FC<DailyRewardsModalProps> = ({ open, onClose }) => {
@@ -155,7 +155,7 @@ export const DailyRewardsModal: React.FC<DailyRewardsModalProps> = ({ open, onCl
                 <p className="text-sm font-semibold text-amber-100">سلسلة الحضور</p>
                 <p className="mt-0.5 text-[11px] text-slate-400">اليوم {streak || 1} من 7</p>
               </div>
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-amber-300/15 text-2xl">تم مسح الدردشة</div>
+              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-amber-300/15 text-2xl">🎁</div>
             </div>
             <div className="grid grid-cols-7 gap-1.5">
               {Array.from({ length: 7 }, (_, index) => {
@@ -164,7 +164,7 @@ export const DailyRewardsModal: React.FC<DailyRewardsModalProps> = ({ open, onCl
                 return (
                   <div key={day} className={`rounded-xl border px-1 py-2 text-center ${complete ? 'border-amber-200/50 bg-amber-200/15' : 'border-white/10 bg-black/20'}`}>
                     <p className={`text-[9px] font-semibold ${complete ? 'text-amber-100' : 'text-slate-500'}`}>يوم {day}</p>
-                    <p className="mt-1 text-xs font-semibold text-white">{day === 7 ? 'تم مسح الدردشة' : `${day * 10}`}</p>
+                    <p className="mt-1 text-xs font-semibold text-white">{day === 7 ? '👑' : `${day * 10}`}</p>
                   </div>
                 );
               })}

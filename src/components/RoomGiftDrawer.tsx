@@ -327,7 +327,7 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
         <div className="flex items-center justify-between px-4 py-1.5 border-b border-white/10 shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#FDE047] via-[#D4AF37] to-[#9A6E13] flex items-center justify-center shadow-[0_0_16px_rgba(243,211,122,0.5)]">
-              <Fluent3DAsset glyph="تم مسح الدردشة" alt="الهدايا الملكية" sizeClass="w-7 h-7" priority />
+              <Fluent3DAsset glyph="🎁" alt="الهدايا الملكية" sizeClass="w-7 h-7" priority />
             </div>
             <div>
               <h3 className="text-sm sm:text-base font-semibold gold-gradient-text leading-tight">
@@ -459,9 +459,9 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
           <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/55 border border-[#D4AF37]/25">
             {[
               { id: 'gifts', label: `هدايا (${giftsByTab.gifts.length})` },
-              { id: 'lucky', label: `الحظ تم مسح الدردشة (${giftsByTab.lucky.length})` },
+              { id: 'lucky', label: `الحظ 🍀 (${giftsByTab.lucky.length})` },
               { id: 'vip', label: `VIP (${giftsByTab.vip.length})` },
-              { id: 'cp', label: `CP تم مسح الدردشة (${giftsByTab.cp.length})` },
+              { id: 'cp', label: `CP 💖 (${giftsByTab.cp.length})` },
             ].map((t) => (
               <button
                 key={t.id}

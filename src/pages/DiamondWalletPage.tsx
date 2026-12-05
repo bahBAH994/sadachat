@@ -215,7 +215,7 @@ export const DiamondWalletPage: React.FC = () => {
                 <span>سحب الألماس إلى USDT (TRC20)</span>
               </h2>
               <p className="text-xs text-slate-500 mt-0.5 font-mono-num">
-                كل {eligibility.diamondsPerUsdt} تم مسح الدردشة = 1 USDT · الحد الأدنى {eligibility.minUsdt} USDT (
+                كل {eligibility.diamondsPerUsdt} 💎 = 1 USDT · الحد الأدنى {eligibility.minUsdt} USDT (
                 {minDiamondsWithdraw.toLocaleString('en-US')} ألماسة)
               </p>
             </div>
@@ -299,7 +299,7 @@ export const DiamondWalletPage: React.FC = () => {
                 >
                   <div>
                     <p className="font-semibold text-slate-900 font-mono-num">
-                      سحب {wd.amountUsdt} USDT ({wd.sourceAmount.toLocaleString('en-US')} تم مسح الدردشة)
+                      سحب {wd.amountUsdt} USDT ({wd.sourceAmount.toLocaleString('en-US')} 💎)
                     </p>
                     <p className="text-[10px] text-slate-500 font-mono-num" dir="ltr">
                       {wd.trc20Address}
@@ -341,7 +341,7 @@ export const DiamondWalletPage: React.FC = () => {
                       tx.amount >= 0 ? 'text-emerald-600' : 'text-rose-600'
                     }`}
                   >
-                    {tx.amount >= 0 ? `+${tx.amount}` : tx.amount} تم مسح الدردشة
+                    {tx.amount >= 0 ? `+${tx.amount}` : tx.amount} 💎
                   </span>
                 </div>
               ))}

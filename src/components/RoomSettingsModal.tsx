@@ -631,7 +631,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                       : 'bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 hover:bg-emerald-500/35'
                   }`}
                 >
-                  {effectsMuted ? 'مكتوم تم مسح الدردشة' : 'مُفعّل تم مسح الدردشة'}
+                  {effectsMuted ? 'مكتوم 🔇' : 'مُفعّل 🔊'}
                 </button>
               </div>
             )}
@@ -880,7 +880,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                       </div>
                       <p className="text-[10px] text-slate-300 truncate">
                         {locked
-                          ? `تم مسح الدردشة ${bg.priceCoins?.toLocaleString('en-US')} كوينز في المتجر`
+                          ? `🔒 ${bg.priceCoins?.toLocaleString('en-US')} كوينز في المتجر`
                           : bg.description}
                       </p>
                     </button>
@@ -972,14 +972,14 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                             </div>
                             <p className="text-[10px] text-slate-400">
                               {isHost
-                                ? 'تم مسح الدردشة مالك الوكالة'
+                                ? '👑 مالك الوكالة'
                                 : isDeputy
-                                ? '⚜تم مسح الدردشة نائب الوكيل'
+                                ? '⚜️ نائب الوكيل'
                                 : isMod
-                                ? 'تم مسح الدردشة مشرف'
+                                ? '🛡️ مشرف'
                                 : m.onSeat
-                                ? 'تم مسح الدردشة على المايك'
-                                : 'تم مسح الدردشة مستمع'}
+                                ? '🎙️ على المايك'
+                                : '🎧 مستمع'}
                             </p>
                           </div>
                         </div>

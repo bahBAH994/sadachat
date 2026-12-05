@@ -109,9 +109,9 @@ export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry })
 
             {/* Floating Imperial Sparks */}
             <div className="flex items-center justify-center gap-3 mb-2">
-              <Fluent3DAsset glyph="تم مسح الدردشة" alt="نار إمبراطورية" priority sizeClass="w-8 h-8" />
+              <Fluent3DAsset glyph="🔥" alt="نار إمبراطورية" priority sizeClass="w-8 h-8" />
               <VipTierBadge vipTier="svip" />
-              <Fluent3DAsset glyph="تم مسح الدردشة" alt="ألماس إمبراطوري" priority sizeClass="w-8 h-8" />
+              <Fluent3DAsset glyph="💎" alt="ألماس إمبراطوري" priority sizeClass="w-8 h-8" />
             </div>
 
             <div className="my-4 flex justify-center">
@@ -125,7 +125,7 @@ export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry })
             </div>
 
             <h2 className="text-lg sm:text-xl font-semibold leading-snug text-[#FFFBEB] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-              تم مسح الدردشة تشرف الغرفة بحضور الإمبراطور{' '}
+              👑 تشرف الغرفة بحضور الإمبراطور{' '}
               <VipUserName name={entry.displayName} vipTier="svip" className="inline-block" />!
             </h2>
 
@@ -178,10 +178,10 @@ export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry })
                 <span className="text-[10px] font-semibold text-amber-200">✨ شرارات التتويج الملكي</span>
               </div>
               <p className="text-xs sm:text-sm font-semibold text-[#FEF08A] truncate">
-                تم مسح الدردشة أطلّ الملك {entry.displayName} بهالة الذهب والأجنحة!
+                👑 أطلّ الملك {entry.displayName} بهالة الذهب والأجنحة!
               </p>
             </div>
-            <Fluent3DAsset glyph="تم مسح الدردشة" alt="تاج ملكي" priority sizeClass="w-9 h-9" />
+            <Fluent3DAsset glyph="👑" alt="تاج ملكي" priority sizeClass="w-9 h-9" />
           </div>
         </motion.div>
       )}
@@ -210,7 +210,7 @@ export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry })
                 <span className="text-[10px] font-semibold text-sky-200">⭐ بريق السماء الفضي</span>
               </div>
               <p className="text-xs font-semibold text-white truncate">
-                تم مسح الدردشة✨ انضم {entry.displayName} وسط تألق النجوم الفضية!
+                🥈✨ انضم {entry.displayName} وسط تألق النجوم الفضية!
               </p>
             </div>
             <Fluent3DAsset glyph="⭐" alt="نجمة فضية" priority sizeClass="w-8 h-8" />
@@ -231,7 +231,7 @@ export const VipEntranceOverlay: React.FC<VipEntranceOverlayProps> = ({ entry })
             className="mb-1.5 rounded-2xl border border-amber-300/80 bg-gradient-to-r from-[#3E2405]/95 to-[#171209]/95 px-3 py-2 flex items-center gap-2.5 shadow-[0_0_25px_rgba(251,191,36,0.5)] shrink-0"
           >
             <Fluent3DAsset
-              glyph={entry.entryId === 'entry_legendary_30d' ? 'تم مسح الدردشة' : 'تم مسح الدردشة'}
+              glyph={entry.entryId === 'entry_legendary_30d' ? '🐉' : '🚘'}
               alt="دخولية ملكية"
               priority
               sizeClass="w-8 h-8"

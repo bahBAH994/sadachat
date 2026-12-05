@@ -77,7 +77,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
   const [giftName, setGiftName] = useState('');
   const [giftCoins, setGiftCoins] = useState('500');
   const [giftCategory, setGiftCategory] = useState<'gifts' | 'lucky' | 'vip' | 'cp'>('gifts');
-  const [giftGlyph, setGiftGlyph] = useState('تم مسح الدردشة');
+  const [giftGlyph, setGiftGlyph] = useState('🎁');
   const [giftImageUrl, setGiftImageUrl] = useState('');
   const [giftAnimationUrl, setGiftAnimationUrl] = useState('');
   const [uploadingImage, setUploadingImage] = useState(false);
@@ -121,7 +121,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
       setGiftCoins('500');
       setGiftImageUrl('');
       setGiftAnimationUrl('');
-      setGiftGlyph('تم مسح الدردشة');
+      setGiftGlyph('🎁');
     } catch (err) {
       setLocalError(err instanceof Error ? err.message : 'تعذّر إضافة الهدية.');
     } finally {
@@ -308,9 +308,9 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
                   className="w-full min-h-[42px] rounded-xl bg-[#070913]/90 border border-[#D4AF37]/30 px-3.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-[#D4AF37]"
                 >
                   <option value="gifts">هدايا</option>
-                  <option value="lucky">الحظ تم مسح الدردشة</option>
+                  <option value="lucky">الحظ 🍀</option>
                   <option value="vip">VIP</option>
-                  <option value="cp">CP تم مسح الدردشة</option>
+                  <option value="cp">CP 💖</option>
                 </select>
               </div>
 
@@ -322,7 +322,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
                   type="text"
                   value={giftGlyph}
                   onChange={(e) => setGiftGlyph(e.target.value)}
-                  placeholder="تم مسح الدردشة"
+                  placeholder="🎁"
                   className="w-full min-h-[42px] rounded-xl bg-[#070913]/90 border border-[#D4AF37]/30 px-3.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
                 />
               </div>
@@ -377,7 +377,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
               <div className="flex items-center gap-3">
                 <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
                   <Fluent3DAsset
-                    glyph={giftGlyph || 'تم مسح الدردشة'}
+                    glyph={giftGlyph || '🎁'}
                     imageUrl={giftImageUrl.trim() || undefined}
                     alt={giftName || 'معاينة الهدية'}
                     sizeClass="w-11 h-11"

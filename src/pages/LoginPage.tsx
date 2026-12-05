@@ -180,7 +180,7 @@ export const LoginPage: React.FC = () => {
                           : 'bg-slate-950/85 border-slate-700/70 text-slate-300'
                       }`}
                     >
-                      <span>تم مسح الدردشة</span>
+                      <span>👨</span>
                       <span>ذكر (شاب)</span>
                     </button>
                     <button
@@ -192,7 +192,7 @@ export const LoginPage: React.FC = () => {
                           : 'bg-slate-950/85 border-slate-700/70 text-slate-300'
                       }`}
                     >
-                      <span>تم مسح الدردشة</span>
+                      <span>👩</span>
                       <span>أنثى (بنت · توثيق صوتي)</span>
                     </button>
                   </div>

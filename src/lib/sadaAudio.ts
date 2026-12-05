@@ -521,8 +521,8 @@ export function playRoyalGiftCinematicSound(giftGlyph?: string): void {
   try {
     const now = ctx.currentTime;
     const glyph = (giftGlyph || '').trim();
-    const isVehicle = ['تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'].includes(glyph);
-    const isDragonOrFalcon = ['تم مسح الدردشة', 'تم مسح الدردشة'].includes(glyph);
+    const isVehicle = ['🏎️', '🚘', '🚗', '🚀', '🚁'].includes(glyph);
+    const isDragonOrFalcon = ['🐉', '🦅'].includes(glyph);
 
     if (isVehicle) {
       // Supercar / Jet Engine Rev + Turbo Whoosh

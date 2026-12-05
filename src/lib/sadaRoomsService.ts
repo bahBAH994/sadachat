@@ -58,7 +58,7 @@ function rowToGiftItem(row: Record<string, unknown>): GiftItem {
     xpGain: Number(row.xp_gain || 0),
     tier,
     category,
-    glyph: String(row.glyph || 'تم مسح الدردشة'),
+    glyph: String(row.glyph || '🎁'),
     ...(typeof row.image_url === 'string' && row.image_url ? { imageUrl: row.image_url } : {}),
     ...(typeof row.animation_url === 'string' && row.animation_url
       ? { animationUrl: row.animation_url }
@@ -767,12 +767,12 @@ export async function joinRoomInSupabase(
   } else if (!stealthEntry) {
     const vipChatText =
       vipInfo.key === 'svip'
-        ? `تم مسح الدردشة تشرف الغرفة بحضور الإمبراطور ${vipUser.displayName}!`
+        ? `👑 تشرف الغرفة بحضور الإمبراطور ${vipUser.displayName}!`
         : vipInfo.key === 'vip3'
-        ? `تم مسح الدردشة✨ انضم الملك VIP 3 ${vipUser.displayName} بهالة ذهبية متوهجة إلى الغرفة!`
+        ? `👑✨ انضم الملك VIP 3 ${vipUser.displayName} بهالة ذهبية متوهجة إلى الغرفة!`
         : vipInfo.key === 'vip2'
-        ? `تم مسح الدردشة✨ دخل النجم الفضي VIP 2 ${vipUser.displayName} وسط ترحيب النجوم!`
-        : `تم مسح الدردشة✨ انضم VIP 1 ${vipUser.displayName} إلى الغرفة`;
+        ? `🥈✨ دخل النجم الفضي VIP 2 ${vipUser.displayName} وسط ترحيب النجوم!`
+        : `🥉✨ انضم VIP 1 ${vipUser.displayName} إلى الغرفة`;
 
     const vipEntryMsg: RoomMessage = {
       id: genId('msg'),
@@ -820,7 +820,7 @@ export async function joinRoomInSupabase(
       entryName:
         equippedEntrance?.name ||
         (vipInfo.key === 'svip'
-          ? `تم مسح الدردشة تشرف الغرفة بحضور الإمبراطور ${vipUser.displayName}!`
+          ? `👑 تشرف الغرفة بحضور الإمبراطور ${vipUser.displayName}!`
           : vipInfo.key === 'vip3'
           ? `دخولية VIP 3 الذهبية الملكية`
           : `دخولية VIP 2 الفضية السماوية`),
@@ -851,8 +851,8 @@ export async function joinRoomInSupabase(
       femaleVerifiedBadge: vipUser.femaleVerifiedBadge || null,
       text:
         vipUser.activeEntryId === 'entry_legendary_30d'
-          ? `تم مسح الدردشة الدخولية الأسطورية الملكية: شرّف ${vipUser.displayName} الوكالة بحضوره الإمبراطوري!`
-          : `تم مسح الدردشة✨ موكب السيارة الذهبية: وصل ${vipUser.displayName} إلى الوكالة!`,
+          ? `🐉👑 الدخولية الأسطورية الملكية: شرّف ${vipUser.displayName} الوكالة بحضوره الإمبراطوري!`
+          : `🚘✨ موكب السيارة الذهبية: وصل ${vipUser.displayName} إلى الوكالة!`,
       type: 'entry',
       timestamp: nowJoinIso,
     };
@@ -1241,7 +1241,7 @@ export async function sendRoomGiftInSupabase(
     femaleVerifiedBadge: freshSender.femaleVerifiedBadge || null,
     text:
       gift.category === 'lucky' && luckyMultiplier
-        ? `تم مسح الدردشة أهدى ${freshSender.displayName} ${gift.glyph} ${gift.name} إلى ${recipient.displayName} وفاز بمضاعف الحظ ×${luckyMultiplier} (+${luckyBonusCoins.toLocaleString('en-US')} كوينز)!`
+        ? `🎰 أهدى ${freshSender.displayName} ${gift.glyph} ${gift.name} إلى ${recipient.displayName} وفاز بمضاعف الحظ ×${luckyMultiplier} (+${luckyBonusCoins.toLocaleString('en-US')} كوينز)!`
         : `أهدى ${freshSender.displayName} ${gift.glyph} ${gift.name} إلى ${recipient.displayName}`,
     type: 'gift',
     timestamp: now,
@@ -1495,7 +1495,7 @@ export async function sendRoomGiftBatchInSupabase(
       ? `الجميع على المايك (${recipients.length})`
       : recipients[0].displayName;
   const qtyBadge = safeQty > 1 ? ` ×${safeQty}` : '';
-  const comboBadge = comboCount > 1 ? ` تم مسح الدردشة Combo x${comboCount}` : '';
+  const comboBadge = comboCount > 1 ? ` 🔥 Combo x${comboCount}` : '';
 
   const batchSenderVipInfo = getUserVipTierInfo(freshSender);
   const batchSenderVipTag =
@@ -1514,7 +1514,7 @@ export async function sendRoomGiftBatchInSupabase(
     femaleVerifiedBadge: freshSender.femaleVerifiedBadge || null,
     text:
       gift.category === 'lucky' && luckyMultiplier
-        ? `تم مسح الدردشة أهدى ${freshSender.displayName} ${gift.glyph} ${gift.name}${qtyBadge} إلى ${targetSummary} وفاز بمضاعف ×${luckyMultiplier} (+${luckyBonusCoins.toLocaleString('en-US')} كوينز)${comboBadge}`
+        ? `🎰 أهدى ${freshSender.displayName} ${gift.glyph} ${gift.name}${qtyBadge} إلى ${targetSummary} وفاز بمضاعف ×${luckyMultiplier} (+${luckyBonusCoins.toLocaleString('en-US')} كوينز)${comboBadge}`
         : `أهدى ${freshSender.displayName} ${gift.glyph} ${gift.name}${qtyBadge} إلى ${targetSummary}${comboBadge}`,
     type: 'gift',
     timestamp: now,
@@ -1758,7 +1758,7 @@ export async function spinRoomLuckyWheelInSupabase(
     displayName: freshUser.displayName,
     level: freshUser.level,
     isAdmin: freshUser.is_admin,
-    text: `تم مسح الدردشة مبروك لـ ${freshUser.displayName} الفوز بـ ${segment.label} من عجلة الحظ!`,
+    text: `🎉 مبروك لـ ${freshUser.displayName} الفوز بـ ${segment.label} من عجلة الحظ!`,
     type: 'wheel',
     timestamp: now,
   };
@@ -2041,7 +2041,7 @@ export async function adminControlRoomInSupabase(
         details: 'كتم المايكروفون عن جميع المتحدثين',
       }),
     }));
-    systemNotice = `تم مسح الدردشة قام ${actor.displayName} بكتم المايكروفون عن جميع المتحدثين.`;
+    systemNotice = `🔇 قام ${actor.displayName} بكتم المايكروفون عن جميع المتحدثين.`;
   } else if (action.type === 'clear_all') {
     nextSeats = nextSeats.map((s) => ({
       ...s,
@@ -2064,7 +2064,7 @@ export async function adminControlRoomInSupabase(
         details: 'إنزال جميع المتحدثين من المايكات',
       }),
     }));
-    systemNotice = `تم مسح الدردشة قام ${actor.displayName} بإنزال جميع المتحدثين من المايكات.`;
+    systemNotice = `🎙️ قام ${actor.displayName} بإنزال جميع المتحدثين من المايكات.`;
   } else if (action.type === 'mute_user') {
     const targetName = resolveTargetName(action.targetUserId);
     nextSeats = nextSeats.map((s) =>
@@ -2222,7 +2222,7 @@ export async function adminControlRoomInSupabase(
     });
     const isNow = nextExtras.deputyIds.includes(action.targetUserId);
     systemNotice = isNow
-      ? `تم مسح الدردشة تم تعيين ${action.targetName || 'العضو'} نائباً للوكيل.`
+      ? `👑 تم تعيين ${action.targetName || 'العضو'} نائباً للوكيل.`
       : `تم سحب صلاحية نائب الوكيل من ${action.targetName || 'العضو'}.`;
   } else if (action.type === 'toggle_moderator') {
     if (!isOwnerOrAdmin && !currentExtras.deputyIds.includes(actor.id)) {
@@ -2239,7 +2239,7 @@ export async function adminControlRoomInSupabase(
     });
     const isNow = nextExtras.moderatorIds.includes(action.targetUserId);
     systemNotice = isNow
-      ? `تم مسح الدردشة تم ترقية ${action.targetName || 'العضو'} كمشرف في الوكالة.`
+      ? `🛡️ تم ترقية ${action.targetName || 'العضو'} كمشرف في الوكالة.`
       : `تم سحب صلاحية الإشراف من ${action.targetName || 'العضو'}.`;
   }
 
@@ -2335,7 +2335,7 @@ export async function startRoomContestInSupabase(
     throw new Error('يرجى كتابة عنوان واضح للمسابقة (3 أحرف على الأقل).');
   }
 
-  const cleanPrize = (payload.prizeLabel || '').trim().slice(0, 60) || 'لقب الفائز الملكي تم مسح الدردشة';
+  const cleanPrize = (payload.prizeLabel || '').trim().slice(0, 60) || 'لقب الفائز الملكي 🏆';
   const now = new Date().toISOString();
   let agencyQuiz: RoomLiveContest['agencyQuiz'] = null;
   if (payload.agencyQuiz) {
@@ -2395,7 +2395,7 @@ export async function startRoomContestInSupabase(
     vip_tier: null,
     host_badge: null,
     female_verified_badge: null,
-    text: `تم مسح الدردشة أطلق ${actor.displayName} مسابقة مباشرة: "${cleanTitle}" · الجائزة: ${cleanPrize}`,
+    text: `🏆 أطلق ${actor.displayName} مسابقة مباشرة: "${cleanTitle}" · الجائزة: ${cleanPrize}`,
     type: 'system',
     timestamp: now,
   });
@@ -2635,8 +2635,8 @@ export async function finishRoomContestInSupabase(
       host_badge: null,
       female_verified_badge: null,
       text: chosenWinnerName
-        ? `تم مسح الدردشة انتهت مسابقة "${contestTitle}" — الفائز المعلن: تم مسح الدردشة ${chosenWinnerName}!`
-        : `تم مسح الدردشة أطلق ${actor.displayName} ختام مسابقة "${contestTitle}".`,
+        ? `🎉 انتهت مسابقة "${contestTitle}" — الفائز المعلن: 🏆 ${chosenWinnerName}!`
+        : `🏁 أطلق ${actor.displayName} ختام مسابقة "${contestTitle}".`,
       type: 'system',
       timestamp: new Date().toISOString(),
     });

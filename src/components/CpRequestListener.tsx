@@ -100,7 +100,7 @@ export const CpRequestListener: React.FC = () => {
       if (accept && link && announcementRoomId) {
         const now = new Date().toISOString();
         const firstName = sender?.displayName || 'الطرف الأول';
-        const message = `تهانينا! ارتبط ${firstName} تم مسح الدردشة ${user.displayName} رسمياً كـ CP!`;
+        const message = `تهانينا! ارتبط ${firstName} 💖 ${user.displayName} رسمياً كـ CP!`;
         const { error: announcementError } = await supabase.from('sada_room_messages').insert({
           id: genId('msg'),
           room_id: announcementRoomId,
@@ -164,7 +164,7 @@ export const CpRequestListener: React.FC = () => {
             onClick={() => void handleResponse(true)}
             className="min-h-11 rounded-2xl bg-gradient-to-r from-pink-300 via-rose-400 to-amber-300 px-3 text-xs font-semibold text-slate-950 shadow-lg disabled:opacity-50"
           >
-            {busy ? 'جارٍ التنفيذ...' : 'قبول الارتباط تم مسح الدردشة'}
+            {busy ? 'جارٍ التنفيذ...' : 'قبول الارتباط 💖'}
           </button>
           <button
             type="button"

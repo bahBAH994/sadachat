@@ -114,7 +114,7 @@ export const MyLevelPage: React.FC = () => {
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-400 font-semibold">إجمالي الهدايا المرسلة</span>
                   <span className="font-mono-num font-semibold text-white">
-                    {stats.sentCoins.toLocaleString('en-US')} تم مسح الدردشة
+                    {stats.sentCoins.toLocaleString('en-US')} 🪙
                   </span>
                 </div>
                 <div className="h-2.5 rounded-full bg-white/10 overflow-hidden">
@@ -161,7 +161,7 @@ export const MyLevelPage: React.FC = () => {
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-400 font-semibold">قيمة الهدايا المستلمة</span>
                   <span className="font-mono-num font-semibold text-white">
-                    {stats.receivedCoins.toLocaleString('en-US')} تم مسح الدردشة
+                    {stats.receivedCoins.toLocaleString('en-US')} 🪙
                   </span>
                 </div>
                 <div className="h-2.5 rounded-full bg-white/10 overflow-hidden">

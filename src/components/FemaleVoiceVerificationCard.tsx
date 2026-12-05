@@ -29,7 +29,7 @@ export const FemaleVerifiedBadge: React.FC<{ badge?: string | null; className?: 
     <span
       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold whitespace-nowrap border border-pink-300/65 bg-gradient-to-r from-pink-600 to-rose-500 text-white shadow-sm ${className}`}
     >
-      <span>تم مسح الدردشة</span>
+      <span>🌸</span>
       <span>{badge}</span>
     </span>
   );

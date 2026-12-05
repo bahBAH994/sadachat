@@ -642,7 +642,7 @@ export async function createCustomGiftInSupabase(payload: {
   const cleanCost = Math.max(1, Math.floor(Number(payload.coinsCost) || 0));
   const cleanImage = (payload.imageUrl || '').trim();
   const cleanAnimationUrl = (payload.animationUrl || '').trim();
-  const cleanGlyph = (payload.glyph || '').trim() || 'تم مسح الدردشة';
+  const cleanGlyph = (payload.glyph || '').trim() || '🎁';
   if (!cleanImage && !cleanGlyph) {
     throw new Error('يرجى إدخال رابط صورة 3D أو رفع صورة للهدية.');
   }
@@ -1193,7 +1193,7 @@ export async function approveFemaleVoiceInSupabase(requestId: string): Promise<v
   if (!reqRow) throw new Error('طلب التوثيق غير موجود.');
 
   const now = new Date().toISOString();
-  const badge = 'موثّقة تم مسح الدردشة';
+  const badge = 'موثّقة 🌸';
 
   await Promise.all([
     supabase

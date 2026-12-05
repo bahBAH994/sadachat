@@ -1,11 +1,11 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
-interface 
+interface SadaBackgroundAudioPlugin {
   start(options: { microphone: boolean }): Promise<void>;
   stop(): Promise<void>;
 }
 
-const backgroundAudio = registerPlugin<'');
+const backgroundAudio = registerPlugin<SadaBackgroundAudioPlugin>('SadaBackgroundAudio');
 
 export async function setBackgroundRoomAudioActive(
   active: boolean,

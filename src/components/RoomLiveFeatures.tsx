@@ -83,7 +83,7 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
   const addParticle = useCallback((x: number, y: number, emoji?: string) => {
     const item: TapParticle = {
       id: `${Date.now()}-${Math.random()}`,
-      emoji: emoji || (Math.random() > 0.3 ? 'تم مسح الدردشة' : '⭐'),
+      emoji: emoji || (Math.random() > 0.3 ? '💛' : '⭐'),
       x,
       y,
     };
@@ -145,7 +145,7 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
               ? null
               : { ...current, claimsCount: count };
           });
-          flash(`تم مسح الدردشة ${event.displayName || 'أحد الحاضرين'} فاز بـ ${Number(event.coins || 0).toLocaleString('en-US')} كوينز!`);
+          flash(`🎉 ${event.displayName || 'أحد الحاضرين'} فاز بـ ${Number(event.coins || 0).toLocaleString('en-US')} كوينز!`);
         } else if (event?.type === 'closed') {
           setTreasure((current) => current?.id === event.treasureId ? null : current);
         }
@@ -313,7 +313,7 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
         },
       });
       if (status && status !== 'ok') flash('استلمت جائزتك، لكن تعذّر إعلانها فوراً.');
-      await sendChat(`تم مسح الدردشة ${result.display_name} اقتنص ${result.coins.toLocaleString('en-US')} كوينز من صندوق الكنز!`).catch(() => {
+      await sendChat(`🎉 ${result.display_name} اقتنص ${result.coins.toLocaleString('en-US')} كوينز من صندوق الكنز!`).catch(() => {
         flash('وصلت جائزتك، لكن تعذّر نشر إعلانها في الدردشة.');
       });
     } catch (error) {
@@ -352,7 +352,7 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
         </button>
         {!treasure ? (
           <button type="button" onClick={() => setShowTreasureSetup(true)} title="صندوق الكنز" aria-label="صندوق الكنز" className="grid h-8 w-8 place-items-center rounded-full border border-amber-200/45 bg-gradient-to-br from-amber-300 to-amber-600 text-lg shadow-[0_0_16px_rgba(245,158,11,.35)]">
-            تم مسح الدردشة
+            💰
           </button>
         ) : (
           <button
@@ -363,7 +363,7 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
             aria-label="استلام من صندوق الكنز"
             className="grid h-8 w-8 place-items-center rounded-full border border-amber-100/70 bg-gradient-to-br from-[#FFF4B0] via-[#E9AD29] to-[#9E5D08] text-lg text-[#261500] shadow-[0_0_20px_rgba(245,158,11,.55)] transition hover:scale-105 disabled:opacity-70"
           >
-            تم مسح الدردشة
+            💰
           </button>
         )}
         <div className="flex h-8 items-center gap-1 rounded-full border border-rose-200/20 bg-slate-950/75 px-2 text-rose-200 shadow-lg" aria-label={`إعجابات الغرفة: ${likes.toLocaleString('en-US')}`}>
@@ -398,7 +398,7 @@ export const RoomLiveFeatures: React.FC<RoomLiveFeaturesProps> = ({
               <div className="grid grid-cols-2 gap-2">
                 {[500, 1000].map((coins) => (
                   <button key={coins} type="button" onClick={() => setAmount(coins)} className={`rounded-2xl border px-3 py-3 text-sm font-semibold ${amount === coins ? 'border-amber-200 bg-amber-300 text-slate-950' : 'border-white/10 bg-white/5 text-white'}`}>
-                    {coins.toLocaleString('en-US')} تم مسح الدردشة
+                    {coins.toLocaleString('en-US')} 🪙
                   </button>
                 ))}
               </div>

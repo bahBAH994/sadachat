@@ -21,7 +21,7 @@ export const RoyalSlotSymbol3D: React.FC<RoyalSlotSymbol3DProps> = ({
     ? 'drop-shadow-[0_0_18px_rgba(252,233,166,0.98)] scale-105'
     : 'drop-shadow-[0_6px_12px_rgba(0,0,0,0.78)]';
 
-  if (symbol === '7تم مسح الدردشة') {
+  if (symbol === '7️⃣') {
     return (
       <div
         className={`${sizeClass} ${glow} rounded-xl border-2 border-[#FEF08A] bg-gradient-to-br from-[#7F1D1D] via-[#B91C1C] to-[#450A0A] flex flex-col items-center justify-center relative overflow-hidden shadow-[inset_0_2px_6px_rgba(255,255,255,0.4),0_4px_14px_rgba(212,175,55,0.55)] select-none`}

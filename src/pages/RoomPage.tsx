@@ -97,7 +97,7 @@ import {
   type EconomySettings,
 } from '../lib/sadaEconomyService';
 
-const FIXED_CHAT_EMOJIS = ['تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', '❤تم مسح الدردشة', 'تم مسح الدردشة'];
+const FIXED_CHAT_EMOJIS = ['😀', '😂', '😍', '🥰', '😎', '😭', '😡', '👍', '👏', '🙏', '❤️', '🔥'];
 const AGENCY_ID = '954546';
 const ROOM_WHEEL_SPIN_DURATION_MS = 3500;
 const ROOM_WHEEL_MAX_PLAYERS = 8;
@@ -384,7 +384,7 @@ const RoomWheelGame: React.FC<RoomWheelGameProps> = ({
         setPendingEliminationId(selectedPlayer.userId);
         let seconds = 3;
         const updateCountdown = () => {
-          setNotice(`⚠تم مسح الدردشة سيتم إقصاء ${selectedPlayer.displayName} خلال ${seconds}...`);
+          setNotice(`⚠️ سيتم إقصاء ${selectedPlayer.displayName} خلال ${seconds}...`);
           seconds -= 1;
           if (seconds > 0) {
             countdownTimer = window.setTimeout(updateCountdown, 1000);
@@ -611,12 +611,12 @@ const RoomWheelGame: React.FC<RoomWheelGameProps> = ({
       await sendEvent('round_state', { round: finishedRound, winnerCoins });
       setNotice(
         winner
-          ? `تم مسح الدردشة تهانينا ${winner.displayName}! فاز بـ ${payout.toLocaleString('en-US')} كوينز.`
+          ? `🏆 تهانينا ${winner.displayName}! فاز بـ ${payout.toLocaleString('en-US')} كوينز.`
           : 'انتهت الجولة.'
       );
       try {
         await onSendChat(
-          `تم مسح الدردشة تهانينا ${winner?.displayName || ''}! فاز بالجائزة الكبرى في دولاب الإقصاء وقيمتها ${payout.toLocaleString('en-US')} كوينز.`
+          `🏆 تهانينا ${winner?.displayName || ''}! فاز بالجائزة الكبرى في دولاب الإقصاء وقيمتها ${payout.toLocaleString('en-US')} كوينز.`
         );
       } catch (chatError) {
         setNotice(
@@ -1164,8 +1164,8 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
               aria-hidden="true"
               className="absolute -inset-2 pointer-events-none flex items-center justify-between text-amber-300 text-xs"
             >
-              <span className="-mr-1">تم مسح الدردشة</span>
-              <span className="-ml-1 scale-x-[-1]">تم مسح الدردشة</span>
+              <span className="-mr-1">🪽</span>
+              <span className="-ml-1 scale-x-[-1]">🪽</span>
             </span>
           )}
 
@@ -1312,7 +1312,7 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
         </div>
         {cpLevel !== undefined && (
           <span className="mt-1 inline-flex items-center gap-0.5 rounded-full border border-pink-200/50 bg-gradient-to-r from-pink-500/90 to-amber-400/90 px-1.5 py-0.5 text-[8px] font-semibold text-white shadow-[0_0_12px_rgba(244,114,182,0.65)]">
-            تم مسح الدردشة CP · Lv.{cpLevel}
+            💖 CP · Lv.{cpLevel}
           </span>
         )}
       </button>
@@ -1351,7 +1351,7 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
       return (
         <div className="flex items-center gap-1.5">
           <span className="inline-flex items-center gap-1 rounded-2xl border border-white/15 bg-black/60 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm ">
-            <span>تم مسح الدردشة</span>
+            <span>🔔</span>
             <span>{m.text}</span>
           </span>
         </div>
@@ -1413,7 +1413,7 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
       return (
         <div className="w-full rounded-2xl border border-violet-300/35 bg-gradient-to-l from-violet-950/85 via-slate-950/80 to-fuchsia-950/65 px-3 py-2 shadow-[0_0_18px_rgba(139,92,246,.16)]">
           <div className="mb-1 flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-wide text-violet-200">
-            <span>تم مسح الدردشة</span>
+            <span>🎮</span>
             <span>تحدي الغرفة</span>
           </div>
           <p className="text-[11px] font-semibold leading-relaxed text-white">{m.text}</p>
@@ -1636,7 +1636,7 @@ export const RoomPage: React.FC = () => {
                 : row.category === 'royal'
                 ? 'vip'
                 : 'gifts',
-            glyph: row.glyph || 'تم مسح الدردشة',
+            glyph: row.glyph || '🎁',
             imageUrl: row.image_url || undefined,
             animationUrl: row.animation_url || undefined,
           }));
@@ -2809,7 +2809,7 @@ export const RoomPage: React.FC = () => {
             className="animate-pulse"
             fontSize="22"
           >
-            تم مسح الدردشة
+            💖
           </text>
         </svg>
       )}
@@ -2978,7 +2978,7 @@ export const RoomPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Left Side (RTL end): Top supporters + Live Counter + Heart (♥) + Settings (⚙تم مسح الدردشة) + Minimize */}
+          {/* Left Side (RTL end): Top supporters + Live Counter + Heart (♥) + Settings (⚙️) + Minimize */}
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <div className="flex items-center gap-1">
               {supportersLeaderboard.slice(0, 3).map((gifter, rankIdx) => {
@@ -3108,7 +3108,7 @@ export const RoomPage: React.FC = () => {
                 const next = !roomAudioMuted;
                 setRoomAudioMuted(next);
                 showToast(
-                  next ? 'تم مسح الدردشة تم كتم صوت الروم من جهازك' : 'تم مسح الدردشة تم تشغيل صوت الروم على جهازك'
+                  next ? '🔇 تم كتم صوت الروم من جهازك' : '🔊 تم تشغيل صوت الروم على جهازك'
                 );
               }}
               className={`inline-flex items-center gap-1 rounded-xl border px-2 py-1 text-[10px] font-semibold cursor-pointer transition ${
@@ -3182,7 +3182,7 @@ export const RoomPage: React.FC = () => {
             ) : (
               <p className="text-center text-xs font-semibold text-amber-100">
                 {activePkRound.winnerId
-                  ? `تم مسح الدردشة فاز ${room.seats.find((seat) => seat.userId === activePkRound.winnerId)?.displayName || 'المتسابق'} بجولة PK!`
+                  ? `🏆 فاز ${room.seats.find((seat) => seat.userId === activePkRound.winnerId)?.displayName || 'المتسابق'} بجولة PK!`
                   : 'انتهت جولة PK بالتعادل'}
               </p>
             )}
@@ -3425,7 +3425,7 @@ export const RoomPage: React.FC = () => {
             </button>
 
             <div className="room-keyboard-hide flex items-center gap-1.5">
-            {/* 2. Interactive Seat Emojis Button (تم مسح الدردشة) */}
+            {/* 2. Interactive Seat Emojis Button (😊) */}
             <button
               type="button"
               onClick={() => {
@@ -3457,7 +3457,7 @@ export const RoomPage: React.FC = () => {
               <Mail className="w-4 h-4" />
             </button>
 
-            {/* Mic Control Button (تم مسح الدردشة / تم مسح الدردشة) */}
+            {/* Mic Control Button (🎙️ / 🔇) */}
             <button
               type="button"
               onClick={() => { chatInputRef.current?.blur(); setShowEmojiPicker(false); setShowGiftDrawer(true); }}
@@ -3715,7 +3715,7 @@ export const RoomPage: React.FC = () => {
                     className="min-h-[44px] rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-semibold flex flex-col items-center justify-center gap-1 cursor-pointer"
                   >
                     <Music className="w-4 h-4" />
-                    <span>موسيقى تم مسح الدردشة</span>
+                    <span>موسيقى 🎵</span>
                   </button>
                   <button
                     type="button"
@@ -3859,10 +3859,10 @@ export const RoomPage: React.FC = () => {
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
                   {[
-                    { id: 'gifts', label: 'هدايا تم مسح الدردشة' },
-                    { id: 'lucky', label: 'الحظ تم مسح الدردشة' },
-                    { id: 'vip', label: 'VIP تم مسح الدردشة' },
-                    { id: 'cp', label: 'CP تم مسح الدردشة' },
+                    { id: 'gifts', label: 'هدايا 🎁' },
+                    { id: 'lucky', label: 'الحظ 🍀' },
+                    { id: 'vip', label: 'VIP 👑' },
+                    { id: 'cp', label: 'CP 💖' },
                   ].map((t) => (
                     <button key={t.id} type="button" onClick={() => {
                       const next = t.id as 'gifts' | 'lucky' | 'vip' | 'cp';
@@ -3994,7 +3994,7 @@ export const RoomPage: React.FC = () => {
                       finally { setSendingGift(false); }
                     }}
                     className="gold-btn px-5 py-2 rounded-full text-xs font-semibold cursor-pointer disabled:opacity-50">
-                    {sendingGift ? 'جارٍ...' : 'إرسال تم مسح الدردشة'}
+                    {sendingGift ? 'جارٍ...' : 'إرسال 🎁'}
                   </button>
                 </div>
               </div>
@@ -4323,7 +4323,7 @@ export const RoomPage: React.FC = () => {
                                   </span>
                                 ) : (
                                   <span className="text-emerald-300">
-                                    تم مسح الدردشة لعب: {entry.playCoins.toLocaleString('en-US')}
+                                    🎮 لعب: {entry.playCoins.toLocaleString('en-US')}
                                   </span>
                                 )}
                               </div>
@@ -4442,8 +4442,8 @@ export const RoomPage: React.FC = () => {
             setEffectsMuted(nextMuted);
             showToast(
               nextMuted
-                ? 'تم مسح الدردشة تم كتم صوت مؤثرات الهدايا والألعاب'
-                : 'تم مسح الدردشة تم تشغيل صوت مؤثرات الهدايا والألعاب'
+                ? '🔇 تم كتم صوت مؤثرات الهدايا والألعاب'
+                : '🔊 تم تشغيل صوت مؤثرات الهدايا والألعاب'
             );
           }}
           onUpdateSettings={handleUpdateRoomSettings}
@@ -4472,8 +4472,8 @@ export const RoomPage: React.FC = () => {
                   setEffectsMuted(nextMuted);
                   showToast(
                     nextMuted
-                      ? 'تم مسح الدردشة تم كتم صوت مؤثرات الهدايا والألعاب'
-                      : 'تم مسح الدردشة تم تشغيل صوت مؤثرات الهدايا والألعاب'
+                      ? '🔇 تم كتم صوت مؤثرات الهدايا والألعاب'
+                      : '🔊 تم تشغيل صوت مؤثرات الهدايا والألعاب'
                   );
                 }}
                 onPlayUploaded={playUploadedMusic}

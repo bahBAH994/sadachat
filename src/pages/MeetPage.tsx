@@ -280,7 +280,7 @@ export const MeetPage: React.FC = () => {
             {rel.isMutual ? (
               <>
                 <UserCheck className="w-3.5 h-3.5" />
-                <span>أصدقاء تم مسح الدردشة</span>
+                <span>أصدقاء 🤝</span>
               </>
             ) : rel.iFollowThem ? (
               <>
