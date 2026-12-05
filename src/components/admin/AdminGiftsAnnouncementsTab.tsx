@@ -20,7 +20,7 @@ interface AdminGiftsAnnouncementsTabProps {
     glyph?: string;
     imageUrl?: string;
     animationUrl?: string;
-    category: 'fixed' | 'lucky';
+    category: 'gifts' | 'lucky' | 'vip' | 'cp';
   }) => Promise<void>;
   onDeleteGift: (giftId: string) => Promise<void>;
   onSendAnnouncement: (payload: { title?: string; message: string }) => Promise<void>;
@@ -76,7 +76,7 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
   // Add Gift state
   const [giftName, setGiftName] = useState('');
   const [giftCoins, setGiftCoins] = useState('500');
-  const [giftCategory, setGiftCategory] = useState<'fixed' | 'lucky'>('fixed');
+  const [giftCategory, setGiftCategory] = useState<'gifts' | 'lucky' | 'vip' | 'cp'>('gifts');
   const [giftGlyph, setGiftGlyph] = useState('🎁');
   const [giftImageUrl, setGiftImageUrl] = useState('');
   const [giftAnimationUrl, setGiftAnimationUrl] = useState('');
@@ -304,11 +304,13 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
                 </label>
                 <select
                   value={giftCategory}
-                  onChange={(e) => setGiftCategory(e.target.value as 'fixed' | 'lucky')}
+                  onChange={(e) => setGiftCategory(e.target.value as 'gifts' | 'lucky' | 'vip' | 'cp')}
                   className="w-full min-h-[42px] rounded-xl bg-[#070913]/90 border border-[#D4AF37]/30 px-3.5 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-[#D4AF37]"
                 >
-                  <option value="fixed">هدية فاخرة ثابتة</option>
-                  <option value="lucky">هدية حظ مضاعفة 🍀</option>
+                  <option value="gifts">هدايا</option>
+                  <option value="lucky">الحظ 🍀</option>
+                  <option value="vip">VIP</option>
+                  <option value="cp">CP 💖</option>
                 </select>
               </div>
 
@@ -459,7 +461,13 @@ export const AdminGiftsAnnouncementsTab: React.FC<AdminGiftsAnnouncementsTabProp
                     <p className="text-xs font-mono-num text-[#FCE9A6]">
                       {g.coinsCost.toLocaleString('en-US')} كوينز ·{' '}
                       <span className="text-slate-400">
-                        {g.category === 'lucky' ? 'هدية حظ' : 'ثابتة'}
+                        {g.category === 'lucky'
+                          ? 'الحظ'
+                          : g.category === 'cp'
+                          ? 'CP'
+                          : g.category === 'vip' || g.category === 'royal'
+                          ? 'VIP'
+                          : 'هدايا'}
                       </span>
                     </p>
                   </div>

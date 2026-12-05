@@ -82,6 +82,7 @@ import { RoomSettingsModal } from '../components/RoomSettingsModal';
 import { Royal3DDieFaceBadge } from '../components/Royal3DDice';
 import { TieredGiftEffectsOverlay } from '../components/TieredGiftEffectsOverlay';
 import { supabase } from '../lib/supabase';
+import { getActiveCpLinksForUsers, type CpLink } from '../lib/sadaCpService';
 import {
   getActiveRoomBanner,
   getActiveRoomPk,
@@ -1083,6 +1084,7 @@ interface RoomSeatItemProps {
   seatEmoji?: RoomSeatEmojiEvent;
   seatGiftReaction?: SeatGiftReactionEvent;
   seatHaloActive?: boolean;
+  cpLevel?: number;
   onSeatClick: (seat: RoomSeat) => void;
   registerSeatRef: (seatIndex: number, el: HTMLDivElement | null) => void;
 }
@@ -1101,6 +1103,7 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
     seatEmoji,
     seatGiftReaction,
     seatHaloActive = false,
+    cpLevel,
     onSeatClick,
     registerSeatRef,
   }) => {
@@ -1307,6 +1310,11 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
             </span>
           )}
         </div>
+        {cpLevel !== undefined && (
+          <span className="mt-1 inline-flex items-center gap-0.5 rounded-full border border-pink-200/50 bg-gradient-to-r from-pink-500/90 to-amber-400/90 px-1.5 py-0.5 text-[8px] font-black text-white shadow-[0_0_12px_rgba(244,114,182,0.65)]">
+            💖 CP · Lv.{cpLevel}
+          </span>
+        )}
       </button>
     );
   }
@@ -1584,8 +1592,9 @@ export const RoomPage: React.FC = () => {
   const [giftRecipientId, setGiftRecipientId] = useState<string>('');
   const [giftQty, setGiftQty] = useState<number>(1);
   const [showGiftQtyOptions, setShowGiftQtyOptions] = useState(false);
-  const [giftTab, setGiftTab] = useState<'all' | 'lucky' | 'flame'>('all');
+  const [giftTab, setGiftTab] = useState<'gifts' | 'lucky' | 'vip' | 'cp'>('gifts');
   const [sendingGift, setSendingGift] = useState(false);
+  const [cpPartnerLookup, setCpPartnerLookup] = useState<Record<string, { partnerId: string; points: number }>>({});
 
   useEffect(() => {
     if (!showGiftDrawer) return;
@@ -1606,18 +1615,68 @@ export const RoomPage: React.FC = () => {
             diamondsValue: Number(row.diamonds_value || 0),
             xpGain: Number(row.xp_gain || 0),
             tier: row.tier === 'imperial' || row.tier === 'royal' ? row.tier : 'classic',
-            category: row.category === 'lucky' || row.category === 'royal' ? row.category : 'fixed',
+            category:
+              row.category === 'lucky' || row.category === 'cp' || row.category === 'vip'
+                ? row.category
+                : row.category === 'royal'
+                ? 'vip'
+                : 'gifts',
             glyph: row.glyph || '🎁',
             imageUrl: row.image_url || undefined,
             animationUrl: row.animation_url || undefined,
           }));
           setRoomGifts(gifts);
-          setSelectedGiftId((prev) => prev || gifts[0].id);
+          setSelectedGiftId((prev) => prev || gifts.find((gift) => gift.category === 'gifts')?.id || gifts[0].id);
         }
       });
     const seated = (room?.seats || []).find((s) => s.userId && s.userId !== user?.id) || (room?.seats || []).find((s) => s.userId);
     if (seated?.userId) setGiftRecipientId((prev) => prev || seated.userId!);
   }, [showGiftDrawer, room?.seats, user?.id]);
+
+  useEffect(() => {
+    if (!showGiftDrawer) return;
+    setGiftTab('gifts');
+    setSelectedGiftId(
+      roomGifts.find((gift) => gift.category === 'gifts')?.id || ''
+    );
+  }, [roomGifts, showGiftDrawer]);
+
+  useEffect(() => {
+    const userIds = (room?.seats || []).flatMap((seat) => seat.userId ? [seat.userId] : []);
+    if (userIds.length === 0) {
+      setCpPartnerLookup({});
+      return;
+    }
+
+    let active = true;
+    const refreshCpLinks = async () => {
+      const links: CpLink[] = await getActiveCpLinksForUsers(userIds);
+      if (!active) return;
+      const next: Record<string, { partnerId: string; points: number }> = {};
+      for (const link of links) {
+        next[link.user1_id] = { partnerId: link.user2_id, points: Number(link.cp_points) };
+        next[link.user2_id] = { partnerId: link.user1_id, points: Number(link.cp_points) };
+      }
+      setCpPartnerLookup(next);
+    };
+    void refreshCpLinks().catch((err: unknown) => {
+      if (active) showToast(err instanceof Error ? err.message : 'تعذّر تحميل ارتباطات CP.', 'error');
+    });
+
+    const channel = supabase
+      .channel(`room-cp-links-${room?.id || 'none'}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'sada_cp_links' }, () => {
+        void refreshCpLinks().catch((err: unknown) => {
+          if (active) showToast(err instanceof Error ? err.message : 'تعذّر تحديث ارتباطات CP.', 'error');
+        });
+      })
+      .subscribe();
+
+    return () => {
+      active = false;
+      void supabase.removeChannel(channel);
+    };
+  }, [room?.id, room?.seats, showToast]);
   const [showWheelModal, setShowWheelModal] = useState(false);
   const [showGamesOverlay, setShowGamesOverlay] = useState(false);
   const [showInboxOverlay, setShowInboxOverlay] = useState(false);
@@ -2634,15 +2693,58 @@ export const RoomPage: React.FC = () => {
     };
   };
 
-  const micSeats = (room?.seats || []).slice(0, 24);
+  const micSeats = useMemo(() => (room?.seats || []).slice(0, 24), [room?.seats]);
   const micGridClass =
     micSeats.length === 6
       ? 'grid-cols-3 gap-6'
       : micSeats.length === 12
       ? 'grid-cols-4 gap-x-3 gap-y-1'
       : 'grid-cols-6 gap-x-2.5 gap-y-4';
+  const cpSeatPair = useMemo(() => {
+    for (const seat of micSeats) {
+      if (!seat.userId) continue;
+      const partnerId = cpPartnerLookup[seat.userId]?.partnerId;
+      const partnerSeat = micSeats.find((candidate) => candidate.userId === partnerId);
+      if (partnerSeat?.userId && seat.seatIndex < partnerSeat.seatIndex) {
+        return [seat.seatIndex, partnerSeat.seatIndex] as const;
+      }
+    }
+    return null;
+  }, [cpPartnerLookup, micSeats]);
+  const [cpConnectionLine, setCpConnectionLine] = useState<{
+    x1: number;
+    y1: number;
+    x2: number;
+    y2: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (isMinimized || !cpSeatPair) {
+      setCpConnectionLine(null);
+      return;
+    }
+    const updateLine = () => {
+      const first = seatRefs.current[cpSeatPair[0]]?.getBoundingClientRect();
+      const second = seatRefs.current[cpSeatPair[1]]?.getBoundingClientRect();
+      if (!first || !second) {
+        setCpConnectionLine(null);
+        return;
+      }
+      setCpConnectionLine({
+        x1: first.left + first.width / 2,
+        y1: first.top + first.height / 2,
+        x2: second.left + second.width / 2,
+        y2: second.top + second.height / 2,
+      });
+    };
+    updateLine();
+    window.addEventListener('resize', updateLine);
+    return () => window.removeEventListener('resize', updateLine);
+  }, [cpSeatPair, isMinimized]);
+
   const renderMicSeat = (seat: RoomSeat) => {
     const seatLookup = seat.userId ? userProfileLookup.get(seat.userId) : undefined;
+    const cpRelation = seat.userId ? cpPartnerLookup[seat.userId] : undefined;
     return (
       <RoomSeatItem
         key={seat.seatIndex}
@@ -2662,6 +2764,7 @@ export const RoomPage: React.FC = () => {
         seatEmoji={seat.userId ? seatEmojis[seat.userId] : undefined}
         seatGiftReaction={seat.userId ? seatGiftReactions[seat.userId] : undefined}
         seatHaloActive={Boolean(seat.userId && seatHaloEffects[seat.userId])}
+        cpLevel={cpRelation ? Math.floor(cpRelation.points / 1000) + 1 : undefined}
         onSeatClick={onSeatItemClick}
         registerSeatRef={registerSeatRef}
       />
@@ -2680,6 +2783,37 @@ export const RoomPage: React.FC = () => {
         fullscreenGift ? 'animate-dragon-shake' : ''
       }`}
     >
+      {cpConnectionLine && (
+        <svg aria-hidden="true" className="pointer-events-none fixed inset-0 z-[20] h-full w-full overflow-visible">
+          <defs>
+            <filter id="cp-link-glow">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <line
+            x1={cpConnectionLine.x1}
+            y1={cpConnectionLine.y1}
+            x2={cpConnectionLine.x2}
+            y2={cpConnectionLine.y2}
+            stroke="#f9a8d4"
+            strokeWidth="2"
+            strokeDasharray="7 7"
+            opacity="0.75"
+            filter="url(#cp-link-glow)"
+          />
+          <text
+            x={(cpConnectionLine.x1 + cpConnectionLine.x2) / 2}
+            y={(cpConnectionLine.y1 + cpConnectionLine.y2) / 2}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            className="animate-pulse"
+            fontSize="22"
+          >
+            💖
+          </text>
+        </svg>
+      )}
       <style>{'[data-room-keyboard-open="true"] .room-keyboard-hide { display: none !important; }'}</style>
       <canvas
         ref={backgroundBrightnessCanvasRef}
@@ -3723,9 +3857,24 @@ export const RoomPage: React.FC = () => {
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
-                  {[{ id: 'all', label: 'الكل ✨' }, { id: 'lucky', label: 'الحظ 🍀' }, { id: 'flame', label: 'المشاهير 🔥' }].map((t) => (
-                    <button key={t.id} type="button" onClick={() => setGiftTab(t.id as 'all' | 'lucky' | 'flame')}
-                      className={`px-3 py-1 rounded-full text-xs font-extrabold border cursor-pointer ${giftTab === t.id ? 'bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] border-[#FFF8DC] text-[#070913]' : 'bg-white/5 border-white/10 text-slate-300'}`}>
+                  {[
+                    { id: 'gifts', label: 'هدايا 🎁' },
+                    { id: 'lucky', label: 'الحظ 🍀' },
+                    { id: 'vip', label: 'VIP 👑' },
+                    { id: 'cp', label: 'CP 💖' },
+                  ].map((t) => (
+                    <button key={t.id} type="button" onClick={() => {
+                      const next = t.id as 'gifts' | 'lucky' | 'vip' | 'cp';
+                      setGiftTab(next);
+                      setSelectedGiftId(roomGifts.find((gift) => gift.category === next)?.id || '');
+                      if (next === 'cp' && giftRecipientId === 'ALL_SEATED') {
+                        const nextRecipient = (room?.seats || []).find(
+                          (seat) => seat.userId && seat.userId !== user?.id
+                        )?.userId;
+                        setGiftRecipientId(nextRecipient || '');
+                      }
+                    }}
+                      className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-extrabold border cursor-pointer ${giftTab === t.id ? 'bg-gradient-to-r from-[#FEF08A] to-[#D4AF37] border-[#FFF8DC] text-[#070913]' : 'bg-white/5 border-white/10 text-slate-300'}`}>
                       {t.label}
                     </button>
                   ))}
@@ -3736,12 +3885,16 @@ export const RoomPage: React.FC = () => {
                 <span className="text-[11px] font-bold text-[#FCE9A6] shrink-0">إلى:</span>
                 <button
                   type="button"
+                  disabled={giftTab === 'cp'}
                   onClick={() => setGiftRecipientId('ALL_SEATED')}
                   className={`flex flex-col items-center justify-center w-10 h-10 rounded-full border text-[10px] font-black shrink-0 cursor-pointer transition ${
-                    giftRecipientId === 'ALL_SEATED'
+                    giftTab === 'cp'
+                      ? 'cursor-not-allowed opacity-35'
+                      : giftRecipientId === 'ALL_SEATED'
                       ? 'bg-gradient-to-br from-[#FEF08A] to-[#D4AF37] border-[#FFF8DC] text-[#070913] scale-105 shadow-[0_0_12px_rgba(212,175,55,0.6)]'
                       : 'bg-white/10 border-white/15 text-[#FCE9A6]'
                   }`}
+                  title={giftTab === 'cp' ? 'هدايا CP تُرسل إلى شخص واحد' : undefined}
                 >
                   الكل
                 </button>
@@ -3774,7 +3927,7 @@ export const RoomPage: React.FC = () => {
                 })}
               </div>
               <div className="grid grid-cols-4 gap-2 max-h-52 overflow-y-auto no-scrollbar py-1">
-                {roomGifts.filter((g) => giftTab === 'all' || g.category === giftTab).map((g) => (
+                {roomGifts.filter((g) => g.category === giftTab).map((g) => (
                   <button key={g.id} type="button" onClick={() => setSelectedGiftId(g.id)}
                     className={`relative flex flex-col items-center rounded-2xl p-2 border cursor-pointer ${selectedGiftId === g.id ? 'bg-gradient-to-b from-[#D4AF37]/30 to-[#070913] border-[#FCE9A6]' : 'bg-white/5 border-white/10'}`}>
                     {g.category === 'lucky' && <span className="absolute top-1 right-1 rounded-full bg-emerald-500/90 px-1.5 text-[8px] font-black text-white">x500</span>}
@@ -3829,7 +3982,7 @@ export const RoomPage: React.FC = () => {
                       </div>
                     )}
                   </div>
-                  <button type="button" disabled={sendingGift || !selectedGiftId}
+                  <button type="button" disabled={sendingGift || !selectedGiftId || !roomGifts.some((gift) => gift.id === selectedGiftId && gift.category === giftTab)}
                     onClick={async () => {
                       const seatedIds = (room?.seats || []).filter((s) => s.userId).map((s) => s.userId!);
                       const targets = giftRecipientId === 'ALL_SEATED' ? seatedIds : [giftRecipientId || room?.hostId].filter(Boolean) as string[];

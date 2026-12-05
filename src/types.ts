@@ -349,7 +349,7 @@ export interface GiftItem {
   diamondsValue: number;
   xpGain: number;
   tier: 'classic' | 'royal' | 'imperial';
-  category?: 'fixed' | 'lucky' | 'royal';
+  category?: 'gifts' | 'lucky' | 'vip' | 'cp' | 'fixed' | 'royal';
   glyph: string;
   imageUrl?: string;
   animationUrl?: string;

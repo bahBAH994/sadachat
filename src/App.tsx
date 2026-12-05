@@ -30,6 +30,7 @@ import { FloatingMinimizedRoom } from './components/FloatingMinimizedRoom';
 import { GlobalRoyalGiftTicker } from './components/GlobalRoyalGiftTicker';
 import { OfflineIndicator } from './components/PWAInstallButton';
 import { UserMiniProfileModal } from './components/UserMiniProfileModal';
+import { CpRequestListener } from './components/CpRequestListener';
 import { PrivateVoiceCallOverlay } from './components/PrivateVoiceCallOverlay';
 import { LoginPage } from './pages/LoginPage';
 import { LobbyPage } from './pages/LobbyPage';
@@ -459,6 +460,7 @@ const AuthenticatedAppShell: React.FC = () => {
       <GlobalRoyalGiftTicker />
       <FloatingMinimizedRoom />
       <UserMiniProfileModal />
+      <CpRequestListener />
       <PrivateVoiceCallOverlay />
       {showExitConfirm && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/60 p-5 backdrop-blur-sm">

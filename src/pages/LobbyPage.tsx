@@ -1150,31 +1150,31 @@ export const LobbyPage: React.FC = () => {
             </button>
           </section>
 
-          <section className="grid grid-cols-2 gap-2">
+          <section className="grid grid-cols-3 gap-2">
             <button
               type="button"
               onClick={() => setShowWeeklyLeaderboard(true)}
-              className="flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-white px-3 text-xs font-black text-amber-900 shadow-sm"
+              className="flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border border-amber-200 bg-gradient-to-b from-amber-50 to-white px-1.5 text-[10px] font-black text-amber-900 shadow-sm"
             >
-              <TrophyIcon className="h-5 w-5" />
-              لوحة الشرف
+              <TrophyIcon className="h-4 w-4" />
+              <span>الشرف</span>
             </button>
             <button
               type="button"
               onClick={() => navigate('/families')}
-              className="flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-violet-200 bg-gradient-to-r from-violet-50 to-white px-3 text-xs font-black text-violet-900 shadow-sm"
+              className="flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border border-violet-200 bg-gradient-to-b from-violet-50 to-white px-1.5 text-[10px] font-black text-violet-900 shadow-sm"
             >
-              <UsersRound className="h-5 w-5" />
-              العائلات
+              <UsersRound className="h-4 w-4" />
+              <span>العائلات</span>
             </button>
             <button
               type="button"
               onClick={() => setShowDailyRewards(true)}
-              className="flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-amber-200 bg-gradient-to-r from-orange-50 to-white px-3 text-xs font-black text-amber-900 shadow-sm"
+              className="flex min-h-[58px] flex-col items-center justify-center gap-0.5 rounded-2xl border border-amber-200 bg-gradient-to-b from-orange-50 to-white px-1.5 text-[10px] font-black text-amber-900 shadow-sm"
               aria-label="المكافآت اليومية والدعوات"
             >
-              <Gift className="h-5 w-5 text-amber-600" />
-              المكافآت اليومية
+              <Gift className="h-4 w-4 text-amber-600" />
+              <span>المكافآت</span>
             </button>
           </section>
 

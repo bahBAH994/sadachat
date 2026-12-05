@@ -36,6 +36,7 @@ import type { User } from '../types';
 import { AvatarWithFrame, VipTierBadge, VipUserName } from './AvatarWithFrame';
 import { GenderBadge } from './GenderBadge';
 import { FemaleVerifiedBadge } from './FemaleVoiceVerificationCard';
+import { CpRelationshipCard } from './CpRelationshipCard';
 
 export const UserMiniProfileModal: React.FC = () => {
   const { user: currentUser } = useAuth();
@@ -252,6 +253,7 @@ export const UserMiniProfileModal: React.FC = () => {
 
         {/* Light Body */}
         <div className="p-5 space-y-4">
+          <CpRelationshipCard userId={profile.id} theme="light" />
           <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2">
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               {loading && !fetchedUser ? 'جارٍ تحميل الملف الشخصي...' : profile.bio}

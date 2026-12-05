@@ -212,18 +212,27 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
     }
   }, [initialTargets]);
 
-  const [giftTab, setGiftTab] = useState<'fixed' | 'lucky' | 'history'>('fixed');
+  const [giftTab, setGiftTab] = useState<'gifts' | 'lucky' | 'vip' | 'cp'>('gifts');
   const [tierFilter, setTierFilter] = useState<'all' | 'light' | 'medium' | 'royal'>('all');
   const [quantity, setQuantity] = useState<number>(1);
   const [insufficientNotice, setInsufficientNotice] = useState(false);
   const [selectedGiftId, setSelectedGiftId] = useState<string>(() => {
-    const firstFixed = gifts.find((g) => g.category !== 'lucky');
-    return firstFixed?.id || gifts[0]?.id || 'gift_01';
+    const firstGift = gifts.find((g) => g.category === 'gifts' || g.category === 'fixed');
+    return firstGift?.id || gifts[0]?.id || 'gift_01';
   });
 
-  const fixedGifts = useMemo(() => {
-    const list = gifts.filter((g) => g.category !== 'lucky');
-    return [...list].sort((a, b) => {
+  const giftsByTab = useMemo(() => {
+    const categoryMatches = (gift: GiftItem, category: 'gifts' | 'lucky' | 'vip' | 'cp') =>
+      gift.category === category ||
+      (category === 'gifts' && (!gift.category || gift.category === 'fixed')) ||
+      (category === 'vip' && gift.category === 'royal');
+    const categories = {
+      gifts: gifts.filter((gift) => categoryMatches(gift, 'gifts')),
+      lucky: gifts.filter((gift) => categoryMatches(gift, 'lucky')),
+      vip: gifts.filter((gift) => categoryMatches(gift, 'vip')),
+      cp: gifts.filter((gift) => categoryMatches(gift, 'cp')),
+    };
+    categories.gifts.sort((a, b) => {
       const idxA = FEATURED_LUXURY_ORDER.indexOf(a.id);
       const idxB = FEATURED_LUXURY_ORDER.indexOf(b.id);
       if (idxA !== -1 && idxB !== -1) return idxA - idxB;
@@ -231,29 +240,22 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
       if (idxB !== -1) return 1;
       return a.coinsCost - b.coinsCost;
     });
+    return categories;
   }, [gifts]);
-  const luckyGifts = useMemo(
-    () => gifts.filter((g) => g.category === 'lucky'),
-    [gifts]
-  );
 
   const visibleGifts = useMemo(() => {
-    const base = giftTab === 'lucky' ? luckyGifts : fixedGifts;
+    const base = giftsByTab[giftTab];
     if (tierFilter === 'light') return base.filter((g) => g.coinsCost < 100);
     if (tierFilter === 'medium') {
       return base.filter((g) => g.coinsCost >= 100 && g.coinsCost < 1000);
     }
     if (tierFilter === 'royal') return base.filter((g) => g.coinsCost >= 1000);
     return base;
-  }, [fixedGifts, giftTab, luckyGifts, tierFilter]);
+  }, [giftTab, giftsByTab, tierFilter]);
 
   const selectedGift = useMemo(
-    () =>
-      gifts.find((g) => g.id === selectedGiftId) ||
-      visibleGifts[0] ||
-      gifts[0] ||
-      null,
-    [gifts, selectedGiftId, visibleGifts]
+    () => visibleGifts.find((gift) => gift.id === selectedGiftId) || visibleGifts[0] || null,
+    [selectedGiftId, visibleGifts]
   );
 
   const allSeatedIds = useMemo(
@@ -456,21 +458,19 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
         <div className="px-4 py-1.5 shrink-0">
           <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/55 border border-[#D4AF37]/25">
             {[
-              { id: 'fixed', label: `هدايا 3D (${fixedGifts.length})` },
-              { id: 'lucky', label: `هدايا الحظ 🎰 (${luckyGifts.length})` },
-              { id: 'history', label: 'سجل الهدايا' },
+              { id: 'gifts', label: `هدايا (${giftsByTab.gifts.length})` },
+              { id: 'lucky', label: `الحظ 🍀 (${giftsByTab.lucky.length})` },
+              { id: 'vip', label: `VIP (${giftsByTab.vip.length})` },
+              { id: 'cp', label: `CP 💖 (${giftsByTab.cp.length})` },
             ].map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => {
-                  const next = t.id as 'fixed' | 'lucky' | 'history';
+                  const next = t.id as 'gifts' | 'lucky' | 'vip' | 'cp';
                   setGiftTab(next);
-                  if (next === 'fixed' && fixedGifts[0]) {
-                    setSelectedGiftId(fixedGifts[0].id);
-                  } else if (next === 'lucky' && luckyGifts[0]) {
-                    setSelectedGiftId(luckyGifts[0].id);
-                  }
+                  const firstGift = giftsByTab[next][0];
+                  setSelectedGiftId(firstGift?.id || '');
                 }}
                 className={`flex-1 min-h-[34px] rounded-xl text-[11px] font-extrabold transition cursor-pointer ${
                   giftTab === t.id
@@ -483,10 +483,9 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
             ))}
           </div>
 
-          {giftTab !== 'history' && (
-            <div className="flex items-center gap-1.5 mt-1 overflow-x-auto touch-pan-x no-scrollbar">
+          <div className="flex items-center gap-1.5 mt-1 overflow-x-auto touch-pan-x no-scrollbar">
               {[
-                { id: 'all', label: 'الكل' },
+                { id: 'all', label: 'كل الأسعار' },
                 { id: 'light', label: 'خفيفة (<100)' },
                 { id: 'medium', label: 'متوسطة (100-999)' },
                 { id: 'royal', label: 'ملكية (1000+)' },
@@ -506,34 +505,12 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
                   {tf.label}
                 </button>
               ))}
-            </div>
-          )}
+          </div>
         </div>
 
-        {/* Gifts Grid OR History */}
+        {/* Gifts Grid */}
         <div className="flex-1 min-h-0 flex flex-col px-2 py-1">
-          {giftTab === 'history' ? (
-            <div className="space-y-2 py-2 max-h-[34vh] overflow-y-auto overscroll-y-contain touch-pan-y pr-1">
-              {room.messages.filter((m) => m.type === 'gift').length === 0 ? (
-                <p className="text-xs text-slate-400 text-center py-10">
-                  لم تُرسل هدايا في هذه الجلسة بعد.
-                </p>
-              ) : (
-                room.messages
-                  .filter((m) => m.type === 'gift')
-                  .slice()
-                  .reverse()
-                  .map((gm) => (
-                    <div
-                      key={gm.id}
-                      className="rounded-xl border border-[#D4AF37]/30 bg-black/55 px-3 py-2 text-xs font-semibold text-[#FCE9A6]"
-                    >
-                      {gm.text}
-                    </div>
-                  ))
-              )}
-            </div>
-          ) : visibleGifts.length === 0 ? (
+          {visibleGifts.length === 0 ? (
             <p className="text-xs text-slate-400 text-center py-10">
               لا توجد هدايا في هذه الفئة ضمن هذا التبويب.
             </p>
@@ -552,7 +529,7 @@ export const RoomGiftDrawer: React.FC<RoomGiftDrawerProps> = memo(({
         </div>
 
         {/* Compact Quantity & Send Bar */}
-        {giftTab !== 'history' && selectedGift && (
+        {selectedGift && (
           <div className="relative z-20 shrink-0 bg-[#14161f] border-t border-amber-500/20 px-3 py-2 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1 overflow-x-auto touch-pan-x no-scrollbar min-w-0">
               {QUANTITIES.map((qty) => (

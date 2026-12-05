@@ -68,6 +68,7 @@ import {
   FemaleVerifiedBadge,
   FemaleVoiceVerificationCard,
 } from '../components/FemaleVoiceVerificationCard';
+import { CpRelationshipCard } from '../components/CpRelationshipCard';
 
 async function compressStaticImageToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -771,6 +772,7 @@ export const ProfilePage: React.FC = () => {
       </section>
 
       <div className="w-full max-w-3xl mx-auto -mt-8 relative z-20 shrink-0 rounded-t-[24px] bg-[#0C101B] px-4 pt-2 pb-1.5 space-y-2">
+        <CpRelationshipCard userId={user.id} />
         <section className="rounded-2xl bg-[#141927] border border-white/10 px-2 py-2 grid grid-cols-4 gap-2 text-center">
           <button type="button" onClick={() => navigate('/my-level')} className="flex flex-col items-center gap-1 cursor-pointer">
             <div className="w-10 h-10 rounded-2xl bg-amber-400/10 border border-amber-300/25 flex items-center justify-center text-[#FCE9A6]"><CrownIcon className="w-5 h-5" /></div>

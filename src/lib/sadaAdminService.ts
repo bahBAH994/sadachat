@@ -633,7 +633,7 @@ export async function createCustomGiftInSupabase(payload: {
   glyph?: string;
   imageUrl?: string;
   animationUrl?: string;
-  category?: 'fixed' | 'lucky';
+  category?: 'gifts' | 'lucky' | 'vip' | 'cp';
 }): Promise<GiftItem[]> {
   const cleanName = payload.name.trim();
   if (cleanName.length < 2) {
@@ -663,7 +663,7 @@ export async function createCustomGiftInSupabase(payload: {
     diamondsValue: Math.max(1, Math.round(cleanCost * ratio)),
     xpGain: Math.max(5, Math.round(cleanCost * 0.45)),
     tier,
-    category: payload.category === 'lucky' ? 'lucky' : 'fixed',
+    category: payload.category || 'gifts',
     glyph: cleanGlyph,
     ...(cleanImage ? { imageUrl: cleanImage } : {}),
     ...(cleanAnimationUrl ? { animationUrl: cleanAnimationUrl } : {}),

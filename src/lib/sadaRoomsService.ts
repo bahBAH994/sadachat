@@ -40,11 +40,16 @@ import {
 import { enrichUserWithVipTotals, invalidateUserVipCache } from './sadaVipService';
 import { getEquippedStoreAsset } from './sadaStoreService';
 import { supabase } from './supabase';
+import { assertCpGiftAllowed, registerCpGift } from './sadaCpService';
 
 function rowToGiftItem(row: Record<string, unknown>): GiftItem {
   const tier = row.tier === 'imperial' || row.tier === 'royal' ? row.tier : 'classic';
   const category =
-    row.category === 'lucky' || row.category === 'royal' ? row.category : 'fixed';
+    row.category === 'lucky' || row.category === 'vip' || row.category === 'cp'
+      ? row.category
+      : row.category === 'royal'
+      ? 'vip'
+      : 'gifts';
   return {
     id: String(row.id),
     name: String(row.name || 'هدية'),
@@ -1181,6 +1186,9 @@ export async function sendRoomGiftInSupabase(
   if (!recRow) throw new Error('المستلم غير موجود.');
 
   const recipient = rowToUser(recRow);
+  if (gift.category === 'cp') {
+    await assertCpGiftAllowed(freshSender.id, [recipient.id]);
+  }
   if (isFemaleVoiceLocked(recipient)) {
     throw new Error(
       'رصيد الألماس لدى هذا الحساب النسائي مقفل حالياً بانتظار اعتماد التوثيق الصوتي من الإدارة.'
@@ -1353,6 +1361,18 @@ export async function sendRoomGiftInSupabase(
     }
   );
 
+  if (gift.category === 'cp') {
+    try {
+      await registerCpGift(freshSender.id, recipient.id, gift.coinsCost, roomId);
+    } catch (err) {
+      throw new Error(
+        `أُرسلت الهدية، لكن تعذّر تسجيل طلب أو نقاط CP: ${
+          err instanceof Error ? err.message : 'خطأ غير معروف.'
+        }`
+      );
+    }
+  }
+
   if (recipient.id === freshSender.id) {
     freshSender.diamonds = recipient.diamonds;
   }
@@ -1416,6 +1436,9 @@ export async function sendRoomGiftBatchInSupabase(
       (targetUserIds.length > 0 ? targetUserIds : [String(roomRow.host_id)]).filter(Boolean)
     )
   );
+  if (gift.category === 'cp') {
+    await assertCpGiftAllowed(freshSender.id, uniqueTargets);
+  }
 
   const totalCost = gift.coinsCost * safeQty * uniqueTargets.length;
   if (freshSender.coins < totalCost) {
@@ -1629,6 +1652,18 @@ export async function sendRoomGiftBatchInSupabase(
       recipientCoinsEach: gift.coinsCost * safeQty,
     }
   );
+
+  if (gift.category === 'cp') {
+    try {
+      await registerCpGift(freshSender.id, recipients[0].id, gift.coinsCost * safeQty, roomId);
+    } catch (err) {
+      throw new Error(
+        `أُرسلت الهدية، لكن تعذّر تسجيل طلب أو نقاط CP: ${
+          err instanceof Error ? err.message : 'خطأ غير معروف.'
+        }`
+      );
+    }
+  }
 
   invalidateUserVipCache(freshSender.id);
   const enrichedSender = await enrichUserWithVipTotals(freshSender, true).catch(() => freshSender);

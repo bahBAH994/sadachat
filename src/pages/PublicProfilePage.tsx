@@ -7,6 +7,7 @@ import { ARAB_COUNTRIES, getUserVipTierInfo } from '../lib/sadaCatalog';
 import { getUserPublicProfileFromSupabase } from '../lib/sadaAuth';
 import { useAuth } from '../context/AuthContext';
 import type { User } from '../types';
+import { CpRelationshipCard } from '../components/CpRelationshipCard';
 
 export const PublicProfilePage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -102,6 +103,7 @@ export const PublicProfilePage: React.FC = () => {
             </div>
 
             <div className="space-y-4 p-5">
+              <CpRelationshipCard userId={profile.id} theme="light" />
               <div>
                 <h2 className="mb-1 text-xs font-extrabold text-slate-500">نبذة</h2>
                 <p className="whitespace-pre-wrap text-sm leading-7 text-slate-700">

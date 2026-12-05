@@ -621,7 +621,7 @@ export const AdminPage: React.FC = () => {
     glyph?: string;
     imageUrl?: string;
     animationUrl?: string;
-    category: 'fixed' | 'lucky';
+    category: 'gifts' | 'lucky' | 'vip' | 'cp';
   }) => {
     await createCustomGiftInSupabase(payload);
     showOk(`تمت إضافة هدية "${payload.name}" بنجاح وتفعيلها داخل الغرف والرسائل!`);
