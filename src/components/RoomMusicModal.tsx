@@ -84,7 +84,7 @@ export const RoomMusicModal: React.FC<RoomMusicModalProps> = ({
             </div>
             <div>
               <h3 className="text-base font-semibold gold-gradient-text">
-                مشغّل موسيقى المايك 🎵
+                مشغّل موسيقى المايك تم مسح الدردشة
               </h3>
               <p className="text-[11px] text-slate-400">
                 تشغيل الملفات الصوتية من جهازك مباشرةً داخل الغرفة
@@ -193,7 +193,7 @@ export const RoomMusicModal: React.FC<RoomMusicModalProps> = ({
                   : 'bg-emerald-500/25 border border-emerald-400/50 text-emerald-200'
               }`}
             >
-              {effectsMuted ? 'مكتوم 🔇' : 'مُفعّل 🔊'}
+              {effectsMuted ? 'مكتوم تم مسح الدردشة' : 'مُفعّل تم مسح الدردشة'}
             </button>
           </div>
         )}

@@ -49,7 +49,7 @@ const SLOT_THEMES: Record<SlotGameId, SlotThemeConfig> = {
   jungle_hunt: {
     id: 'jungle_hunt',
     title: 'مطاردة الأدغال',
-    symbols: ['10', 'J', 'K', '🐊', '🐘', '🦍', '🦁', 'WILD'],
+    symbols: ['10', 'J', 'K', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'WILD'],
     bgGradient: 'from-[#0B2912] via-[#0F1E0E] to-[#1D1207]',
     cabinetFrame:
       'border-[#A16207] bg-gradient-to-b from-[#3E2410] via-[#241307] to-[#1A0D05] shadow-[inset_0_0_24px_rgba(0,0,0,0.85),0_0_28px_rgba(34,197,94,0.28)]',
@@ -60,7 +60,7 @@ const SLOT_THEMES: Record<SlotGameId, SlotThemeConfig> = {
   crown_jewels: {
     id: 'crown_jewels',
     title: 'السلوت الملكي 3D',
-    symbols: ['🪙', '⚜️', '🏆', '🦅', '💎', '👑'],
+    symbols: ['تم مسح الدردشة', '⚜تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
     bgGradient: 'from-[#16193B] via-[#0B1026] to-[#1E1408]',
     cabinetFrame:
       'border-[#D4AF37] bg-gradient-to-b from-[#241A08] via-[#121632] to-[#1B1206] shadow-[inset_0_0_24px_rgba(0,0,0,0.85),0_0_28px_rgba(212,175,55,0.32)]',
@@ -70,7 +70,7 @@ const SLOT_THEMES: Record<SlotGameId, SlotThemeConfig> = {
   pharaoh_treasures: {
     id: 'pharaoh_treasures',
     title: 'سلوت الهرم الملكي',
-    symbols: ['🏺', '🐍', '⚱️', '☀️', '👁️', '🪲'],
+    symbols: ['تم مسح الدردشة', 'تم مسح الدردشة', '⚱تم مسح الدردشة', '☀تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
     bgGradient: 'from-[#291B07] via-[#150E04] to-[#231606]',
     cabinetFrame:
       'border-[#F59E0B] bg-gradient-to-b from-[#3B2609] via-[#1E1305] to-[#140C03] shadow-[inset_0_0_24px_rgba(0,0,0,0.85),0_0_28px_rgba(245,158,11,0.3)]',
@@ -80,7 +80,7 @@ const SLOT_THEMES: Record<SlotGameId, SlotThemeConfig> = {
   olympus_gates: {
     id: 'olympus_gates',
     title: 'بوابات الأوليمبوس',
-    symbols: ['🏛️', '⏳', '💍', '🏆', '👑', '⚡'],
+    symbols: ['تم مسح الدردشة', '⏳', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', '⚡'],
     bgGradient: 'from-[#221247] via-[#100D2B] to-[#261B07]',
     cabinetFrame:
       'border-violet-300/80 bg-gradient-to-b from-[#26164D] via-[#141033] to-[#241A07] shadow-[inset_0_0_24px_rgba(0,0,0,0.85),0_0_28px_rgba(167,139,250,0.32)]',
@@ -90,7 +90,7 @@ const SLOT_THEMES: Record<SlotGameId, SlotThemeConfig> = {
   classic_fruits: {
     id: 'classic_fruits',
     title: 'سلوت الفواكه',
-    symbols: ['🍒', '🍋', '🍇', '🔔', '⭐', '7️⃣'],
+    symbols: ['تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', '⭐', '7تم مسح الدردشة'],
     bgGradient: 'from-[#330A19] via-[#180713] to-[#241306]',
     cabinetFrame:
       'border-rose-400/80 bg-gradient-to-b from-[#3A0C1D] via-[#1B0814] to-[#261408] shadow-[inset_0_0_24px_rgba(0,0,0,0.85),0_0_26px_rgba(244,63,94,0.28)]',
@@ -100,7 +100,7 @@ const SLOT_THEMES: Record<SlotGameId, SlotThemeConfig> = {
   sea_pirates: {
     id: 'sea_pirates',
     title: 'قراصنة البحار',
-    symbols: ['⚓', '🧭', '🦜', '🏴‍☠️', '💣', '💰'],
+    symbols: ['⚓', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة☠تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
     bgGradient: 'from-[#062430] via-[#071322] to-[#1E1407]',
     cabinetFrame:
       'border-teal-400/80 bg-gradient-to-b from-[#072B38] via-[#081726] to-[#241807] shadow-[inset_0_0_24px_rgba(0,0,0,0.85),0_0_26px_rgba(45,212,191,0.28)]',
@@ -110,7 +110,7 @@ const SLOT_THEMES: Record<SlotGameId, SlotThemeConfig> = {
   neon_galaxy: {
     id: 'neon_galaxy',
     title: 'مجرة النيون',
-    symbols: ['👾', '☄️', '🌌', '🪐', '🛸', '⚡'],
+    symbols: ['تم مسح الدردشة', '☄تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', '⚡'],
     bgGradient: 'from-[#071836] via-[#100726] to-[#062133]',
     cabinetFrame:
       'border-cyan-400/80 bg-gradient-to-b from-[#092045] via-[#13092D] to-[#061F30] shadow-[inset_0_0_24px_rgba(0,0,0,0.85),0_0_28px_rgba(34,211,238,0.3)]',
@@ -120,7 +120,7 @@ const SLOT_THEMES: Record<SlotGameId, SlotThemeConfig> = {
   desert_gold: {
     id: 'desert_gold',
     title: 'ذهب الصحراء',
-    symbols: ['🌴', '🐪', '🗡️', '🏜️', '🪔', '🪙'],
+    symbols: ['تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
     bgGradient: 'from-[#2A1806] via-[#150E06] to-[#0B2118]',
     cabinetFrame:
       'border-amber-400/80 bg-gradient-to-b from-[#361E07] via-[#1A1107] to-[#0E241B] shadow-[inset_0_0_24px_rgba(0,0,0,0.85),0_0_28px_rgba(245,158,11,0.3)]',
@@ -130,7 +130,7 @@ const SLOT_THEMES: Record<SlotGameId, SlotThemeConfig> = {
   turbo_racing: {
     id: 'turbo_racing',
     title: 'سباق التوربو',
-    symbols: ['🛞', '⛽', '🏁', '🏆', '🔥', '🏎️'],
+    symbols: ['تم مسح الدردشة', '⛽', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
     bgGradient: 'from-[#30080A] via-[#0D111E] to-[#261206]',
     cabinetFrame:
       'border-orange-400/80 bg-gradient-to-b from-[#380B0D] via-[#111626] to-[#291306] shadow-[inset_0_0_24px_rgba(0,0,0,0.85),0_0_28px_rgba(249,115,22,0.28)]',
@@ -498,7 +498,7 @@ export const InRoomSlot5x3Player: React.FC<InRoomSlot5x3PlayerProps> = ({
               {lastResult && !isSpinning && (lastResult.jackpotHit || lastResult.multiplier >= 10) && (
                 <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-black/35 backdrop-blur-[1px]">
                   <div className="rounded-2xl border-2 border-[#FEF08A] bg-gradient-to-r from-[#451A03]/95 via-[#B45309]/95 to-[#451A03]/95 px-4 py-2 flex items-center gap-2 shadow-[0_0_35px_rgba(250,204,21,0.9)] animate-bounce">
-                    <Fluent3DAsset glyph="👑" alt="Jackpot" priority sizeClass="w-8 h-8" />
+                    <Fluent3DAsset glyph="تم مسح الدردشة" alt="Jackpot" priority sizeClass="w-8 h-8" />
                     <div className="text-center">
                       <span dir="ltr" className="block text-xs font-semibold tracking-widest text-[#FEF08A]">
                         JACKPOT! ×{lastResult.multiplier}

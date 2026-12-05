@@ -129,7 +129,7 @@ export const FamiliesPage: React.FC = () => {
             {myFamily.logoUrl ? (
               <img src={myFamily.logoUrl} alt="" className="h-12 w-12 rounded-xl object-cover" />
             ) : (
-              <span className="grid h-12 w-12 place-items-center rounded-xl bg-amber-300/15 text-2xl">🛡️</span>
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-amber-300/15 text-2xl">تم مسح الدردشة</span>
             )}
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold text-amber-100">{myFamily.name}</p>
@@ -179,7 +179,7 @@ export const FamiliesPage: React.FC = () => {
           ) : families.map((family, index) => (
             <article key={family.id} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3">
               <span className={`w-7 text-center text-sm font-semibold ${index < 3 ? 'text-amber-200' : 'text-slate-500'}`}>
-                {index < 3 ? ['🥇', '🥈', '🥉'][index] : index + 1}
+                {index < 3 ? ['تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'][index] : index + 1}
               </span>
               {family.logoUrl ? (
                 <img src={family.logoUrl} alt="" className="h-10 w-10 rounded-xl object-cover" />

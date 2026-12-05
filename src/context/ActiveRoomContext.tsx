@@ -47,7 +47,7 @@ import {
 } from '../lib/sadaRoomsService';
 import { refreshGameUserFromSupabase } from '../lib/sadaGamesService';
 import { getEquippedStoreAsset } from '../lib/sadaStoreService';
-import { setBackgroundRoomAudioActive } from '../lib/sadaBackgroundAudio';
+import { setBackgroundRoomAudioActive } from '../lib/';
 import { supabase } from '../lib/supabase';
 import { safeGetItem, safeRemoveItem, safeSetItem } from '../lib/safeStorage';
 import type {

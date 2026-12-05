@@ -95,7 +95,7 @@ export const LuckyWheelGame: React.FC<LuckyWheelGameProps> = ({
     const showEliminationCountdown = (displayName: string) => {
       let seconds = 3;
       const updateCountdown = () => {
-        setNotice(`⚠️ سيتم إقصاء ${displayName} خلال ${seconds}...`);
+        setNotice(`⚠تم مسح الدردشة سيتم إقصاء ${displayName} خلال ${seconds}...`);
         seconds -= 1;
         if (seconds > 0) {
           remoteSpinTimeoutRef.current = window.setTimeout(updateCountdown, 1000);
@@ -322,7 +322,7 @@ export const LuckyWheelGame: React.FC<LuckyWheelGameProps> = ({
 
         setEliminatedPlayerId(eliminated.userId);
         for (let seconds = 3; seconds > 0; seconds -= 1) {
-          setNotice(`⚠️ سيتم إقصاء ${eliminated.displayName} خلال ${seconds}...`);
+          setNotice(`⚠تم مسح الدردشة سيتم إقصاء ${eliminated.displayName} خلال ${seconds}...`);
           await wait(1000);
         }
         const next = await eliminateRoomLuckyWheelPlayer(
@@ -344,11 +344,11 @@ export const LuckyWheelGame: React.FC<LuckyWheelGameProps> = ({
           : current
       );
       setNotice(
-        `🏆 تهانينا ${result.winnerName}! فاز بـ ${result.payout.toLocaleString('en-US')} كوينز.`
+        `تم مسح الدردشة تهانينا ${result.winnerName}! فاز بـ ${result.payout.toLocaleString('en-US')} كوينز.`
       );
       try {
         await onSendChat(
-          `🏆 تهانينا ${result.winnerName}! فاز بالجائزة الكبرى في دولاب الإقصاء وقيمتها ${result.payout.toLocaleString('en-US')} كوينز.`
+          `تم مسح الدردشة تهانينا ${result.winnerName}! فاز بالجائزة الكبرى في دولاب الإقصاء وقيمتها ${result.payout.toLocaleString('en-US')} كوينز.`
         );
       } catch (chatError) {
         setError(

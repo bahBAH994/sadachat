@@ -348,7 +348,7 @@ export const UserMiniProfileModal: React.FC = () => {
                 {followRel.isMutual ? (
                   <>
                     <UserCheck className="w-4 h-4" />
-                    <span>أصدقاء 🤝</span>
+                    <span>أصدقاء تم مسح الدردشة</span>
                   </>
                 ) : followRel.iFollowThem ? (
                   <>

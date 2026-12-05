@@ -145,7 +145,7 @@ export const GlobalRoyalGiftTicker: React.FC = () => {
                   </div>
 
                   <p className="text-[11px] sm:text-xs font-semibold text-white leading-snug line-clamp-2 group-hover:text-[#FEF08A] transition">
-                    👑{' '}
+                    تم مسح الدردشة{' '}
                     <span className="text-[#FCE9A6]">{globalRoyalGift.senderName}</span>{' '}
                     {globalRoyalGift.luckyMultiplier ? 'فاز بمضاعف' : 'أرسل'}{' '}
                     <span className="text-amber-300">

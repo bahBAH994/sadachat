@@ -25,39 +25,39 @@ const FRAME_CLASSES: Record<string, string> = {
 
 const FRAME_3D_BADGE: Record<string, { glyph: string; ringBg: string; topGlyph?: string }> = {
   frame_car_luxury: {
-    glyph: '🏎️',
+    glyph: 'تم مسح الدردشة',
     ringBg: 'conic-gradient(from 0deg, #10b981, #34d399, #fde047, #10b981)',
   },
   frame_winged_falcon: {
-    glyph: '🦅',
+    glyph: 'تم مسح الدردشة',
     ringBg: 'conic-gradient(from 0deg, #f59e0b, #fef08a, #10b981, #f59e0b)',
   },
   frame_diamond_crown: {
-    glyph: '👑',
+    glyph: 'تم مسح الدردشة',
     ringBg: 'conic-gradient(from 0deg, #38bdf8, #a855f7, #e0f2fe, #38bdf8)',
   },
   frame_imperial_dragon: {
-    glyph: '🐉',
+    glyph: 'تم مسح الدردشة',
     ringBg: 'conic-gradient(from 0deg, #ef4444, #f59e0b, #fef08a, #ef4444)',
-    topGlyph: '🐉',
+    topGlyph: 'تم مسح الدردشة',
   },
   frame_emerald_aura: {
-    glyph: '💚',
+    glyph: 'تم مسح الدردشة',
     ringBg: 'conic-gradient(from 0deg, #10b981, #34d399, #fef08a, #10b981)',
-    topGlyph: '👑',
+    topGlyph: 'تم مسح الدردشة',
   },
   frame_royal_phoenix: {
-    glyph: '🔥',
+    glyph: 'تم مسح الدردشة',
     ringBg: 'conic-gradient(from 0deg, #f97316, #fbbf24, #ef4444, #f97316)',
-    topGlyph: '🔥',
+    topGlyph: 'تم مسح الدردشة',
   },
   frame_galaxy_sovereign: {
-    glyph: '🌌',
+    glyph: 'تم مسح الدردشة',
     ringBg: 'conic-gradient(from 0deg, #8b5cf6, #38bdf8, #fde047, #8b5cf6)',
     topGlyph: '✦',
   },
   frame_host_gift_7d: {
-    glyph: '🎁',
+    glyph: 'تم مسح الدردشة',
     ringBg: 'conic-gradient(from 0deg, #f43f5e, #fbbf24, #ec4899, #f43f5e)',
   },
 };
@@ -211,7 +211,7 @@ export const AvatarWithFrame: React.FC<AvatarWithFrameProps> = ({
                 }`}
                 style={{ animation: animateFrame ? undefined : 'none' }}
               >
-                🪽
+                تم مسح الدردشة
               </span>
               <span
                 aria-hidden="true"
@@ -226,7 +226,7 @@ export const AvatarWithFrame: React.FC<AvatarWithFrameProps> = ({
                 }`}
                 style={{ animation: animateFrame ? undefined : 'none' }}
               >
-                <span className="inline-block scale-x-[-1]">🪽</span>
+                <span className="inline-block scale-x-[-1]">تم مسح الدردشة</span>
               </span>
               <span
                 aria-hidden="true"
@@ -240,7 +240,7 @@ export const AvatarWithFrame: React.FC<AvatarWithFrameProps> = ({
                     : '-top-2.5 text-xs'
                 }`}
               >
-                👑
+                تم مسح الدردشة
               </span>
             </>
           )}
@@ -277,7 +277,7 @@ export const AvatarWithFrame: React.FC<AvatarWithFrameProps> = ({
                   : '-top-2.5 text-sm'
               }`}
             >
-              💎
+              تم مسح الدردشة
             </span>
           )}
         </>
@@ -307,9 +307,9 @@ export const AvatarWithFrame: React.FC<AvatarWithFrameProps> = ({
               <span aria-hidden="true" className="absolute -inset-2 rounded-full border border-emerald-200/90 shadow-[0_0_22px_rgba(16,185,129,0.95)] pointer-events-none z-0" />
               {size !== 'xs' && size !== 'sm' && (
                 <>
-                  <span aria-hidden="true" className="absolute -left-4 top-1/2 -translate-y-1/2 -rotate-[38deg] text-xl leading-none drop-shadow-[0_2px_5px_rgba(212,175,55,0.95)] pointer-events-none z-20">🌿</span>
-                  <span aria-hidden="true" className="absolute -right-4 top-1/2 -translate-y-1/2 rotate-[38deg] scale-x-[-1] text-xl leading-none drop-shadow-[0_2px_5px_rgba(212,175,55,0.95)] pointer-events-none z-20">🌿</span>
-                  <span aria-hidden="true" className={`absolute left-1/2 -translate-x-1/2 z-30 leading-none frame-ornament-emerald ${ornaments.crown} pointer-events-none`}>👑</span>
+                  <span aria-hidden="true" className="absolute -left-4 top-1/2 -translate-y-1/2 -rotate-[38deg] text-xl leading-none drop-shadow-[0_2px_5px_rgba(212,175,55,0.95)] pointer-events-none z-20">تم مسح الدردشة</span>
+                  <span aria-hidden="true" className="absolute -right-4 top-1/2 -translate-y-1/2 rotate-[38deg] scale-x-[-1] text-xl leading-none drop-shadow-[0_2px_5px_rgba(212,175,55,0.95)] pointer-events-none z-20">تم مسح الدردشة</span>
+                  <span aria-hidden="true" className={`absolute left-1/2 -translate-x-1/2 z-30 leading-none frame-ornament-emerald ${ornaments.crown} pointer-events-none`}>تم مسح الدردشة</span>
                 </>
               )}
             </>
@@ -317,9 +317,9 @@ export const AvatarWithFrame: React.FC<AvatarWithFrameProps> = ({
 
           {activeFrameId === 'frame_royal_phoenix' && size !== 'xs' && size !== 'sm' && (
             <>
-              <span aria-hidden="true" className={`absolute -left-7 top-1/2 -translate-y-1/2 -rotate-[28deg] leading-none frame-ornament-phoenix ${ornaments.wing} pointer-events-none z-20`}>🪽</span>
-              <span aria-hidden="true" className={`absolute -right-7 top-1/2 -translate-y-1/2 rotate-[28deg] scale-x-[-1] leading-none frame-ornament-phoenix ${ornaments.wing} pointer-events-none z-20`}>🪽</span>
-              <span aria-hidden="true" className={`absolute left-1/2 -translate-x-1/2 z-30 leading-none frame-ornament-phoenix ${ornaments.crown} pointer-events-none`}>🔥</span>
+              <span aria-hidden="true" className={`absolute -left-7 top-1/2 -translate-y-1/2 -rotate-[28deg] leading-none frame-ornament-phoenix ${ornaments.wing} pointer-events-none z-20`}>تم مسح الدردشة</span>
+              <span aria-hidden="true" className={`absolute -right-7 top-1/2 -translate-y-1/2 rotate-[28deg] scale-x-[-1] leading-none frame-ornament-phoenix ${ornaments.wing} pointer-events-none z-20`}>تم مسح الدردشة</span>
+              <span aria-hidden="true" className={`absolute left-1/2 -translate-x-1/2 z-30 leading-none frame-ornament-phoenix ${ornaments.crown} pointer-events-none`}>تم مسح الدردشة</span>
               <span aria-hidden="true" className={`absolute -left-2 top-1/4 text-sm ${animateFrame ? 'animate-frame-spark' : ''} pointer-events-none z-20`}>✦</span>
               <span aria-hidden="true" className={`absolute -right-2 bottom-1/4 text-xs ${animateFrame ? 'animate-frame-spark' : ''} pointer-events-none z-20`}>✧</span>
             </>
@@ -329,17 +329,17 @@ export const AvatarWithFrame: React.FC<AvatarWithFrameProps> = ({
             <>
               <span aria-hidden="true" className={`absolute -inset-[9px] rounded-full border-2 border-violet-300/90 shadow-[0_0_12px_rgba(168,85,247,0.8)] ${animateFrame ? 'animate-frame-galaxy-ring' : ''} pointer-events-none z-0`} />
               <span aria-hidden="true" className={`absolute -inset-[13px] rounded-full border border-amber-200/90 shadow-[0_0_14px_rgba(212,175,55,0.85)] ${animateFrame ? 'animate-frame-galaxy-ring-reverse' : ''} pointer-events-none z-0`} />
-              <span aria-hidden="true" className={`absolute left-1/2 -translate-x-1/2 z-30 leading-none frame-ornament-galaxy ${ornaments.crown} pointer-events-none`}>👑</span>
+              <span aria-hidden="true" className={`absolute left-1/2 -translate-x-1/2 z-30 leading-none frame-ornament-galaxy ${ornaments.crown} pointer-events-none`}>تم مسح الدردشة</span>
               <span aria-hidden="true" className={`absolute -left-3 top-1/4 text-sm ${animateFrame ? 'animate-frame-spark' : ''} pointer-events-none z-20`}>✦</span>
               <span aria-hidden="true" className={`absolute -right-3 bottom-1/4 text-xs ${animateFrame ? 'animate-frame-spark' : ''} pointer-events-none z-20`}>✧</span>
-              <span aria-hidden="true" className="absolute -right-2 top-0 text-[10px] pointer-events-none z-20">🪐</span>
+              <span aria-hidden="true" className="absolute -right-2 top-0 text-[10px] pointer-events-none z-20">تم مسح الدردشة</span>
             </>
           )}
 
           {activeFrameId === 'frame_imperial_dragon' && size !== 'xs' && size !== 'sm' && (
             <>
-              <span aria-hidden="true" className={`absolute left-1/2 -translate-x-1/2 z-30 leading-none frame-ornament-dragon ${ornaments.crown} pointer-events-none`}>🐉</span>
-              <span aria-hidden="true" className={`absolute left-1/2 -translate-x-1/2 -bottom-5 leading-none ${animateFrame ? 'animate-frame-dragon-tail' : ''} ${ornaments.tail} pointer-events-none z-20`}>〰️</span>
+              <span aria-hidden="true" className={`absolute left-1/2 -translate-x-1/2 z-30 leading-none frame-ornament-dragon ${ornaments.crown} pointer-events-none`}>تم مسح الدردشة</span>
+              <span aria-hidden="true" className={`absolute left-1/2 -translate-x-1/2 -bottom-5 leading-none ${animateFrame ? 'animate-frame-dragon-tail' : ''} ${ornaments.tail} pointer-events-none z-20`}>〰تم مسح الدردشة</span>
               <span aria-hidden="true" className="absolute -left-2 top-1/3 text-xs frame-ornament-dragon pointer-events-none z-20">✦</span>
               <span aria-hidden="true" className="absolute -right-2 bottom-1/3 text-xs frame-ornament-dragon pointer-events-none z-20">✦</span>
             </>
@@ -400,12 +400,12 @@ export const AvatarWithFrame: React.FC<AvatarWithFrameProps> = ({
           className={`absolute ${badgeSize} rounded-full bg-slate-950/95 border border-[#FCE9A6]/85 flex items-center justify-center shadow-md pointer-events-none z-20`}
         >
           {(resolvedVip === 'svip' || resolvedVip === 'svip1' || resolvedVip === 'svip2' || resolvedVip === 'svip3')
-            ? '🔥'
+            ? 'تم مسح الدردشة'
             : resolvedVip === 'vip3'
             ? '✨'
             : resolvedVip === 'vip2'
-            ? '🥈'
-            : '🥉'}
+            ? 'تم مسح الدردشة'
+            : 'تم مسح الدردشة'}
         </span>
       )}
 

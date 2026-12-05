@@ -195,7 +195,7 @@ const PrivateChatMessageItem = memo<{
             {m.giftId && (
               <div className="flex items-center gap-2 mb-1.5 text-xs font-semibold text-amber-900">
                 <Fluent3DAsset
-                  glyph={m.giftGlyph || '🎁'}
+                  glyph={m.giftGlyph || 'تم مسح الدردشة'}
                   alt={m.giftName || 'هدية'}
                   sizeClass="w-8 h-8"
                   fallbackTextClass="text-xl"
@@ -332,7 +332,7 @@ const PrivateConversationCard = memo<PrivateConversationCardProps>(
           </div>
           <p className="text-xs text-slate-500 truncate mt-0.5">
             {conv.lastMessage?.text.startsWith('data:image/')
-              ? '📷 صورة'
+              ? 'تم مسح الدردشة صورة'
               : conv.lastMessage?.text || ''}
           </p>
         </div>
@@ -1138,19 +1138,19 @@ export const MessagesPage: React.FC<MessagesPageProps> = ({
 
       if (res.unlockedReplyDiamonds > 0) {
         setCelebration({
-          title: '💎 تمت إضافة الألماس لمحفظتك تلقائياً!',
+          title: 'تم مسح الدردشة تمت إضافة الألماس لمحفظتك تلقائياً!',
           subtitle: `حصلت على +${res.unlockedReplyDiamonds.toLocaleString('en-US')} ألماسة فور الرد على الرسالة الخاصة.`,
         });
         setTimeout(() => setCelebration(null), 4800);
       } else if (res.luckyMultiplier && res.luckyBonusCoins) {
         setCelebration({
-          title: `🎰 مضاعف هدية الحظ ×${res.luckyMultiplier}!`,
+          title: `تم مسح الدردشة مضاعف هدية الحظ ×${res.luckyMultiplier}!`,
           subtitle: `أُضيف +${res.luckyBonusCoins.toLocaleString('en-US')} كوينز لرصيدك و +${res.giftDiamondsAwarded.toLocaleString('en-US')} ألماسة للمستلم.`,
         });
         setTimeout(() => setCelebration(null), 4800);
       } else if (res.giftDiamondsAwarded > 0) {
         setCelebration({
-          title: '🎁 تم إرسال الهدية الخاصة بنجاح!',
+          title: 'تم مسح الدردشة تم إرسال الهدية الخاصة بنجاح!',
           subtitle: `تم تحويل +${res.giftDiamondsAwarded.toLocaleString('en-US')} ألماسة إلى محفظة ${activePeer?.displayName || 'المستلم'} تلقائياً.`,
         });
         setTimeout(() => setCelebration(null), 4200);
@@ -1428,7 +1428,7 @@ export const MessagesPage: React.FC<MessagesPageProps> = ({
                   </p>
                 </div>
                 <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-3xl shrink-0">
-                  📜
+                  تم مسح الدردشة
                 </div>
               </button>
             )}
@@ -1466,7 +1466,7 @@ export const MessagesPage: React.FC<MessagesPageProps> = ({
                           onClick={() => handleSelectPeer(rec.id)}
                           className="rounded-full bg-sky-500 text-white px-2 py-0.5 text-[9px] font-semibold cursor-pointer whitespace-nowrap"
                         >
-                          🎙️ محادثة
+                          تم مسح الدردشة محادثة
                         </button>
                         <span className="inline-flex w-full items-center justify-center gap-1 text-[10px] font-semibold text-slate-700 truncate">
                           {rec.displayName}
@@ -1750,7 +1750,7 @@ export const MessagesPage: React.FC<MessagesPageProps> = ({
                       {isMutualFriends ? (
                         <>
                           <UserCheck className="w-3.5 h-3.5" />
-                          <span>أصدقاء 🤝</span>
+                          <span>أصدقاء تم مسح الدردشة</span>
                         </>
                       ) : followRel.iFollowThem ? (
                         <>
@@ -1847,7 +1847,7 @@ export const MessagesPage: React.FC<MessagesPageProps> = ({
                                 : 'bg-white/10 text-slate-300'
                             }`}
                           >
-                            هدايا الحظ 🎰 ({luckyGifts.length})
+                            هدايا الحظ تم مسح الدردشة ({luckyGifts.length})
                           </button>
                         </div>
                         <button
@@ -1957,7 +1957,7 @@ export const MessagesPage: React.FC<MessagesPageProps> = ({
                 <div className="shrink-0 bg-white border-t border-slate-200 p-2.5 pb-4">
                   {showEmojiPicker && (
                     <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2">
-                      {['😊', '😂', '😍', '🥰', '👍', '👏', '❤️', '🔥'].map((emoji) => (
+                      {['تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', '❤تم مسح الدردشة', 'تم مسح الدردشة'].map((emoji) => (
                         <button
                           key={emoji}
                           type="button"
@@ -2309,7 +2309,7 @@ export const MessagesPage: React.FC<MessagesPageProps> = ({
                             }`}
                           >
                             {rel.isMutual
-                              ? 'أصدقاء 🤝'
+                              ? 'أصدقاء تم مسح الدردشة'
                               : rel.iFollowThem
                               ? 'متابَع ✓'
                               : '+ إضافة'}

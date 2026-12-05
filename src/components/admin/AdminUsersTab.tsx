@@ -256,7 +256,7 @@ export const AdminUsersTab: React.FC<AdminUsersTabProps> = ({
                   <div className="border-x border-white/10">
                     <span className="block text-[10px] text-slate-400">الألماس</span>
                     <span className="text-xs sm:text-sm font-semibold font-mono-num text-sky-300">
-                      {(u.diamonds || 0).toLocaleString('en-US')} 💎
+                      {(u.diamonds || 0).toLocaleString('en-US')} تم مسح الدردشة
                     </span>
                   </div>
                   <div>

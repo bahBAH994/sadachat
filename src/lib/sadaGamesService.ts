@@ -187,7 +187,7 @@ const SLOT_SPECS: Record<SlotGameId, SlotMachineSpec> = {
     title: 'مطاردة الأدغال',
     cols: 5,
     rows: 3,
-    symbols: ['10', 'J', 'K', '🐊', '🐘', '🦍', '🦁', 'WILD'],
+    symbols: ['10', 'J', 'K', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'WILD'],
     weights: [24, 21, 18, 13, 10, 7, 4, 3],
   },
   classic_fruits: {
@@ -195,7 +195,7 @@ const SLOT_SPECS: Record<SlotGameId, SlotMachineSpec> = {
     title: 'سلوت الفواكه',
     cols: 5,
     rows: 3,
-    symbols: ['🍒', '🍋', '🍇', '🔔', '⭐', '7️⃣'],
+    symbols: ['تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', '⭐', '7تم مسح الدردشة'],
     weights: [28, 24, 20, 14, 9, 5],
   },
   pharaoh_treasures: {
@@ -203,7 +203,7 @@ const SLOT_SPECS: Record<SlotGameId, SlotMachineSpec> = {
     title: 'سلوت الهرم الملكي',
     cols: 5,
     rows: 3,
-    symbols: ['🏺', '🐍', '⚱️', '☀️', '👁️', '🪲'],
+    symbols: ['تم مسح الدردشة', 'تم مسح الدردشة', '⚱تم مسح الدردشة', '☀تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
     weights: [26, 22, 18, 13, 8, 13],
   },
   neon_galaxy: {
@@ -211,7 +211,7 @@ const SLOT_SPECS: Record<SlotGameId, SlotMachineSpec> = {
     title: 'مجرة النيون',
     cols: 5,
     rows: 3,
-    symbols: ['👾', '☄️', '🌌', '🪐', '🛸', '⚡'],
+    symbols: ['تم مسح الدردشة', '☄تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', '⚡'],
     weights: [26, 22, 18, 14, 10, 10],
   },
   crown_jewels: {
@@ -219,7 +219,7 @@ const SLOT_SPECS: Record<SlotGameId, SlotMachineSpec> = {
     title: 'السلوت الملكي 3D',
     cols: 5,
     rows: 3,
-    symbols: ['🪙', '⚜️', '🏆', '🦅', '💎', '👑'],
+    symbols: ['تم مسح الدردشة', '⚜تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
     weights: [28, 22, 18, 14, 11, 7],
   },
   olympus_gates: {
@@ -227,7 +227,7 @@ const SLOT_SPECS: Record<SlotGameId, SlotMachineSpec> = {
     title: 'بوابات الأوليمبوس',
     cols: 5,
     rows: 3,
-    symbols: ['🏛️', '⏳', '💍', '🏆', '👑', '⚡'],
+    symbols: ['تم مسح الدردشة', '⏳', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', '⚡'],
     weights: [25, 22, 18, 14, 10, 11],
   },
   sea_pirates: {
@@ -235,7 +235,7 @@ const SLOT_SPECS: Record<SlotGameId, SlotMachineSpec> = {
     title: 'قراصنة البحار',
     cols: 5,
     rows: 3,
-    symbols: ['⚓', '🧭', '🦜', '🏴‍☠️', '💣', '💰'],
+    symbols: ['⚓', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة☠تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
     weights: [25, 21, 18, 14, 12, 10],
   },
   turbo_racing: {
@@ -243,7 +243,7 @@ const SLOT_SPECS: Record<SlotGameId, SlotMachineSpec> = {
     title: 'سباق التوربو',
     cols: 5,
     rows: 3,
-    symbols: ['🛞', '⛽', '🏁', '🏆', '🔥', '🏎️'],
+    symbols: ['تم مسح الدردشة', '⛽', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
     weights: [26, 22, 18, 14, 11, 9],
   },
   desert_gold: {
@@ -251,7 +251,7 @@ const SLOT_SPECS: Record<SlotGameId, SlotMachineSpec> = {
     title: 'ذهب الصحراء',
     cols: 5,
     rows: 3,
-    symbols: ['🌴', '🐪', '🗡️', '🏜️', '🪔', '🪙'],
+    symbols: ['تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'],
     weights: [26, 22, 18, 14, 10, 10],
   },
 };
@@ -360,9 +360,9 @@ function evaluateSlotGrid(gameId: SlotGameId, grid: string[][]): SlotEval {
   if (gameId === 'jungle_hunt') {
     const res = evaluate5x3Lines(
       grid,
-      { '10': 1.2, J: 1.5, K: 2, '🐊': 3, '🐘': 4, '🦍': 6, '🦁': 10, WILD: 15 },
-      { '10': 3, J: 4, K: 5.5, '🐊': 8, '🐘': 12, '🦍': 18, '🦁': 28, WILD: 40 },
-      { '10': 8, J: 11, K: 15, '🐊': 22, '🐘': 32, '🦍': 45, '🦁': 75, WILD: 100 },
+      { '10': 1.2, J: 1.5, K: 2, 'تم مسح الدردشة': 3, 'تم مسح الدردشة': 4, 'تم مسح الدردشة': 6, 'تم مسح الدردشة': 10, WILD: 15 },
+      { '10': 3, J: 4, K: 5.5, 'تم مسح الدردشة': 8, 'تم مسح الدردشة': 12, 'تم مسح الدردشة': 18, 'تم مسح الدردشة': 28, WILD: 40 },
+      { '10': 8, J: 11, K: 15, 'تم مسح الدردشة': 22, 'تم مسح الدردشة': 32, 'تم مسح الدردشة': 45, 'تم مسح الدردشة': 75, WILD: 100 },
       winSet,
       'WILD'
     );
@@ -372,16 +372,16 @@ function evaluateSlotGrid(gameId: SlotGameId, grid: string[][]): SlotEval {
   } else if (gameId === 'classic_fruits') {
     const res = evaluate5x3Lines(
       grid,
-      { '🍒': 1.5, '🍋': 2, '🍇': 3, '🔔': 5, '⭐': 8, '7️⃣': 14 },
-      { '🍒': 3.5, '🍋': 5, '🍇': 8, '🔔': 14, '⭐': 22, '7️⃣': 35 },
-      { '🍒': 9, '🍋': 14, '🍇': 20, '🔔': 32, '⭐': 50, '7️⃣': 85 },
+      { 'تم مسح الدردشة': 1.5, 'تم مسح الدردشة': 2, 'تم مسح الدردشة': 3, 'تم مسح الدردشة': 5, '⭐': 8, '7تم مسح الدردشة': 14 },
+      { 'تم مسح الدردشة': 3.5, 'تم مسح الدردشة': 5, 'تم مسح الدردشة': 8, 'تم مسح الدردشة': 14, '⭐': 22, '7تم مسح الدردشة': 35 },
+      { 'تم مسح الدردشة': 9, 'تم مسح الدردشة': 14, 'تم مسح الدردشة': 20, 'تم مسح الدردشة': 32, '⭐': 50, '7تم مسح الدردشة': 85 },
       winSet
     );
     multiplier += res.total;
     if (res.jackpotHit) jackpotHit = true;
     const midCherries: Array<[number, number]> = [];
     for (let c = 0; c < 5; c++) {
-      if (grid[1][c] === '🍒') midCherries.push([1, c]);
+      if (grid[1][c] === 'تم مسح الدردشة') midCherries.push([1, c]);
     }
     if (midCherries.length >= 3) {
       multiplier += 2;
@@ -391,9 +391,9 @@ function evaluateSlotGrid(gameId: SlotGameId, grid: string[][]): SlotEval {
   } else if (gameId === 'pharaoh_treasures') {
     const res = evaluate5x3Lines(
       grid,
-      { '🏺': 1.5, '🐍': 2.5, '⚱️': 4, '☀️': 7, '👁️': 12, '🪲': 10 },
-      { '🏺': 4, '🐍': 7, '⚱️': 11, '☀️': 18, '👁️': 30, '🪲': 24 },
-      { '🏺': 10, '🐍': 16, '⚱️': 25, '☀️': 42, '👁️': 75, '🪲': 55 },
+      { 'تم مسح الدردشة': 1.5, 'تم مسح الدردشة': 2.5, '⚱تم مسح الدردشة': 4, '☀تم مسح الدردشة': 7, 'تم مسح الدردشة': 12, 'تم مسح الدردشة': 10 },
+      { 'تم مسح الدردشة': 4, 'تم مسح الدردشة': 7, '⚱تم مسح الدردشة': 11, '☀تم مسح الدردشة': 18, 'تم مسح الدردشة': 30, 'تم مسح الدردشة': 24 },
+      { 'تم مسح الدردشة': 10, 'تم مسح الدردشة': 16, '⚱تم مسح الدردشة': 25, '☀تم مسح الدردشة': 42, 'تم مسح الدردشة': 75, 'تم مسح الدردشة': 55 },
       winSet
     );
     multiplier += res.total;
@@ -401,7 +401,7 @@ function evaluateSlotGrid(gameId: SlotGameId, grid: string[][]): SlotEval {
     const scarabs: Array<[number, number]> = [];
     for (let r = 0; r < 3; r++) {
       for (let c = 0; c < 5; c++) {
-        if (grid[r][c] === '🪲') scarabs.push([r, c]);
+        if (grid[r][c] === 'تم مسح الدردشة') scarabs.push([r, c]);
       }
     }
     if (scarabs.length >= 3) {
@@ -413,9 +413,9 @@ function evaluateSlotGrid(gameId: SlotGameId, grid: string[][]): SlotEval {
   } else if (gameId === 'neon_galaxy') {
     const res = evaluate5x3Lines(
       grid,
-      { '👾': 1.5, '☄️': 2.5, '🌌': 3.5, '🪐': 5.5, '🛸': 9, '⚡': 12 },
-      { '👾': 4, '☄️': 7, '🌌': 10, '🪐': 15, '🛸': 24, '⚡': 30 },
-      { '👾': 11, '☄️': 18, '🌌': 26, '🪐': 36, '🛸': 60, '⚡': 75 },
+      { 'تم مسح الدردشة': 1.5, '☄تم مسح الدردشة': 2.5, 'تم مسح الدردشة': 3.5, 'تم مسح الدردشة': 5.5, 'تم مسح الدردشة': 9, '⚡': 12 },
+      { 'تم مسح الدردشة': 4, '☄تم مسح الدردشة': 7, 'تم مسح الدردشة': 10, 'تم مسح الدردشة': 15, 'تم مسح الدردشة': 24, '⚡': 30 },
+      { 'تم مسح الدردشة': 11, '☄تم مسح الدردشة': 18, 'تم مسح الدردشة': 26, 'تم مسح الدردشة': 36, 'تم مسح الدردشة': 60, '⚡': 75 },
       winSet,
       '⚡'
     );
@@ -425,16 +425,16 @@ function evaluateSlotGrid(gameId: SlotGameId, grid: string[][]): SlotEval {
   } else if (gameId === 'crown_jewels') {
     const res = evaluate5x3Lines(
       grid,
-      { '🪙': 1.5, '⚜️': 2.5, '🏆': 4, '🦅': 7, '💎': 11, '👑': 18 },
-      { '🪙': 4, '⚜️': 7, '🏆': 11, '🦅': 18, '💎': 28, '👑': 45 },
-      { '🪙': 10, '⚜️': 16, '🏆': 26, '🦅': 42, '💎': 65, '👑': 100 },
+      { 'تم مسح الدردشة': 1.5, '⚜تم مسح الدردشة': 2.5, 'تم مسح الدردشة': 4, 'تم مسح الدردشة': 7, 'تم مسح الدردشة': 11, 'تم مسح الدردشة': 18 },
+      { 'تم مسح الدردشة': 4, '⚜تم مسح الدردشة': 7, 'تم مسح الدردشة': 11, 'تم مسح الدردشة': 18, 'تم مسح الدردشة': 28, 'تم مسح الدردشة': 45 },
+      { 'تم مسح الدردشة': 10, '⚜تم مسح الدردشة': 16, 'تم مسح الدردشة': 26, 'تم مسح الدردشة': 42, 'تم مسح الدردشة': 65, 'تم مسح الدردشة': 100 },
       winSet
     );
     multiplier += res.total;
     if (res.jackpotHit) jackpotHit = true;
     for (let c = 0; c < 5; c++) {
       if (grid[0][c] === grid[1][c] && grid[1][c] === grid[2][c]) {
-        const bonus = grid[0][c] === '👑' ? 10 : 3;
+        const bonus = grid[0][c] === 'تم مسح الدردشة' ? 10 : 3;
         multiplier += bonus;
         addCells(winSet, [[0, c], [1, c], [2, c]]);
         rulesTriggered.push(`عمود إمبراطوري مكتمل (+×${bonus})`);
@@ -455,9 +455,9 @@ function evaluateSlotGrid(gameId: SlotGameId, grid: string[][]): SlotEval {
         }
       }
     }
-    const base5: Record<string, number> = { '🏛️': 1.5, '⏳': 2, '💍': 2.5, '🏆': 3.5, '👑': 5 };
-    const base7: Record<string, number> = { '🏛️': 4, '⏳': 6, '💍': 8, '🏆': 11, '👑': 16 };
-    const base9: Record<string, number> = { '🏛️': 12, '⏳': 16, '💍': 22, '🏆': 30, '👑': 45 };
+    const base5: Record<string, number> = { 'تم مسح الدردشة': 1.5, '⏳': 2, 'تم مسح الدردشة': 2.5, 'تم مسح الدردشة': 3.5, 'تم مسح الدردشة': 5 };
+    const base7: Record<string, number> = { 'تم مسح الدردشة': 4, '⏳': 6, 'تم مسح الدردشة': 8, 'تم مسح الدردشة': 11, 'تم مسح الدردشة': 16 };
+    const base9: Record<string, number> = { 'تم مسح الدردشة': 12, '⏳': 16, 'تم مسح الدردشة': 22, 'تم مسح الدردشة': 30, 'تم مسح الدردشة': 45 };
     let baseWin = 0;
     for (const [sym, coords] of counts.entries()) {
       if (coords.length >= 5) {
@@ -469,7 +469,7 @@ function evaluateSlotGrid(gameId: SlotGameId, grid: string[][]): SlotEval {
             : base5[sym] || 2;
         baseWin += m;
         addCells(winSet, coords);
-        if (coords.length >= 9 && sym === '👑') jackpotHit = true;
+        if (coords.length >= 9 && sym === 'تم مسح الدردشة') jackpotHit = true;
       }
     }
     if (baseWin > 0) {
@@ -491,18 +491,18 @@ function evaluateSlotGrid(gameId: SlotGameId, grid: string[][]): SlotEval {
   } else if (gameId === 'sea_pirates') {
     const res = evaluate5x3Lines(
       grid,
-      { '⚓': 1.5, '🧭': 2.5, '🦜': 3.5, '🏴‍☠️': 5.5, '💣': 4.5, '💰': 9 },
-      { '⚓': 4, '🧭': 7, '🦜': 10, '🏴‍☠️': 16, '💣': 12, '💰': 24 },
-      { '⚓': 12, '🧭': 18, '🦜': 26, '🏴‍☠️': 40, '💣': 28, '💰': 60 },
+      { '⚓': 1.5, 'تم مسح الدردشة': 2.5, 'تم مسح الدردشة': 3.5, 'تم مسح الدردشة☠تم مسح الدردشة': 5.5, 'تم مسح الدردشة': 4.5, 'تم مسح الدردشة': 9 },
+      { '⚓': 4, 'تم مسح الدردشة': 7, 'تم مسح الدردشة': 10, 'تم مسح الدردشة☠تم مسح الدردشة': 16, 'تم مسح الدردشة': 12, 'تم مسح الدردشة': 24 },
+      { '⚓': 12, 'تم مسح الدردشة': 18, 'تم مسح الدردشة': 26, 'تم مسح الدردشة☠تم مسح الدردشة': 40, 'تم مسح الدردشة': 28, 'تم مسح الدردشة': 60 },
       winSet,
-      '💰'
+      'تم مسح الدردشة'
     );
     multiplier += res.total;
     if (res.jackpotHit) jackpotHit = true;
     const bombs: Array<[number, number]> = [];
     for (let r = 0; r < 3; r++) {
       for (let c = 0; c < 5; c++) {
-        if (grid[r][c] === '💣') bombs.push([r, c]);
+        if (grid[r][c] === 'تم مسح الدردشة') bombs.push([r, c]);
       }
     }
     if (bombs.length >= 3) {
@@ -514,9 +514,9 @@ function evaluateSlotGrid(gameId: SlotGameId, grid: string[][]): SlotEval {
   } else if (gameId === 'turbo_racing') {
     const res = evaluate5x3Lines(
       grid,
-      { '🛞': 1.5, '⛽': 2.5, '🏁': 4, '🏆': 6.5, '🔥': 5, '🏎️': 12 },
-      { '🛞': 4, '⛽': 7, '🏁': 11, '🏆': 18, '🔥': 14, '🏎️': 32 },
-      { '🛞': 10, '⛽': 16, '🏁': 25, '🏆': 42, '🔥': 35, '🏎️': 75 },
+      { 'تم مسح الدردشة': 1.5, '⛽': 2.5, 'تم مسح الدردشة': 4, 'تم مسح الدردشة': 6.5, 'تم مسح الدردشة': 5, 'تم مسح الدردشة': 12 },
+      { 'تم مسح الدردشة': 4, '⛽': 7, 'تم مسح الدردشة': 11, 'تم مسح الدردشة': 18, 'تم مسح الدردشة': 14, 'تم مسح الدردشة': 32 },
+      { 'تم مسح الدردشة': 10, '⛽': 16, 'تم مسح الدردشة': 25, 'تم مسح الدردشة': 42, 'تم مسح الدردشة': 35, 'تم مسح الدردشة': 75 },
       winSet
     );
     multiplier += res.total;
@@ -524,7 +524,7 @@ function evaluateSlotGrid(gameId: SlotGameId, grid: string[][]): SlotEval {
     const cars: Array<[number, number]> = [];
     for (let r = 0; r < 3; r++) {
       for (let c = 0; c < 5; c++) {
-        if (grid[r][c] === '🏎️') cars.push([r, c]);
+        if (grid[r][c] === 'تم مسح الدردشة') cars.push([r, c]);
       }
     }
     if (cars.length >= 3) {
@@ -536,9 +536,9 @@ function evaluateSlotGrid(gameId: SlotGameId, grid: string[][]): SlotEval {
   } else if (gameId === 'desert_gold') {
     const res = evaluate5x3Lines(
       grid,
-      { '🌴': 1.5, '🐪': 2.5, '🗡️': 4.5, '🏜️': 8, '🪔': 12, '🪙': 16 },
-      { '🌴': 4, '🐪': 7, '🗡️': 12, '🏜️': 20, '🪔': 30, '🪙': 42 },
-      { '🌴': 10, '🐪': 18, '🗡️': 28, '🏜️': 45, '🪔': 65, '🪙': 90 },
+      { 'تم مسح الدردشة': 1.5, 'تم مسح الدردشة': 2.5, 'تم مسح الدردشة': 4.5, 'تم مسح الدردشة': 8, 'تم مسح الدردشة': 12, 'تم مسح الدردشة': 16 },
+      { 'تم مسح الدردشة': 4, 'تم مسح الدردشة': 7, 'تم مسح الدردشة': 12, 'تم مسح الدردشة': 20, 'تم مسح الدردشة': 30, 'تم مسح الدردشة': 42 },
+      { 'تم مسح الدردشة': 10, 'تم مسح الدردشة': 18, 'تم مسح الدردشة': 28, 'تم مسح الدردشة': 45, 'تم مسح الدردشة': 65, 'تم مسح الدردشة': 90 },
       winSet
     );
     multiplier += res.total;
@@ -546,7 +546,7 @@ function evaluateSlotGrid(gameId: SlotGameId, grid: string[][]): SlotEval {
     const coins: Array<[number, number]> = [];
     for (let r = 0; r < 3; r++) {
       for (let c = 0; c < 5; c++) {
-        if (grid[r][c] === '🪙') coins.push([r, c]);
+        if (grid[r][c] === 'تم مسح الدردشة') coins.push([r, c]);
       }
     }
     if (coins.length >= 3) {
@@ -555,7 +555,7 @@ function evaluateSlotGrid(gameId: SlotGameId, grid: string[][]): SlotEval {
       addCells(winSet, coins);
       rulesTriggered.push(`كنز الدنانير المتناثر (+×${bonus})`);
     }
-    if (multiplier > 0 && grid[1][2] === '🪔') {
+    if (multiplier > 0 && grid[1][2] === 'تم مسح الدردشة') {
       multiplier *= 2;
       winSet.add('1-2');
       rulesTriggered.push('مصباح الواحة الأوسط (×2)');
@@ -583,7 +583,7 @@ function forceWinningGrid(gameId: SlotGameId, spec: SlotMachineSpec): string[][]
 }
 
 function forceLosingGrid(gameId: SlotGameId, spec: SlotMachineSpec): string[][] {
-  const syms = spec.symbols.filter((s) => s !== '🪲' && s !== '💣' && s !== '🪙' && s !== '🏎️' && s !== '⚡' && s !== '💰');
+  const syms = spec.symbols.filter((s) => s !== 'تم مسح الدردشة' && s !== 'تم مسح الدردشة' && s !== 'تم مسح الدردشة' && s !== 'تم مسح الدردشة' && s !== '⚡' && s !== 'تم مسح الدردشة');
   const pool = syms.length >= 3 ? syms : spec.symbols;
   return Array.from({ length: spec.rows }, (_, r) =>
     Array.from({ length: spec.cols }, (__, c) => pool[(r * 3 + c * 2 + (r === c ? 1 : 0)) % pool.length])
@@ -1406,15 +1406,15 @@ export async function openMysteryBoxInSupabase(
   const wantWin = Math.random() * 100 < winRatePct;
 
   const prizeTiers = [
-    { multiplier: 12, label: 'التاج الأعظم', glyph: '👑' },
-    { multiplier: 5, label: 'جوهرة القصر', glyph: '💎' },
-    { multiplier: 3, label: 'سبائك الذهب', glyph: '🏆' },
-    { multiplier: 2, label: 'حقيبة الكوينز', glyph: '💰' },
+    { multiplier: 12, label: 'التاج الأعظم', glyph: 'تم مسح الدردشة' },
+    { multiplier: 5, label: 'جوهرة القصر', glyph: 'تم مسح الدردشة' },
+    { multiplier: 3, label: 'سبائك الذهب', glyph: 'تم مسح الدردشة' },
+    { multiplier: 2, label: 'حقيبة الكوينز', glyph: 'تم مسح الدردشة' },
     { multiplier: 1.5, label: 'بريق السعد', glyph: '✨' },
-    { multiplier: 0, label: 'صندوق فارغ', glyph: '💨' },
-    { multiplier: 0, label: 'صندوق فارغ', glyph: '💨' },
-    { multiplier: 0, label: 'صندوق فارغ', glyph: '💨' },
-    { multiplier: 0, label: 'صندوق فارغ', glyph: '💨' },
+    { multiplier: 0, label: 'صندوق فارغ', glyph: 'تم مسح الدردشة' },
+    { multiplier: 0, label: 'صندوق فارغ', glyph: 'تم مسح الدردشة' },
+    { multiplier: 0, label: 'صندوق فارغ', glyph: 'تم مسح الدردشة' },
+    { multiplier: 0, label: 'صندوق فارغ', glyph: 'تم مسح الدردشة' },
   ];
 
   // Shuffle display items

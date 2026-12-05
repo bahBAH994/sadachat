@@ -19,7 +19,7 @@ const PODIUM_COLORS = [
   'border-slate-300/70 bg-gradient-to-b from-slate-200/20 to-slate-800/20',
   'border-orange-400/70 bg-gradient-to-b from-orange-300/20 to-orange-900/20',
 ];
-const PODIUM_GLYPHS = ['🥇', '🥈', '🥉'];
+const PODIUM_GLYPHS = ['تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'];
 
 export const WeeklyLeaderboardModal: React.FC<{
   open: boolean;

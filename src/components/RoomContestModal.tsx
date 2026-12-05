@@ -52,7 +52,7 @@ export const RoomContestModal: React.FC<RoomContestModalProps> = ({
 }) => {
   const [title, setTitle] = useState('');
   const [mode, setMode] = useState<RoomLiveContest['mode']>('open');
-  const [prizeLabel, setPrizeLabel] = useState('لقب الفائز الملكي 🏆');
+  const [prizeLabel, setPrizeLabel] = useState('لقب الفائز الملكي تم مسح الدردشة');
   const [joinNote, setJoinNote] = useState('');
   const [showCreateForm, setShowCreateForm] = useState(!contest);
   const [busy, setBusy] = useState(false);
@@ -347,7 +347,7 @@ export const RoomContestModal: React.FC<RoomContestModalProps> = ({
                       : 'bg-amber-500/20 border border-amber-400/50 text-[#FCE9A6]'
                   }`}
                 >
-                  {contest.status === 'active' ? '🟢 جارية الآن' : '🏁 منتهية'}
+                  {contest.status === 'active' ? 'تم مسح الدردشة جارية الآن' : 'تم مسح الدردشة منتهية'}
                 </span>
                 <span className="text-[11px] text-slate-300 font-semibold">
                   {MODE_LABELS[contest.mode]?.title}
@@ -373,7 +373,7 @@ export const RoomContestModal: React.FC<RoomContestModalProps> = ({
                 <Crown className="w-7 h-7 text-[#FCE9A6] shrink-0" />
                 <div>
                   <p className="text-[11px] font-semibold text-amber-200">الفائز المعلن في المسابقة</p>
-                  <p className="text-sm font-semibold text-white">🏆 {contest.winnerName}</p>
+                  <p className="text-sm font-semibold text-white">تم مسح الدردشة {contest.winnerName}</p>
                 </div>
               </div>
             )}
@@ -478,7 +478,7 @@ export const RoomContestModal: React.FC<RoomContestModalProps> = ({
                         />
                         <div className="min-w-0">
                           <p className="text-xs font-semibold text-white truncate">
-                            {entry.displayName} {isWinner ? '🏆' : ''}
+                            {entry.displayName} {isWinner ? 'تم مسح الدردشة' : ''}
                           </p>
                           {entry.note && (
                             <p className="text-[10px] text-amber-200/90 truncate">
@@ -515,7 +515,7 @@ export const RoomContestModal: React.FC<RoomContestModalProps> = ({
                             className="min-h-[44px] rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-400/50 px-2.5 text-[11px] font-semibold text-emerald-100 cursor-pointer"
                             title="تتويج كفائز وإنهاء المسابقة"
                           >
-                            تتويج 🏆
+                            تتويج تم مسح الدردشة
                           </button>
                         )}
                       </div>

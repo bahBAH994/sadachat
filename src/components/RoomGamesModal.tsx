@@ -56,8 +56,8 @@ const GAME_SHELVES: ShelfGameItem[][] = [
       badge: 'Hot',
       selection: { type: 'slot', slotId: 'jungle_hunt', title: 'مطاردة الأدغال' },
       tileBg: 'from-[#15803D] via-[#064E3B] to-[#78350F]',
-      glyph: '🦁',
-      subGlyph: '🐘',
+      glyph: 'تم مسح الدردشة',
+      subGlyph: 'تم مسح الدردشة',
       labelChip: 'JACKPOT',
     },
     {
@@ -66,8 +66,8 @@ const GAME_SHELVES: ShelfGameItem[][] = [
       badge: 'Hot',
       selection: { type: 'slot', slotId: 'crown_jewels', title: 'السلوت الملكي 3D' },
       tileBg: 'from-[#6D28D9] via-[#1E1B4B] to-[#B45309]',
-      glyph: '👑',
-      subGlyph: '💎',
+      glyph: 'تم مسح الدردشة',
+      subGlyph: 'تم مسح الدردشة',
       labelChip: 'ROYAL',
     },
     {
@@ -76,8 +76,8 @@ const GAME_SHELVES: ShelfGameItem[][] = [
       badge: 'New',
       selection: { type: 'slot', slotId: 'pharaoh_treasures', title: 'سلوت الهرم الملكي' },
       tileBg: 'from-[#D97706] via-[#78350F] to-[#451A03]',
-      glyph: '👁️',
-      subGlyph: '🪲',
+      glyph: 'تم مسح الدردشة',
+      subGlyph: 'تم مسح الدردشة',
       labelChip: 'EGYPT',
     },
     {
@@ -87,7 +87,7 @@ const GAME_SHELVES: ShelfGameItem[][] = [
       selection: { type: 'slot', slotId: 'olympus_gates', title: 'بوابات الأوليمبوس' },
       tileBg: 'from-[#3B82F6] via-[#4C1D95] to-[#1E1B4B]',
       glyph: '⚡',
-      subGlyph: '🏛️',
+      subGlyph: 'تم مسح الدردشة',
       labelChip: 'ZEUS',
     },
   ],
@@ -98,8 +98,8 @@ const GAME_SHELVES: ShelfGameItem[][] = [
       badge: 'New',
       selection: { type: 'category', category: 'roulette', title: 'الروليت الملكية' },
       tileBg: 'from-[#991B1B] via-[#450A0A] to-[#B45309]',
-      glyph: '🎡',
-      subGlyph: '🪙',
+      glyph: 'تم مسح الدردشة',
+      subGlyph: 'تم مسح الدردشة',
       labelChip: '37×',
     },
     {
@@ -108,7 +108,7 @@ const GAME_SHELVES: ShelfGameItem[][] = [
       badge: 'Hot',
       selection: { type: 'category', category: 'dice', title: 'النرد الذهبي 3D' },
       tileBg: 'from-[#0F766E] via-[#115E59] to-[#042F2E]',
-      glyph: '🎲',
+      glyph: 'تم مسح الدردشة',
       subGlyph: '✨',
       labelChip: '3D',
     },
@@ -118,8 +118,8 @@ const GAME_SHELVES: ShelfGameItem[][] = [
       badge: 'New',
       selection: { type: 'category', category: 'mystery', title: 'صناديق الحظ' },
       tileBg: 'from-[#0284C7] via-[#1D4ED8] to-[#312E81]',
-      glyph: '🧰',
-      subGlyph: '💎',
+      glyph: 'تم مسح الدردشة',
+      subGlyph: 'تم مسح الدردشة',
       labelChip: 'BOX',
     },
     {
@@ -128,8 +128,8 @@ const GAME_SHELVES: ShelfGameItem[][] = [
       badge: 'Hot',
       selection: { type: 'slot', slotId: 'classic_fruits', title: 'سلوت الفواكه' },
       tileBg: 'from-[#EC4899] via-[#9D174D] to-[#701A75]',
-      glyph: '🍒',
-      subGlyph: '7️⃣',
+      glyph: 'تم مسح الدردشة',
+      subGlyph: '7تم مسح الدردشة',
       labelChip: '777',
     },
   ],
@@ -140,8 +140,8 @@ const GAME_SHELVES: ShelfGameItem[][] = [
       badge: 'Hot',
       selection: { type: 'slot', slotId: 'sea_pirates', title: 'قراصنة البحار' },
       tileBg: 'from-[#0369A1] via-[#0C4A6E] to-[#1E293B]',
-      glyph: '🏴‍☠️',
-      subGlyph: '💰',
+      glyph: 'تم مسح الدردشة☠تم مسح الدردشة',
+      subGlyph: 'تم مسح الدردشة',
       labelChip: 'LOOT',
     },
     {
@@ -150,8 +150,8 @@ const GAME_SHELVES: ShelfGameItem[][] = [
       badge: 'New',
       selection: { type: 'slot', slotId: 'neon_galaxy', title: 'مجرة النيون' },
       tileBg: 'from-[#06B6D4] via-[#1E3A8A] to-[#581C87]',
-      glyph: '🛸',
-      subGlyph: '🪐',
+      glyph: 'تم مسح الدردشة',
+      subGlyph: 'تم مسح الدردشة',
       labelChip: 'NEON',
     },
     {
@@ -160,8 +160,8 @@ const GAME_SHELVES: ShelfGameItem[][] = [
       badge: 'New',
       selection: { type: 'slot', slotId: 'desert_gold', title: 'ذهب الصحراء' },
       tileBg: 'from-[#B45309] via-[#78350F] to-[#065F46]',
-      glyph: '🪔',
-      subGlyph: '🐪',
+      glyph: 'تم مسح الدردشة',
+      subGlyph: 'تم مسح الدردشة',
       labelChip: 'GOLD',
     },
     {
@@ -170,8 +170,8 @@ const GAME_SHELVES: ShelfGameItem[][] = [
       badge: 'New',
       selection: { type: 'slot', slotId: 'turbo_racing', title: 'سباق التوربو' },
       tileBg: 'from-[#DC2626] via-[#7F1D1D] to-[#1E293B]',
-      glyph: '🏎️',
-      subGlyph: '🏁',
+      glyph: 'تم مسح الدردشة',
+      subGlyph: 'تم مسح الدردشة',
       labelChip: 'TURBO',
     },
   ],
@@ -401,15 +401,15 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
         {/* DECORATIVE 3D FLUENT COIN PILE & TREASURE CHEST HEADER */}
         <div className="relative -mb-4 z-20 flex items-end justify-center gap-3 sm:gap-5 pointer-events-none px-4">
           <div className="-rotate-12 translate-y-1 drop-shadow-[0_8px_16px_rgba(0,0,0,0.75)]">
-            <Fluent3DAsset glyph="🎮" alt="الألعاب" priority sizeClass="w-11 h-11 sm:w-12 sm:h-12" />
+            <Fluent3DAsset glyph="تم مسح الدردشة" alt="الألعاب" priority sizeClass="w-11 h-11 sm:w-12 sm:h-12" />
           </div>
           <div className="flex items-end -space-x-2 rtl:space-x-reverse drop-shadow-[0_8px_18px_rgba(250,204,21,0.55)]">
-            <Fluent3DAsset glyph="🪙" alt="ذهب" priority sizeClass="w-8 h-8" />
-            <Fluent3DAsset glyph="🏆" alt="جوائز" priority sizeClass="w-12 h-12 sm:w-14 sm:h-14" />
-            <Fluent3DAsset glyph="🪙" alt="ذهب" priority sizeClass="w-8 h-8" />
+            <Fluent3DAsset glyph="تم مسح الدردشة" alt="ذهب" priority sizeClass="w-8 h-8" />
+            <Fluent3DAsset glyph="تم مسح الدردشة" alt="جوائز" priority sizeClass="w-12 h-12 sm:w-14 sm:h-14" />
+            <Fluent3DAsset glyph="تم مسح الدردشة" alt="ذهب" priority sizeClass="w-8 h-8" />
           </div>
           <div className="rotate-12 translate-y-1 drop-shadow-[0_8px_16px_rgba(0,0,0,0.75)]">
-            <Fluent3DAsset glyph="🎁" alt="صندوق الكنز" priority sizeClass="w-11 h-11 sm:w-12 sm:h-12" />
+            <Fluent3DAsset glyph="تم مسح الدردشة" alt="صندوق الكنز" priority sizeClass="w-11 h-11 sm:w-12 sm:h-12" />
           </div>
         </div>
 
@@ -745,7 +745,7 @@ export const RoomGamesModal: React.FC<RoomGamesModalProps> = ({
                       <div className="flex items-center -space-x-1.5 rtl:space-x-reverse">
                         <Fluent3DAsset glyph="✊" alt="حجر" priority sizeClass="w-7 h-7" />
                         <Fluent3DAsset glyph="✋" alt="ورقة" priority sizeClass="w-7 h-7" />
-                        <Fluent3DAsset glyph="✌️" alt="مقص" priority sizeClass="w-7 h-7" />
+                        <Fluent3DAsset glyph="✌تم مسح الدردشة" alt="مقص" priority sizeClass="w-7 h-7" />
                       </div>
                       <div className="text-right">
                         <span className="block text-xs font-semibold text-white">

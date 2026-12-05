@@ -596,7 +596,7 @@ export const AdminPage: React.FC = () => {
       showOk(
         isCurrentlyPinned
           ? `تم إلغاء تثبيت غرفة "${room.title}" من مقدمة تبويب "حفلة".`
-          : `تم تثبيت غرفة "${room.title}" في مقدمة تبويب "حفلة" 📌`
+          : `تم تثبيت غرفة "${room.title}" في مقدمة تبويب "حفلة" تم مسح الدردشة`
       );
       void loadOverview('silent');
     } catch (err) {
@@ -917,7 +917,7 @@ export const AdminPage: React.FC = () => {
       const currentMonth = new Date().toISOString().slice(0, 7);
       const res = await payAgencyMonthlyCommissionInSupabase(agencyId, currentMonth);
       showOk(
-        `تم صرف عمولة ${res.agencyName} الشهرية (+${res.paidDiamonds.toLocaleString('en-US')} 💎) وإضافتها إلى محفظة الوكيل.`
+        `تم صرف عمولة ${res.agencyName} الشهرية (+${res.paidDiamonds.toLocaleString('en-US')} تم مسح الدردشة) وإضافتها إلى محفظة الوكيل.`
       );
       void loadOverview('silent');
       void refreshUser();
@@ -1643,7 +1643,7 @@ export const AdminPage: React.FC = () => {
                                 <p className="text-sm font-semibold text-white truncate">{r.title}</p>
                                 {isPinned && (
                                   <span className="rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/50 px-2 py-0.5 text-[10px] font-semibold text-[#FCE9A6]">
-                                    مثبتة في حفلة 📌
+                                    مثبتة في حفلة تم مسح الدردشة
                                   </span>
                                 )}
                               </div>
@@ -1823,7 +1823,7 @@ export const AdminPage: React.FC = () => {
                             }`}
                           >
                             {reqItem.status === 'approved'
-                              ? 'موثّقة 🌸'
+                              ? 'موثّقة تم مسح الدردشة'
                               : reqItem.status === 'rejected'
                               ? 'مرفوض'
                               : 'معلق للمراجعة'}
@@ -2092,7 +2092,7 @@ export const AdminPage: React.FC = () => {
                                   </h3>
                                   {isPinned && (
                                     <span className="rounded-lg bg-[#D4AF37] text-[#070913] px-2 py-0.5 text-[10px] font-semibold">
-                                      مثبتة في حفلة 📌
+                                      مثبتة في حفلة تم مسح الدردشة
                                     </span>
                                   )}
                                 </div>

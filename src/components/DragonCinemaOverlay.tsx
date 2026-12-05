@@ -168,9 +168,9 @@ export const DragonCinemaOverlay: React.FC<DragonCinemaOverlayProps> = ({
   }, [event?.id, event?.gift?.glyph]);
 
   const isVehicle = Boolean(
-    event && ['🏎️', '🚘', '🚗', '🚀', '🚁'].includes(event.gift.glyph.trim())
+    event && ['تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة', 'تم مسح الدردشة'].includes(event.gift.glyph.trim())
   );
-  const isDragon = Boolean(event && event.gift.glyph.trim() === '🐉');
+  const isDragon = Boolean(event && event.gift.glyph.trim() === 'تم مسح الدردشة');
   const animationUrl = event?.gift.animationUrl || event?.gift.imageUrl;
 
   return (
