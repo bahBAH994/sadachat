@@ -1595,6 +1595,21 @@ export const RoomPage: React.FC = () => {
   const [giftTab, setGiftTab] = useState<'gifts' | 'lucky' | 'vip' | 'cp'>('gifts');
   const [sendingGift, setSendingGift] = useState(false);
   const [cpPartnerLookup, setCpPartnerLookup] = useState<Record<string, { partnerId: string; points: number }>>({});
+  const [inlineSystemNotices, setInlineSystemNotices] = useState<
+    Array<{ id: number; text: string; variant: 'success' | 'error' }>
+  >([]);
+  const showToast = useCallback((msg: string, variant: 'success' | 'error' = 'success') => {
+    const id = Date.now() + Math.floor(Math.random() * 1000);
+    setInlineSystemNotices((current) => [
+      ...current.slice(-7),
+      { id, text: msg, variant },
+    ]);
+    window.setTimeout(() => {
+      setInlineSystemNotices((current) =>
+        current.filter((notice) => notice.id !== id)
+      );
+    }, 2600);
+  }, []);
 
   useEffect(() => {
     if (!showGiftDrawer) return;
@@ -1703,9 +1718,6 @@ export const RoomPage: React.FC = () => {
   const [roomOwnerId, setRoomOwnerId] = useState<string | null>(null);
   const [equippedRoomBackground, setEquippedRoomBackground] =
     useState<EquippedStoreAsset | null>(null);
-  const [inlineSystemNotices, setInlineSystemNotices] = useState<
-    Array<{ id: number; text: string; variant: 'success' | 'error' }>
-  >([]);
   const [agencyIdCopied, setAgencyIdCopied] = useState(false);
   const agencyCopyTimeoutRef = useRef<number | null>(null);
   const roomPresenceCountSyncRef = useRef<{
@@ -1841,19 +1853,6 @@ export const RoomPage: React.FC = () => {
       image.onerror = null;
     };
   }, [room?.backgroundImage]);
-
-  const showToast = useCallback((msg: string, variant: 'success' | 'error' = 'success') => {
-    const id = Date.now() + Math.floor(Math.random() * 1000);
-    setInlineSystemNotices((current) => [
-      ...current.slice(-7),
-      { id, text: msg, variant },
-    ]);
-    window.setTimeout(() => {
-      setInlineSystemNotices((current) =>
-        current.filter((notice) => notice.id !== id)
-      );
-    }, 2600);
-  }, []);
 
   useEffect(() => {
     if (!room?.id || !activeRoomId || activeRoomId !== room.id) return;
