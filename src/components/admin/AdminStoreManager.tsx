@@ -18,7 +18,7 @@ import {
 const CATEGORIES: Array<{ value: StoreCategory; label: string }> = [
   { value: 'frames', label: 'إطار' },
   { value: 'entrances', label: 'دخولية' },
-  { value: 'backgrounds', label: 'خلفية' },
+  { value: 'backgrounds', label: 'خلفيات متحركة' },
   { value: 'chat_bubble', label: 'فقاعة دردشة' },
 ];
 
@@ -208,7 +208,7 @@ export const AdminStoreManager: React.FC = () => {
     <section className="space-y-5">
       <header>
         <h2 className="text-xl font-semibold text-[#FCE9A6]">
-          إدارة المتجر (الإطارات، الدخوليات، الخلفيات، فقاعات الدردشة)
+          إدارة المتجر (الإطارات، الدخوليات، الخلفيات المتحركة، فقاعات الدردشة)
         </h2>
         <p className="mt-1 text-xs text-slate-400">
           تُحفظ العناصر وملفاتها في Supabase وتظهر مباشرةً في القسم المحدد. لا تُضاف أصول افتراضية.
@@ -284,12 +284,22 @@ export const AdminStoreManager: React.FC = () => {
         )}
 
         <label className="space-y-1 text-xs font-semibold text-slate-300">
-          {category === 'chat_bubble' ? 'صورة إطار الفقاعة (PNG / WebP)' : 'ملف صورة أو ملف متحرك'}
+          {category === 'chat_bubble'
+            ? 'صورة إطار الفقاعة (PNG / WebP)'
+            : category === 'backgrounds'
+              ? 'خلفية متحركة (MP4 / WebM / GIF)'
+              : 'ملف صورة أو ملف متحرك'}
           <input
             id="admin-store-asset"
             required
             type="file"
-            accept={category === 'chat_bubble' ? '.png,.webp,image/png,image/webp' : 'image/*,video/*'}
+            accept={
+              category === 'chat_bubble'
+                ? '.png,.webp,image/png,image/webp'
+                : category === 'backgrounds'
+                  ? '.mp4,.webm,.gif,video/mp4,video/webm,image/gif'
+                  : 'image/*,video/*'
+            }
             onChange={(event) => setFile(event.target.files?.[0] || null)}
             className="block min-h-[42px] w-full rounded-xl border border-white/10 bg-[#141927] px-3 py-2 text-xs text-slate-300 file:me-3 file:rounded-lg file:border-0 file:bg-[#D4AF37] file:px-3 file:py-1 file:font-semibold file:text-slate-950"
           />
@@ -324,6 +334,8 @@ export const AdminStoreManager: React.FC = () => {
                   <video
                     src={item.assetUrl}
                     className="h-14 w-14 rounded-xl bg-black/30 object-cover"
+                    autoPlay
+                    loop
                     muted
                     playsInline
                   />

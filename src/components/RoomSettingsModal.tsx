@@ -838,11 +838,23 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({
                   <span>خلفية من الهاتف</span>
                   <input
                     type="file"
-                    accept="image/*,.gif,.webp"
+                    accept="image/jpeg,image/png,image/webp"
                     className="hidden"
                     onChange={(e) => {
                       const f = e.target.files?.[0];
-                      if (f) readImageFile(f, (url) => setBackgroundImage(url));
+                      if (!f) return;
+                      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+                      const allowedExtension = /\.(jpe?g|png|webp)$/i.test(f.name);
+                      if (
+                        !allowedExtension ||
+                        (f.type !== '' && !allowedTypes.includes(f.type))
+                      ) {
+                        setFeedback('الخلفيات المتحركة متوفرة حصرياً في المتجر');
+                        e.currentTarget.value = '';
+                        return;
+                      }
+                      setFeedback(null);
+                      readImageFile(f, (url) => setBackgroundImage(url));
                     }}
                   />
                 </label>

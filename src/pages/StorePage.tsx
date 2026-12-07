@@ -16,7 +16,7 @@ import { TransparentAssetImage, TransparentAssetVideo } from '../components/Tran
 const STORE_TABS: Array<{ id: StoreCategory; label: string }> = [
   { id: 'frames', label: 'إطارات' },
   { id: 'entrances', label: 'دخوليات' },
-  { id: 'backgrounds', label: 'خلفيات' },
+  { id: 'backgrounds', label: 'خلفيات متحركة' },
   { id: 'chat_bubble', label: 'فقاعات الدردشة' },
 ];
 

@@ -3093,6 +3093,7 @@ export const RoomPage: React.FC = () => {
               }
             `}</style>
             {equippedRoomBackground?.assetUrl ? (
+              /\.(mp4|webm)(?:[?#]|$)/i.test(equippedRoomBackground.assetPath) ||
               /\.(mp4|webm)(?:[?#]|$)/i.test(equippedRoomBackground.assetUrl) ? (
                 <video
                   src={resolveAsset(equippedRoomBackground.assetUrl)}
@@ -3100,21 +3101,31 @@ export const RoomPage: React.FC = () => {
                   loop
                   muted
                   playsInline
-                  preload="auto"
-                  controls={false}
                   aria-hidden="true"
-                  className="fixed inset-0 z-0 h-full w-full object-cover bg-transparent"
+                  className="absolute inset-0 w-full h-full object-cover z-0"
                 />
               ) : (
                 <img
                   src={resolveAsset(equippedRoomBackground.assetUrl)}
                   alt=""
                   aria-hidden="true"
-                  className="fixed inset-0 z-0 h-full w-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover z-0"
                 />
               )
             ) : (
-              <DragonStageBackdrop coverImage={room.backgroundImage} />
+              /\.(mp4|webm)(?:[?#]|$)/i.test(room.backgroundImage || '') ? (
+                <video
+                  src={resolveAsset(room.backgroundImage)}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover z-0"
+                />
+              ) : (
+                <DragonStageBackdrop coverImage={room.backgroundImage} />
+              )
             )}
           </div>
       <div
