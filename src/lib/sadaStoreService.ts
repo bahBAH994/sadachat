@@ -1,7 +1,7 @@
 import { supabase } from './supabase';
 import { genId } from './sadaCatalog';
 
-export type StoreCategory = 'frames' | 'entrances' | 'backgrounds';
+export type StoreCategory = 'frames' | 'entrances' | 'backgrounds' | 'chat_bubble';
 
 export interface StoreItem {
   id: string;
@@ -10,6 +10,7 @@ export interface StoreItem {
   priceCoins: number;
   assetUrl: string;
   assetPath: string;
+  textColor: string;
   createdAt: string;
 }
 
@@ -26,6 +27,7 @@ export interface EquippedStoreAsset {
   assetUrl: string;
   assetPath: string;
   frameId?: string;
+  textColor?: string;
 }
 
 const STORE_ASSETS_BUCKET = 'store-assets';
@@ -54,6 +56,7 @@ function mapStoreItem(row: Record<string, unknown>): StoreItem {
     priceCoins: Number(row.price_coins),
     assetUrl: String(row.asset_url),
     assetPath: String(row.asset_path),
+    textColor: String(row.text_color || '#FFFFFF'),
     createdAt: String(row.created_at),
   };
 }
@@ -80,7 +83,7 @@ export async function getMyStoreItems(
   let query = supabase
     .from('sada_user_store_items')
     .select(
-      'acquired_at, expires_at, source, is_equipped, item:sada_store_items!inner(id, category, name, price_coins, asset_url, asset_path, created_at)'
+      'acquired_at, expires_at, source, is_equipped, item:sada_store_items!inner(id, category, name, price_coins, asset_url, asset_path, text_color, created_at)'
     )
     .eq('user_id', userId)
     .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
@@ -104,7 +107,7 @@ export async function getEquippedStoreAsset(
   const { data, error } = await supabase
     .from('sada_user_store_items')
     .select(
-      'is_equipped, item:sada_store_items!inner(id, category, name, asset_url, asset_path)'
+      'is_equipped, item:sada_store_items!inner(id, category, name, asset_url, asset_path, text_color)'
     )
     .eq('user_id', userId)
     .eq('is_equipped', true)
@@ -120,6 +123,7 @@ export async function getEquippedStoreAsset(
       name: String(item.name),
       assetUrl: String(item.asset_url),
       assetPath: String(item.asset_path),
+      textColor: String(item.text_color || '#FFFFFF'),
     };
   }
 
@@ -172,6 +176,54 @@ export async function getEquippedStoreAsset(
         assetPath: String(storeFrame.asset_path),
       }
     : { category, name: 'إطار مرتدى', assetUrl: '', assetPath: '', frameId };
+}
+
+export interface EquippedChatBubble {
+  assetUrl: string;
+  textColor: string;
+}
+
+export async function getEquippedChatBubbles(
+  userIds: string[]
+): Promise<Record<string, EquippedChatBubble>> {
+  const uniqueIds = Array.from(new Set(userIds.filter(Boolean)));
+  if (!uniqueIds.length) return {};
+
+  const { data: users, error: usersError } = await supabase
+    .from('sada_users')
+    .select('id, equipped_chat_bubble')
+    .in('id', uniqueIds);
+  if (usersError) throw new Error(usersError.message);
+
+  const equippedUrls = Array.from(
+    new Set(
+      (users || [])
+        .map((row) => row.equipped_chat_bubble)
+        .filter((url): url is string => typeof url === 'string' && Boolean(url.trim()))
+    )
+  );
+  if (!equippedUrls.length) return {};
+
+  const { data: items, error: itemsError } = await supabase
+    .from('sada_store_items')
+    .select('asset_url, text_color')
+    .eq('category', 'chat_bubble')
+    .in('asset_url', equippedUrls);
+  if (itemsError) throw new Error(itemsError.message);
+
+  const colorsByUrl = new Map(
+    (items || []).map((item) => [String(item.asset_url), String(item.text_color || '#FFFFFF')])
+  );
+  const result: Record<string, EquippedChatBubble> = {};
+  for (const row of users || []) {
+    const assetUrl = row.equipped_chat_bubble;
+    if (typeof assetUrl !== 'string' || !colorsByUrl.has(assetUrl)) continue;
+    result[String(row.id)] = {
+      assetUrl,
+      textColor: colorsByUrl.get(assetUrl) || '#FFFFFF',
+    };
+  }
+  return result;
 }
 
 export async function getEquippedRoomBackground(
@@ -233,8 +285,15 @@ export async function addStoreItem(input: {
   category: StoreCategory;
   name: string;
   priceCoins: number;
+  textColor?: string;
   file: File;
 }): Promise<StoreItem> {
+  if (input.category === 'chat_bubble') {
+    const isAllowedBubble =
+      ['image/png', 'image/webp'].includes(input.file.type.toLowerCase()) ||
+      /\.(png|webp)$/i.test(input.file.name);
+    if (!isAllowedBubble) throw new Error('فقاعات الدردشة تقبل ملفات PNG أو WebP فقط.');
+  }
   if (!input.file.type.startsWith('image/') && !input.file.type.startsWith('video/')) {
     throw new Error('اختر ملف صورة أو فيديو متحركاً صالحاً.');
   }
@@ -302,6 +361,7 @@ export async function addStoreItem(input: {
       price_coins: input.priceCoins,
       asset_url: assetUrl,
       asset_path: assetPath,
+      text_color: input.textColor || '#FFFFFF',
     })
     .select('*')
     .single();

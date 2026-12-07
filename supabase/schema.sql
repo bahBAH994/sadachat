@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS public.sada_users (
   frame_id TEXT NOT NULL DEFAULT 'frame_obsidian',
   equipped_frame TEXT,
   frame_url TEXT,
+  equipped_chat_bubble TEXT,
   unlocked_frames JSONB NOT NULL DEFAULT '["frame_obsidian"]'::jsonb,
   previous_permanent_frame_id TEXT,
   temp_frame_id TEXT,
@@ -58,6 +59,7 @@ ALTER TABLE public.sada_users
   ADD COLUMN IF NOT EXISTS svip_expires_at TIMESTAMPTZ,
   ADD COLUMN IF NOT EXISTS equipped_frame TEXT,
   ADD COLUMN IF NOT EXISTS frame_url TEXT,
+  ADD COLUMN IF NOT EXISTS equipped_chat_bubble TEXT,
   ADD COLUMN IF NOT EXISTS preferences JSONB NOT NULL DEFAULT '{}'::jsonb;
 
 -- 2. جدول جلسات تسجيل الدخول
@@ -2468,14 +2470,40 @@ GRANT EXECUTE ON FUNCTION public.sada_admin_reset_grand_competition_cycle() TO a
 -- 28. كتالوج المتجر وممتلكات المستخدمين
 CREATE TABLE IF NOT EXISTS public.sada_store_items (
   id TEXT PRIMARY KEY,
-  category TEXT NOT NULL CHECK (category IN ('frames', 'entrances', 'backgrounds')),
+  category TEXT NOT NULL CHECK (category IN ('frames', 'entrances', 'backgrounds', 'chat_bubble')),
   name TEXT NOT NULL CHECK (char_length(btrim(name)) BETWEEN 1 AND 100),
   price_coins BIGINT NOT NULL CHECK (price_coins >= 0),
   asset_url TEXT NOT NULL,
   asset_path TEXT NOT NULL,
+  text_color TEXT NOT NULL DEFAULT '#FFFFFF',
   created_by TEXT NOT NULL DEFAULT auth.uid()::TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE public.sada_store_items
+  ADD COLUMN IF NOT EXISTS text_color TEXT NOT NULL DEFAULT '#FFFFFF';
+
+CREATE OR REPLACE FUNCTION public.sada_clear_deleted_chat_bubble()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+BEGIN
+  IF OLD.category = 'chat_bubble' THEN
+    UPDATE public.sada_users
+    SET equipped_chat_bubble = NULL
+    WHERE equipped_chat_bubble = OLD.asset_url;
+  END IF;
+  RETURN OLD;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS sada_clear_deleted_chat_bubble ON public.sada_store_items;
+CREATE TRIGGER sada_clear_deleted_chat_bubble
+  AFTER DELETE ON public.sada_store_items
+  FOR EACH ROW
+  EXECUTE FUNCTION public.sada_clear_deleted_chat_bubble();
 
 CREATE TABLE IF NOT EXISTS public.sada_user_store_items (
   user_id TEXT NOT NULL REFERENCES public.sada_users(id) ON DELETE CASCADE,
@@ -2530,6 +2558,54 @@ DROP POLICY IF EXISTS "sada_user_store_items_read_own" ON public.sada_user_store
 CREATE POLICY "sada_user_store_items_read_own" ON public.sada_user_store_items
   FOR SELECT TO authenticated
   USING (user_id = auth.uid()::TEXT);
+
+CREATE TABLE IF NOT EXISTS public.sada_mic_reactions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  image_url TEXT NOT NULL,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.sada_mic_reactions ENABLE ROW LEVEL SECURITY;
+GRANT SELECT ON public.sada_mic_reactions TO anon, authenticated, service_role;
+GRANT INSERT, UPDATE, DELETE ON public.sada_mic_reactions TO authenticated;
+DROP POLICY IF EXISTS "sada_mic_reactions_read" ON public.sada_mic_reactions;
+CREATE POLICY "sada_mic_reactions_read" ON public.sada_mic_reactions
+  FOR SELECT TO anon, authenticated, service_role USING (TRUE);
+DROP POLICY IF EXISTS "sada_mic_reactions_admin_insert" ON public.sada_mic_reactions;
+CREATE POLICY "sada_mic_reactions_admin_insert" ON public.sada_mic_reactions
+  FOR INSERT TO authenticated
+  WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM public.sada_users AS app_user
+      WHERE app_user.id = auth.uid()::TEXT AND app_user.is_admin = TRUE
+    )
+  );
+DROP POLICY IF EXISTS "sada_mic_reactions_admin_update" ON public.sada_mic_reactions;
+CREATE POLICY "sada_mic_reactions_admin_update" ON public.sada_mic_reactions
+  FOR UPDATE TO authenticated
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.sada_users AS app_user
+      WHERE app_user.id = auth.uid()::TEXT AND app_user.is_admin = TRUE
+    )
+  )
+  WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM public.sada_users AS app_user
+      WHERE app_user.id = auth.uid()::TEXT AND app_user.is_admin = TRUE
+    )
+  );
+DROP POLICY IF EXISTS "sada_mic_reactions_admin_delete" ON public.sada_mic_reactions;
+CREATE POLICY "sada_mic_reactions_admin_delete" ON public.sada_mic_reactions
+  FOR DELETE TO authenticated
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.sada_users AS app_user
+      WHERE app_user.id = auth.uid()::TEXT AND app_user.is_admin = TRUE
+    )
+  );
 
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('store-assets', 'store-assets', TRUE)
@@ -2658,6 +2734,17 @@ BEGIN
   UPDATE public.sada_user_store_items
   SET is_equipped = p_equipped
   WHERE user_id = p_user_id AND item_id = p_item_id;
+
+  IF item_category = 'chat_bubble' THEN
+    UPDATE public.sada_users
+    SET equipped_chat_bubble = CASE
+      WHEN p_equipped THEN (
+        SELECT asset_url FROM public.sada_store_items WHERE id = p_item_id
+      )
+      ELSE NULL
+    END
+    WHERE id = p_user_id;
+  END IF;
 END;
 $$;
 
@@ -2678,6 +2765,21 @@ BEGIN
     AND expires_at IS NOT NULL
     AND expires_at <= NOW()
     AND is_equipped = TRUE;
+
+  UPDATE public.sada_users AS app_user
+  SET equipped_chat_bubble = NULL
+  WHERE app_user.id = p_user_id
+    AND app_user.equipped_chat_bubble IS NOT NULL
+    AND NOT EXISTS (
+      SELECT 1
+      FROM public.sada_user_store_items AS owned
+      JOIN public.sada_store_items AS item ON item.id = owned.item_id
+      WHERE owned.user_id = p_user_id
+        AND item.category = 'chat_bubble'
+        AND item.asset_url = app_user.equipped_chat_bubble
+        AND owned.is_equipped = TRUE
+        AND (owned.expires_at IS NULL OR owned.expires_at > NOW())
+    );
 END;
 $$;
 
@@ -3103,7 +3205,8 @@ BEGIN
     'sada_usdt_deposits',
     'sada_usdt_withdrawals',
     'sada_female_voice_requests',
-    'sada_platform_state'
+    'sada_platform_state',
+    'sada_mic_reactions'
   ]
   LOOP
     BEGIN

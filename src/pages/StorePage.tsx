@@ -6,7 +6,9 @@ import {
   getMyStoreItems,
   getStoreItems,
   purchaseStoreItem,
+  setStoreItemEquipped,
   type StoreCategory,
+  type OwnedStoreItem,
   type StoreItem,
 } from '../lib/sadaStoreService';
 import { TransparentAssetImage, TransparentAssetVideo } from '../components/TransparentAssetImage';
@@ -15,13 +17,15 @@ const STORE_TABS: Array<{ id: StoreCategory; label: string }> = [
   { id: 'frames', label: 'إطارات' },
   { id: 'entrances', label: 'دخوليات' },
   { id: 'backgrounds', label: 'خلفيات' },
+  { id: 'chat_bubble', label: 'فقاعات الدردشة' },
 ];
 
 export const StorePage: React.FC = () => {
   const { user, updateLocalUser } = useAuth();
+  const [viewMode, setViewMode] = useState<'store' | 'inventory'>('store');
   const [activeTab, setActiveTab] = useState<StoreCategory>('frames');
   const [items, setItems] = useState<StoreItem[]>([]);
-  const [ownedIds, setOwnedIds] = useState<string[]>([]);
+  const [ownedItems, setOwnedItems] = useState<OwnedStoreItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(
@@ -32,15 +36,15 @@ export const StorePage: React.FC = () => {
     if (!user?.id) return;
     setLoading(true);
     setItems([]);
-    setOwnedIds([]);
+    setOwnedItems([]);
     setFeedback(null);
     try {
       const [storeItems, inventory] = await Promise.all([
-        getStoreItems(activeTab),
-        getMyStoreItems(user.id, activeTab),
+        viewMode === 'store' ? getStoreItems(activeTab) : Promise.resolve([]),
+        getMyStoreItems(user.id, viewMode === 'store' ? activeTab : undefined),
       ]);
       setItems(storeItems);
-      setOwnedIds(inventory.map((item) => item.id));
+      setOwnedItems(inventory);
     } catch (error) {
       setFeedback({
         type: 'err',
@@ -49,7 +53,7 @@ export const StorePage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [user?.id, activeTab]);
+  }, [user?.id, activeTab, viewMode]);
 
   useEffect(() => {
     void loadStore();
@@ -63,12 +67,47 @@ export const StorePage: React.FC = () => {
     try {
       const coins = await purchaseStoreItem(user.id, item.id);
       updateLocalUser({ ...user, coins });
-      setOwnedIds((current) => [...current, item.id]);
+      setOwnedItems((current) => [
+        {
+          ...item,
+          acquiredAt: new Date().toISOString(),
+          expiresAt: null,
+          source: 'purchase',
+          equipped: false,
+        },
+        ...current,
+      ]);
       setFeedback({ type: 'ok', text: `تمت إضافة «${item.name}» إلى حقيبتك.` });
     } catch (error) {
       setFeedback({
         type: 'err',
         text: error instanceof Error ? error.message : 'تعذّر إتمام الشراء.',
+      });
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const toggleBubble = async (item: OwnedStoreItem) => {
+    setBusyId(item.id);
+    setFeedback(null);
+    try {
+      await setStoreItemEquipped(user.id, item.id, !item.equipped);
+      setOwnedItems((current) =>
+        current.map((owned) =>
+          owned.category === 'chat_bubble'
+            ? { ...owned, equipped: owned.id === item.id ? !item.equipped : false }
+            : owned
+        )
+      );
+      setFeedback({
+        type: 'ok',
+        text: item.equipped ? 'تم إلغاء تفعيل فقاعة الدردشة.' : 'تم تفعيل فقاعة الدردشة.',
+      });
+    } catch (error) {
+      setFeedback({
+        type: 'err',
+        text: error instanceof Error ? error.message : 'تعذّر تحديث الفقاعة المفعّلة.',
       });
     } finally {
       setBusyId(null);
@@ -97,26 +136,49 @@ export const StorePage: React.FC = () => {
           <span className="shrink-0 rounded-xl bg-amber-300 px-3 py-2 text-xs font-semibold text-slate-950">استكشف</span>
         </Link>
 
-        <nav
-          aria-label="أقسام المتجر"
-          className="grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-[#141927] p-1.5"
-        >
-          {STORE_TABS.map((tab) => (
+        <nav aria-label="المتجر والحقيبة" className="grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-[#141927] p-1.5">
+          {([
+            { id: 'store', label: 'المتجر' },
+            { id: 'inventory', label: 'الحقيبة' },
+          ] as const).map((view) => (
             <button
-              key={tab.id}
+              key={view.id}
               type="button"
-              onClick={() => setActiveTab(tab.id)}
-              aria-pressed={activeTab === tab.id}
+              onClick={() => setViewMode(view.id)}
+              aria-pressed={viewMode === view.id}
               className={`min-h-[44px] rounded-xl px-2 text-sm font-semibold transition ${
-                activeTab === tab.id
+                viewMode === view.id
                   ? 'bg-[#D4AF37] text-[#111318]'
                   : 'text-slate-300 hover:bg-white/5'
               }`}
             >
-              {tab.label}
+              {view.label}
             </button>
           ))}
         </nav>
+
+        {viewMode === 'store' && (
+          <nav
+            aria-label="أقسام المتجر"
+            className="grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-[#141927] p-1.5 sm:grid-cols-4"
+          >
+            {STORE_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                aria-pressed={activeTab === tab.id}
+                className={`min-h-[44px] rounded-xl px-2 text-sm font-semibold transition ${
+                  activeTab === tab.id
+                    ? 'bg-[#D4AF37] text-[#111318]'
+                    : 'text-slate-300 hover:bg-white/5'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </nav>
+        )}
 
         {feedback && (
           <div
@@ -140,6 +202,59 @@ export const StorePage: React.FC = () => {
               />
             ))}
           </div>
+        ) : viewMode === 'inventory' ? (
+          ownedItems.length === 0 ? (
+            <div className="rounded-3xl border border-white/10 bg-[#141927] px-5 py-12 text-center text-sm font-semibold text-slate-300">
+              حقيبتك فارغة حالياً.
+            </div>
+          ) : (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {ownedItems.map((item) => (
+                <article key={item.id} className="overflow-hidden rounded-3xl border border-white/10 bg-[#141927]">
+                  <div className="flex h-40 items-center justify-center bg-black/25 p-4">
+                    {item.category === 'chat_bubble' ? (
+                      <div
+                        className="flex min-h-20 min-w-48 max-w-full items-center justify-center bg-center bg-no-repeat px-8 py-5 text-center text-sm"
+                        style={{
+                          backgroundImage: `url("${item.assetUrl}")`,
+                          backgroundSize: '100% 100%',
+                          color: item.textColor,
+                        }}
+                      >
+                        معاينة رسالة داخل الفقاعة
+                      </div>
+                    ) : (
+                      <img src={item.assetUrl} alt={item.name} className="h-full w-full object-contain" />
+                    )}
+                  </div>
+                  <div className="space-y-3 p-4">
+                    <h2 className="truncate text-base font-semibold">{item.name}</h2>
+                    <p className="text-xs text-slate-400">
+                      {STORE_TABS.find((tab) => tab.id === item.category)?.label || item.category}
+                    </p>
+                    {item.category === 'chat_bubble' && (
+                      <button
+                        type="button"
+                        disabled={busyId === item.id}
+                        onClick={() => void toggleBubble(item)}
+                        className={`min-h-[42px] w-full rounded-xl text-sm font-semibold ${
+                          item.equipped
+                            ? 'border border-amber-300/40 bg-amber-300/10 text-amber-100'
+                            : 'bg-[#D4AF37] text-[#111318]'
+                        } disabled:opacity-60`}
+                      >
+                        {busyId === item.id
+                          ? 'جارٍ التحديث...'
+                          : item.equipped
+                            ? 'إلغاء تفعيل الفقاعة'
+                            : 'تفعيل الفقاعة'}
+                      </button>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )
         ) : items.length === 0 ? (
           <div className="rounded-3xl border border-white/10 bg-[#141927] px-5 py-12 text-center text-sm font-semibold text-slate-300">
             لا توجد عناصر مضافة في هذا القسم حالياً
@@ -147,7 +262,7 @@ export const StorePage: React.FC = () => {
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             {items.map((item) => {
-              const isOwned = ownedIds.includes(item.id);
+              const isOwned = ownedItems.some((owned) => owned.id === item.id);
               const isVideo = /\.(mp4|webm|mov|m4v)$/i.test(item.assetPath);
               const isFrameOrEntrance = item.category !== 'backgrounds';
               const artworkClass = 'h-full w-full object-contain';
@@ -157,7 +272,18 @@ export const StorePage: React.FC = () => {
                   className="overflow-hidden rounded-3xl border border-white/10 bg-[#141927]"
                 >
                   <div className="flex h-48 items-center justify-center bg-black/25">
-                    {isVideo ? (
+                    {item.category === 'chat_bubble' ? (
+                      <div
+                        className="flex h-28 min-w-52 max-w-full items-center justify-center bg-center bg-no-repeat px-8 py-5 text-center text-sm"
+                        style={{
+                          backgroundImage: `url("${item.assetUrl}")`,
+                          backgroundSize: '100% 100%',
+                          color: item.textColor,
+                        }}
+                      >
+                        هذه رسالة تجريبية داخل الفقاعة
+                      </div>
+                    ) : isVideo ? (
                       isFrameOrEntrance ? (
                         <TransparentAssetVideo
                           src={item.assetUrl}
@@ -232,7 +358,7 @@ export const StorePage: React.FC = () => {
         <div className="flex justify-center text-xs text-slate-500">
           <span className="inline-flex items-center gap-1">
             <Image className="h-3.5 w-3.5" />
-            عناصر المتجر المضافة من الإدارة
+            {viewMode === 'inventory' ? 'محتويات الحقيبة' : 'عناصر المتجر المضافة من الإدارة'}
           </span>
           <Sparkles className="ms-1 h-3.5 w-3.5 text-[#D4AF37]" />
         </div>

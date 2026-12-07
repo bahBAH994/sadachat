@@ -17,6 +17,7 @@ import {
   Send,
   Shield,
   Smile,
+  SmilePlus,
   Trash2,
   UserMinus,
   Users,
@@ -59,9 +60,14 @@ import {
   isRoomOrAgencyOwnerFromData,
 } from '../lib/sadaRoomsService';
 import {
+  getEquippedChatBubbles,
   getEquippedRoomBackground,
   type EquippedStoreAsset,
 } from '../lib/sadaStoreService';
+import {
+  getMicReactions,
+  type MicReaction,
+} from '../lib/sadaMicReactionService';
 import type { GiftItem, RoomMessage, RoomSeat, User, VipTierKey } from '../types';
 import type {
   RoomSeatEmojiEvent,
@@ -693,6 +699,21 @@ const RoomWheelGame: React.FC<RoomWheelGameProps> = ({
           </p>
         )}
 
+        <AnimatePresence>
+          {micReaction && (
+            <motion.img
+              key={micReaction.id}
+              src={micReaction.imageUrl}
+              alt={micReaction.name}
+              initial={{ opacity: 0, scale: 0.55, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.7, y: -8 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="pointer-events-none absolute -top-12 left-1/2 z-40 h-12 w-12 -translate-x-1/2 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.8)] sm:-top-14 sm:h-14 sm:w-14"
+            />
+          )}
+        </AnimatePresence>
+
         {!round ? (
           <div className="space-y-3 rounded-2xl bg-black/25 p-3">
             <p className="text-sm font-semibold text-white">أنشئ جولة واختر قيمة الدخول</p>
@@ -1083,6 +1104,7 @@ interface RoomSeatItemProps {
   sizeClass: string;
   seatEmoji?: RoomSeatEmojiEvent;
   seatGiftReaction?: SeatGiftReactionEvent;
+  micReaction?: { id: string; imageUrl: string; name: string };
   seatHaloActive?: boolean;
   cpLevel?: number;
   onSeatClick: (seat: RoomSeat) => void;
@@ -1102,6 +1124,7 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
     sizeClass,
     seatEmoji,
     seatGiftReaction,
+    micReaction,
     seatHaloActive = false,
     cpLevel,
     onSeatClick,
@@ -1322,6 +1345,7 @@ const RoomSeatItem = memo<RoomSeatItemProps>(
 
 interface RoomChatMessageItemProps {
   message: RoomMessage;
+  chatBubble?: { assetUrl: string; textColor: string };
   senderAvatarUrl?: string;
   senderFrameId?: string;
   senderGender?: User['gender'];
@@ -1333,6 +1357,7 @@ interface RoomChatMessageItemProps {
 const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
   ({
     message: m,
+    chatBubble,
     senderAvatarUrl,
     senderFrameId,
     senderGender,
@@ -1485,7 +1510,22 @@ const RoomChatMessageItem = memo<RoomChatMessageItemProps>(
               <GenderBadge gender={senderGender} />
             </button>
           </div>
-          <span className="text-white/95">{m.text}</span>
+          <span
+            className={`inline-block max-w-full whitespace-pre-wrap break-words text-white/95 ${
+              chatBubble ? 'rounded-md px-3 py-2' : ''
+            }`}
+            style={
+              chatBubble
+                ? {
+                    backgroundImage: `url("${chatBubble.assetUrl}")`,
+                    backgroundSize: '100% 100%',
+                    color: chatBubble.textColor,
+                  }
+                : undefined
+            }
+          >
+            {m.text}
+          </span>
         </div>
       </div>
     );
@@ -1579,6 +1619,17 @@ export const RoomPage: React.FC = () => {
   const [agencyEntryPassword, setAgencyEntryPassword] = useState('');
   const [agencyEntryError, setAgencyEntryError] = useState<string | null>(null);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [showMicReactionPicker, setShowMicReactionPicker] = useState(false);
+  const [micReactionItems, setMicReactionItems] = useState<MicReaction[]>([]);
+  const [activeMicReactions, setActiveMicReactions] = useState<
+    Record<string, { id: string; imageUrl: string; name: string }>
+  >({});
+  const micReactionChannelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
+  const micReactionItemsRef = useRef<MicReaction[]>([]);
+  const micReactionTimersRef = useRef<Record<string, number>>({});
+  const [chatBubbleLookup, setChatBubbleLookup] = useState<
+    Record<string, { assetUrl: string; textColor: string }>
+  >({});
   const [showGiftDrawer, setShowGiftDrawer] = useState(false);
   const [showBannerComposer, setShowBannerComposer] = useState(false);
   const [bannerText, setBannerText] = useState('');
@@ -1614,6 +1665,27 @@ export const RoomPage: React.FC = () => {
       );
     }, 2600);
   }, []);
+
+  const activateMicReaction = useCallback(
+    (userId: string, reaction: MicReaction, eventId: string) => {
+      const previousTimer = micReactionTimersRef.current[userId];
+      if (previousTimer) window.clearTimeout(previousTimer);
+      setActiveMicReactions((current) => ({
+        ...current,
+        [userId]: { id: eventId, imageUrl: reaction.imageUrl, name: reaction.name },
+      }));
+      micReactionTimersRef.current[userId] = window.setTimeout(() => {
+        setActiveMicReactions((current) => {
+          if (current[userId]?.id !== eventId) return current;
+          const next = { ...current };
+          delete next[userId];
+          return next;
+        });
+        delete micReactionTimersRef.current[userId];
+      }, 3500);
+    },
+    []
+  );
 
   useEffect(() => {
     if (!showGiftDrawer) return;
@@ -2388,6 +2460,134 @@ export const RoomPage: React.FC = () => {
     return map;
   }, [equippedFrameId, presenceMembers, room?.seats, user]);
 
+  const chatBubbleUserIdsKey = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          [
+            ...(room?.messages || [])
+              .filter((message) => message.type === 'chat')
+              .map((message) => message.userId),
+            ...(room?.seats || []).map((seat) => seat.userId || ''),
+            ...presenceMembers.map((member) => member.userId),
+          ].filter(Boolean)
+        )
+      )
+        .sort()
+        .join('\u001f'),
+    [presenceMembers, room?.messages, room?.seats]
+  );
+
+  useEffect(() => {
+    let active = true;
+    const userIds = chatBubbleUserIdsKey ? chatBubbleUserIdsKey.split('\u001f') : [];
+    void getEquippedChatBubbles(userIds)
+      .then((bubbles) => {
+        if (active) setChatBubbleLookup(bubbles);
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          showToast(
+            error instanceof Error ? error.message : 'تعذّر تحميل فقاعات الدردشة.',
+            'error'
+          );
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [chatBubbleUserIdsKey, showToast]);
+
+  useEffect(() => {
+    let active = true;
+    setMicReactionItems([]);
+    micReactionItemsRef.current = [];
+    if (!room?.id) return;
+    void getMicReactions(true).then((items) => {
+      if (!active) return;
+      micReactionItemsRef.current = items;
+      setMicReactionItems(items);
+    }).catch((error: unknown) => {
+      if (active) {
+        showToast(
+          error instanceof Error ? error.message : 'تعذّر تحميل الإيموجيات التفاعلية.',
+          'error'
+        );
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [room?.id, showToast]);
+
+  useEffect(() => {
+    if (!room?.id) return;
+    const channel = supabase
+      .channel(`sada-room-mic-reactions-${room.id}`, {
+        config: { broadcast: { self: false } },
+      })
+      .on('broadcast', { event: 'mic-reaction' }, ({ payload }) => {
+        const userId = typeof payload?.userId === 'string' ? payload.userId : '';
+        const reactionId = typeof payload?.reactionId === 'string' ? payload.reactionId : '';
+        const eventId = typeof payload?.eventId === 'string' ? payload.eventId : '';
+        if (!userId || !reactionId || !eventId) return;
+        const reaction = micReactionItemsRef.current.find(
+          (item) => item.id === reactionId && item.isActive
+        );
+        if (reaction) activateMicReaction(userId, reaction, eventId);
+      })
+      .subscribe();
+    micReactionChannelRef.current = channel;
+    return () => {
+      if (micReactionChannelRef.current === channel) micReactionChannelRef.current = null;
+      void supabase.removeChannel(channel);
+    };
+  }, [activateMicReaction, room?.id]);
+
+  useEffect(() => {
+    if (!room?.id) return;
+    let active = true;
+    const channel = supabase
+      .channel(`sada-room-mic-reaction-catalog-${room.id}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'sada_mic_reactions' },
+        () => {
+          void getMicReactions(true).then((items) => {
+            if (!active) return;
+            micReactionItemsRef.current = items;
+            setMicReactionItems(items);
+          }).catch((error: unknown) => {
+            if (active) {
+              showToast(
+                error instanceof Error ? error.message : 'تعذّر تحديث قائمة التفاعلات.',
+                'error'
+              );
+            }
+          });
+        }
+      )
+      .subscribe();
+    return () => {
+      active = false;
+      void supabase.removeChannel(channel);
+    };
+  }, [room?.id, showToast]);
+
+  useEffect(() => {
+    setActiveMicReactions({});
+    Object.values(micReactionTimersRef.current).forEach((timer) => window.clearTimeout(timer));
+    micReactionTimersRef.current = {};
+  }, [room?.id]);
+
+  useEffect(
+    () => () => {
+      Object.values(micReactionTimersRef.current).forEach((timer) => window.clearTimeout(timer));
+      micReactionTimersRef.current = {};
+    },
+    []
+  );
+
   const unifiedPresenceList = useMemo(() => {
     const map = new Map<
       string,
@@ -2660,6 +2860,36 @@ export const RoomPage: React.FC = () => {
     }
   };
 
+  const handlePickMicReaction = async (reaction: MicReaction) => {
+    if (!user || !mySeat || !room) return;
+    const eventId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const channel = micReactionChannelRef.current;
+    if (!channel) {
+      showToast('تعذّر الاتصال ببث تفاعلات المايك.', 'error');
+      return;
+    }
+    let status: string;
+    try {
+      status = await channel.send({
+        type: 'broadcast',
+        event: 'mic-reaction',
+        payload: { userId: user.id, reactionId: reaction.id, eventId },
+      });
+    } catch (error) {
+      showToast(
+        error instanceof Error ? error.message : 'تعذّر إرسال التفاعل. حاول مجدداً.',
+        'error'
+      );
+      return;
+    }
+    if (status !== 'ok') {
+      showToast('تعذّر إرسال التفاعل. حاول مجدداً.', 'error');
+      return;
+    }
+    activateMicReaction(user.id, reaction, eventId);
+    setShowMicReactionPicker(false);
+  };
+
   // Resolve exact viewport start & destination coordinates for flying gifts
   const resolveFlyStartPoint = () => {
     return {
@@ -2766,6 +2996,7 @@ export const RoomPage: React.FC = () => {
         frameUrl={seatLookup?.frameUrl}
         seatEmoji={seat.userId ? seatEmojis[seat.userId] : undefined}
         seatGiftReaction={seat.userId ? seatGiftReactions[seat.userId] : undefined}
+        micReaction={seat.userId ? activeMicReactions[seat.userId] : undefined}
         seatHaloActive={Boolean(seat.userId && seatHaloEffects[seat.userId])}
         cpLevel={cpRelation ? Math.floor(cpRelation.points / 1000) + 1 : undefined}
         onSeatClick={onSeatItemClick}
@@ -3321,6 +3552,7 @@ export const RoomPage: React.FC = () => {
                   <RoomChatMessageItem
                     key={m.id}
                     message={m}
+                    chatBubble={m.type === 'chat' ? chatBubbleLookup[m.userId] : undefined}
                     senderAvatarUrl={senderInfo?.avatarUrl || m.avatarUrl}
                     senderFrameId={senderInfo?.frameId || m.frameId}
                     senderGender={senderInfo?.gender}
@@ -3360,6 +3592,55 @@ export const RoomPage: React.FC = () => {
                 </button>
               </div>
               <div className="py-6 text-center text-[11px] font-semibold text-slate-400">تم حذف السمايلات البدائية — هذه القائمة مخصصة لسمايلات GIF / WebP المتحركة من لوحة الإدارة.</div></motion.div>
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {showMicReactionPicker && mySeat && (
+            <motion.div
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              className="room-keyboard-hide mb-1.5 rounded-2xl border border-[#F3D37A]/45 bg-[#0B0F20]/95 p-3 shadow-[0_0_24px_rgba(0,0,0,0.7)]"
+            >
+              <div className="mb-2 flex items-center justify-between px-1">
+                <span className="text-[11px] font-semibold text-[#FCE9A6]">
+                  تفاعلات المايك المتحركة
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowMicReactionPicker(false)}
+                  aria-label="إغلاق تفاعلات المايك"
+                  className="text-slate-400 hover:text-white"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+              {micReactionItems.length === 0 ? (
+                <p className="py-4 text-center text-[11px] text-slate-400">
+                  لا توجد تفاعلات مرفوعة ومفعّلة حالياً.
+                </p>
+              ) : (
+                <div className="flex max-h-36 flex-wrap justify-center gap-2 overflow-y-auto">
+                  {micReactionItems.map((reaction) => (
+                    <button
+                      key={reaction.id}
+                      type="button"
+                      onClick={() => void handlePickMicReaction(reaction)}
+                      title={reaction.name}
+                      aria-label={reaction.name}
+                      className="grid h-14 w-14 place-items-center rounded-xl border border-white/10 bg-white/5 transition hover:border-[#F3D37A]/60 hover:bg-white/10 active:scale-95"
+                    >
+                      <img
+                        src={reaction.imageUrl}
+                        alt=""
+                        className="h-11 w-11 object-contain"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </motion.div>
           )}
         </AnimatePresence>
 
@@ -3446,6 +3727,25 @@ export const RoomPage: React.FC = () => {
             >
               <Smile className="w-5 h-5" />
             </button>
+            {mySeat && (
+              <button
+                type="button"
+                onClick={() => {
+                  chatInputRef.current?.blur();
+                  setShowEmojiPicker(false);
+                  setShowMicReactionPicker((visible) => !visible);
+                }}
+                className={`w-10 h-10 rounded-full flex items-center justify-center border cursor-pointer shrink-0 transition active:scale-95 ${
+                  showMicReactionPicker
+                    ? 'bg-[#D4AF37] border-[#FFF3C4] text-[#070913]'
+                    : 'bg-black/60 border-white/20 text-[#FCE9A6] hover:border-[#F3D37A]/60'
+                }`}
+                aria-label="تفاعلات المايك المتحركة"
+                title="تفاعلات المايك المتحركة"
+              >
+                <SmilePlus className="h-5 w-5" />
+              </button>
+            )}
 
             {/* External Chats / Inbox Button (صندوق الوارد) without leaving room */}
             <button
